@@ -1,0 +1,67 @@
+{
+  "source": {
+    "name": "Shiberu Turkish Word Frequency List 2026",
+    "url": "https://www.shiberu.app/turkish-frequency-list",
+    "file": "https://shiberu.app/data/frequency/tr-frequency-2026.tsv",
+    "license": "CC BY-SA 4.0",
+    "fileLicense": "https://shiberu.app/data/frequency/LICENSE-CC-BY-SA-4.0.txt",
+    "description": "80 000 лемматизированных турецких слов; корпус собран из веб-страниц, субтитров, YouTube и Википедии."
+  },
+  "wordCount": 500,
+  "selection": {
+    "firstId": 1,
+    "lastId": 500,
+    "lastSourceRank": 522,
+    "lastSourceLemma": "yayın",
+    "excludedLemmas": [
+      "türkiye",
+      "türk",
+      "istanbul",
+      "allah",
+      "avrupa",
+      "abd",
+      "ankara",
+      "dr",
+      "ali",
+      "cumhuriyet",
+      "anadolu",
+      "tanrı",
+      "islam",
+      "da",
+      "mı",
+      "mu",
+      "ora",
+      "ara",
+      "üremek",
+      "araştır",
+      "tarihi",
+      "merkezi",
+      "hala",
+      "saye",
+      "in",
+      "tl"
+    ]
+  },
+  "coveragePercent": {
+    "top50": 25.9,
+    "top100": 33.6,
+    "top300": 49,
+    "all": 56.5
+  },
+  "categoryCounts": {
+    "союз": 14,
+    "глагол": 101,
+    "числительное": 6,
+    "местоимение": 18,
+    "послелог": 14,
+    "частица": 8,
+    "наречие": 33,
+    "вопрос": 6,
+    "связка": 4,
+    "существительное": 257,
+    "прилагательное": 37,
+    "междометие": 2
+  },
+  "totalPerMillion": 564886.4,
+  "translationsAndExamples": "Русские переводы, категории и примеры подготовлены для проекта; отбор лемм и проверки выполняет scripts/build-words.mjs и юнит-тесты."
+}

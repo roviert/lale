@@ -1,0 +1,4002 @@
+[
+  {
+    "id": 1,
+    "tr": "ve",
+    "ru": "и, а",
+    "category": "союз",
+    "example_tr": "Çay ve kahve içiyoruz.",
+    "example_ru": "Мы пьём чай и кофе."
+  },
+  {
+    "id": 2,
+    "tr": "olmak",
+    "ru": "быть, становиться",
+    "category": "глагол",
+    "example_tr": "Yarın burada olmak istiyorum.",
+    "example_ru": "Завтра я хочу быть здесь."
+  },
+  {
+    "id": 3,
+    "tr": "bir",
+    "ru": "один; некий",
+    "category": "числительное",
+    "example_tr": "Bir bardak su, lütfen.",
+    "example_ru": "Один стакан воды, пожалуйста."
+  },
+  {
+    "id": 4,
+    "tr": "bu",
+    "ru": "этот, это",
+    "category": "местоимение",
+    "example_tr": "Bu kitap çok güzel.",
+    "example_ru": "Эта книга очень хорошая."
+  },
+  {
+    "id": 5,
+    "tr": "etmek",
+    "ru": "делать, совершать",
+    "category": "глагол",
+    "example_tr": "Bana yardım etmek ister misin?",
+    "example_ru": "Ты хочешь мне помочь?"
+  },
+  {
+    "id": 6,
+    "tr": "yapmak",
+    "ru": "делать, изготавливать",
+    "category": "глагол",
+    "example_tr": "Bugün ne yapmak istiyorsun?",
+    "example_ru": "Что ты хочешь делать сегодня?"
+  },
+  {
+    "id": 7,
+    "tr": "için",
+    "ru": "для, за, чтобы",
+    "category": "послелог",
+    "example_tr": "Bu çiçekler senin için.",
+    "example_ru": "Эти цветы для тебя."
+  },
+  {
+    "id": 8,
+    "tr": "o",
+    "ru": "он, она, оно; тот",
+    "category": "местоимение",
+    "example_tr": "O benim en iyi arkadaşım.",
+    "example_ru": "Он мой лучший друг."
+  },
+  {
+    "id": 9,
+    "tr": "de",
+    "ru": "тоже, также; и",
+    "category": "частица",
+    "example_tr": "Ben de Türkçe öğreniyorum.",
+    "example_ru": "Я тоже учу турецкий."
+  },
+  {
+    "id": 10,
+    "tr": "ile",
+    "ru": "с, вместе с; посредством",
+    "category": "послелог",
+    "example_tr": "Arkadaşım ile sinemaya gidiyorum.",
+    "example_ru": "Я иду в кино с другом."
+  },
+  {
+    "id": 11,
+    "tr": "ben",
+    "ru": "я",
+    "category": "местоимение",
+    "example_tr": "Ben öğretmenim.",
+    "example_ru": "Я учитель."
+  },
+  {
+    "id": 12,
+    "tr": "çok",
+    "ru": "очень; много",
+    "category": "наречие",
+    "example_tr": "Bu yemek çok lezzetli.",
+    "example_ru": "Это блюдо очень вкусное."
+  },
+  {
+    "id": 13,
+    "tr": "almak",
+    "ru": "брать, покупать, получать",
+    "category": "глагол",
+    "example_tr": "Markete gidip ekmek almak istiyorum.",
+    "example_ru": "Я хочу пойти в магазин и купить хлеб."
+  },
+  {
+    "id": 14,
+    "tr": "demek",
+    "ru": "говорить, значить",
+    "category": "глагол",
+    "example_tr": "Ne demek istiyorsun?",
+    "example_ru": "Что ты хочешь сказать?"
+  },
+  {
+    "id": 15,
+    "tr": "vermek",
+    "ru": "давать, отдавать",
+    "category": "глагол",
+    "example_tr": "Sana bir hediye vermek istiyorum.",
+    "example_ru": "Я хочу подарить тебе подарок."
+  },
+  {
+    "id": 16,
+    "tr": "ne",
+    "ru": "что; какой",
+    "category": "вопрос",
+    "example_tr": "Bu akşam ne yiyoruz?",
+    "example_ru": "Что мы едим сегодня вечером?"
+  },
+  {
+    "id": 17,
+    "tr": "var",
+    "ru": "есть, имеется",
+    "category": "связка",
+    "example_tr": "Buzdolabında süt var.",
+    "example_ru": "В холодильнике есть молоко."
+  },
+  {
+    "id": 18,
+    "tr": "daha",
+    "ru": "ещё, более",
+    "category": "наречие",
+    "example_tr": "Bir bardak su daha alabilir miyim?",
+    "example_ru": "Можно мне ещё один стакан воды?"
+  },
+  {
+    "id": 19,
+    "tr": "gelmek",
+    "ru": "приходить, приезжать",
+    "category": "глагол",
+    "example_tr": "Yarın bize gelmek ister misin?",
+    "example_ru": "Хочешь завтра прийти к нам?"
+  },
+  {
+    "id": 20,
+    "tr": "gibi",
+    "ru": "как, словно",
+    "category": "послелог",
+    "example_tr": "Senin gibi düşünüyorum.",
+    "example_ru": "Я думаю так же, как ты."
+  },
+  {
+    "id": 21,
+    "tr": "en",
+    "ru": "самый; наиболее",
+    "category": "наречие",
+    "example_tr": "Bu, şehirdeki en güzel kafe.",
+    "example_ru": "Это самое красивое кафе в городе."
+  },
+  {
+    "id": 22,
+    "tr": "yer",
+    "ru": "место",
+    "category": "существительное",
+    "example_tr": "Burada oturacak boş yer var mı?",
+    "example_ru": "Здесь есть свободное место, чтобы сесть?"
+  },
+  {
+    "id": 23,
+    "tr": "ama",
+    "ru": "но, однако",
+    "category": "союз",
+    "example_tr": "Yorgunum ama mutluyum.",
+    "example_ru": "Я устал, но я счастлив."
+  },
+  {
+    "id": 24,
+    "tr": "yıl",
+    "ru": "год",
+    "category": "существительное",
+    "example_tr": "Bu yıl Türkçe öğreniyorum.",
+    "example_ru": "В этом году я учу турецкий."
+  },
+  {
+    "id": 25,
+    "tr": "kadar",
+    "ru": "до, столько же, насколько",
+    "category": "послелог",
+    "example_tr": "Eve kadar yürüdük.",
+    "example_ru": "Мы шли пешком до дома."
+  },
+  {
+    "id": 26,
+    "tr": "kendi",
+    "ru": "свой, сам, собственный",
+    "category": "местоимение",
+    "example_tr": "Kendi evimde oturuyorum.",
+    "example_ru": "Я живу в собственном доме."
+  },
+  {
+    "id": 27,
+    "tr": "görmek",
+    "ru": "видеть",
+    "category": "глагол",
+    "example_tr": "Yarın seni görmek istiyorum.",
+    "example_ru": "Завтра я хочу тебя увидеть."
+  },
+  {
+    "id": 28,
+    "tr": "çıkmak",
+    "ru": "выходить, подниматься",
+    "category": "глагол",
+    "example_tr": "Akşam yürüyüşe çıkmak istiyorum.",
+    "example_ru": "Я хочу вечером выйти на прогулку."
+  },
+  {
+    "id": 29,
+    "tr": "her",
+    "ru": "каждый, всякий",
+    "category": "местоимение",
+    "example_tr": "Her sabah erken kalkıyorum.",
+    "example_ru": "Каждое утро я рано встаю."
+  },
+  {
+    "id": 30,
+    "tr": "sonra",
+    "ru": "потом, после",
+    "category": "послелог",
+    "example_tr": "Dersten sonra eve gidiyorum.",
+    "example_ru": "После урока я иду домой."
+  },
+  {
+    "id": 31,
+    "tr": "istemek",
+    "ru": "хотеть, просить",
+    "category": "глагол",
+    "example_tr": "Yardım istemek ayıp değil.",
+    "example_ru": "Просить о помощи не стыдно."
+  },
+  {
+    "id": 32,
+    "tr": "kullanmak",
+    "ru": "использовать, пользоваться",
+    "category": "глагол",
+    "example_tr": "Telefonumu sadece iş için kullanıyorum.",
+    "example_ru": "Я пользуюсь телефоном только для работы."
+  },
+  {
+    "id": 33,
+    "tr": "zaman",
+    "ru": "время",
+    "category": "существительное",
+    "example_tr": "Şu anda zamanım yok.",
+    "example_ru": "Сейчас у меня нет времени."
+  },
+  {
+    "id": 34,
+    "tr": "bulunmak",
+    "ru": "находиться, быть",
+    "category": "глагол",
+    "example_tr": "Mağaza şehir merkezinde bulunuyor.",
+    "example_ru": "Магазин находится в центре города."
+  },
+  {
+    "id": 35,
+    "tr": "bilmek",
+    "ru": "знать",
+    "category": "глагол",
+    "example_tr": "Bunu bilmek çok önemli.",
+    "example_ru": "Знать это очень важно."
+  },
+  {
+    "id": 36,
+    "tr": "gün",
+    "ru": "день",
+    "category": "существительное",
+    "example_tr": "Bugün güzel bir gün.",
+    "example_ru": "Сегодня прекрасный день."
+  },
+  {
+    "id": 37,
+    "tr": "iyi",
+    "ru": "хороший, хорошо",
+    "category": "прилагательное",
+    "example_tr": "Kendini iyi hissediyor musun?",
+    "example_ru": "Ты хорошо себя чувствуешь?"
+  },
+  {
+    "id": 38,
+    "tr": "çalışmak",
+    "ru": "работать, учиться, заниматься",
+    "category": "глагол",
+    "example_tr": "Bir bankada çalışmak istiyorum.",
+    "example_ru": "Я хочу работать в банке."
+  },
+  {
+    "id": 39,
+    "tr": "değil",
+    "ru": "не, нет",
+    "category": "связка",
+    "example_tr": "Bu benim değil.",
+    "example_ru": "Это не моё."
+  },
+  {
+    "id": 40,
+    "tr": "konu",
+    "ru": "тема, вопрос, предмет",
+    "category": "существительное",
+    "example_tr": "Bugünkü konu çok ilginç.",
+    "example_ru": "Сегодняшняя тема очень интересная."
+  },
+  {
+    "id": 41,
+    "tr": "iç",
+    "ru": "внутренность, нутро",
+    "category": "существительное",
+    "example_tr": "Evin içi çok sıcak.",
+    "example_ru": "В доме очень жарко."
+  },
+  {
+    "id": 42,
+    "tr": "ki",
+    "ru": "что, который; же",
+    "category": "союз",
+    "example_tr": "Biliyorum ki haklısın.",
+    "example_ru": "Я знаю, что ты прав."
+  },
+  {
+    "id": 43,
+    "tr": "sen",
+    "ru": "ты",
+    "category": "местоимение",
+    "example_tr": "Sen ne yapıyorsun?",
+    "example_ru": "А ты что делаешь?"
+  },
+  {
+    "id": 44,
+    "tr": "iş",
+    "ru": "работа, дело",
+    "category": "существительное",
+    "example_tr": "Yeni işim çok güzel.",
+    "example_ru": "Моя новая работа очень хорошая."
+  },
+  {
+    "id": 45,
+    "tr": "siz",
+    "ru": "вы",
+    "category": "местоимение",
+    "example_tr": "Siz nerelisiniz?",
+    "example_ru": "Откуда вы родом?"
+  },
+  {
+    "id": 46,
+    "tr": "gitmek",
+    "ru": "идти, ехать, уходить",
+    "category": "глагол",
+    "example_tr": "Sinemaya gitmek istiyorum.",
+    "example_ru": "Я хочу пойти в кино."
+  },
+  {
+    "id": 47,
+    "tr": "biz",
+    "ru": "мы",
+    "category": "местоимение",
+    "example_tr": "Biz her cumartesi buluşuyoruz.",
+    "example_ru": "Мы встречаемся каждую субботу."
+  },
+  {
+    "id": 48,
+    "tr": "insan",
+    "ru": "человек, люди",
+    "category": "существительное",
+    "example_tr": "İnsan bazen yorulur.",
+    "example_ru": "Человек иногда устаёт."
+  },
+  {
+    "id": 49,
+    "tr": "yok",
+    "ru": "нет, отсутствует",
+    "category": "связка",
+    "example_tr": "Evde ekmek yok.",
+    "example_ru": "Дома нет хлеба."
+  },
+  {
+    "id": 50,
+    "tr": "şey",
+    "ru": "вещь, что-то",
+    "category": "существительное",
+    "example_tr": "Sana söyleyeceğim bir şey var.",
+    "example_ru": "Мне нужно тебе кое-что сказать."
+  },
+  {
+    "id": 51,
+    "tr": "son",
+    "ru": "конец; последний",
+    "category": "существительное",
+    "example_tr": "Bu hikâyenin sonu çok güzel.",
+    "example_ru": "Конец этой истории очень красивый."
+  },
+  {
+    "id": 52,
+    "tr": "taraf",
+    "ru": "сторона, бок",
+    "category": "существительное",
+    "example_tr": "Ben senin tarafındayım.",
+    "example_ru": "Я на твоей стороне."
+  },
+  {
+    "id": 53,
+    "tr": "başlamak",
+    "ru": "начинаться, начинать",
+    "category": "глагол",
+    "example_tr": "Ders saat dokuzda başlıyor.",
+    "example_ru": "Урок начинается в девять часов."
+  },
+  {
+    "id": 54,
+    "tr": "ya",
+    "ru": "а, же; или",
+    "category": "частица",
+    "example_tr": "Peki ya yarın?",
+    "example_ru": "А что насчёт завтра?"
+  },
+  {
+    "id": 55,
+    "tr": "kalmak",
+    "ru": "оставаться, жить (где-то)",
+    "category": "глагол",
+    "example_tr": "Bu akşam evde kalmak istiyorum.",
+    "example_ru": "Сегодня вечером я хочу остаться дома."
+  },
+  {
+    "id": 56,
+    "tr": "ise",
+    "ru": "если, же; а что касается",
+    "category": "союз",
+    "example_tr": "Hava güzel ise yürüyüşe çıkarız.",
+    "example_ru": "Если погода хорошая, пойдём гулять."
+  },
+  {
+    "id": 57,
+    "tr": "gerekmek",
+    "ru": "требоваться, быть нужным",
+    "category": "глагол",
+    "example_tr": "Biraz dinlenmem gerekiyor.",
+    "example_ru": "Мне нужно немного отдохнуть."
+  },
+  {
+    "id": 58,
+    "tr": "büyük",
+    "ru": "большой, старший",
+    "category": "прилагательное",
+    "example_tr": "İstanbul çok büyük bir şehir.",
+    "example_ru": "Стамбул — очень большой город."
+  },
+  {
+    "id": 59,
+    "tr": "veya",
+    "ru": "или",
+    "category": "союз",
+    "example_tr": "Çay veya kahve alır mısınız?",
+    "example_ru": "Вы возьмёте чай или кофе?"
+  },
+  {
+    "id": 60,
+    "tr": "üzer",
+    "ru": "на, над; поверхность",
+    "category": "послелог",
+    "example_tr": "Masanın üzerinde bir kitap var.",
+    "example_ru": "На столе лежит книга."
+  },
+  {
+    "id": 61,
+    "tr": "el",
+    "ru": "рука",
+    "category": "существительное",
+    "example_tr": "Ellerini yıka, lütfen.",
+    "example_ru": "Вымой руки, пожалуйста."
+  },
+  {
+    "id": 62,
+    "tr": "hak",
+    "ru": "право, доля; правда",
+    "category": "существительное",
+    "example_tr": "Herkesin eşit hakları var.",
+    "example_ru": "У всех равные права."
+  },
+  {
+    "id": 63,
+    "tr": "yaşamak",
+    "ru": "жить, проживать",
+    "category": "глагол",
+    "example_tr": "Bu şehirde yaşamak istiyorum.",
+    "example_ru": "Я хочу жить в этом городе."
+  },
+  {
+    "id": 64,
+    "tr": "ilk",
+    "ru": "первый, сначала",
+    "category": "прилагательное",
+    "example_tr": "Bu benim ilk Türkçe kitabım.",
+    "example_ru": "Это моя первая книга на турецком."
+  },
+  {
+    "id": 65,
+    "tr": "önce",
+    "ru": "раньше, сначала; до",
+    "category": "послелог",
+    "example_tr": "Kahvaltıdan önce duş alıyorum.",
+    "example_ru": "Перед завтраком я принимаю душ."
+  },
+  {
+    "id": 66,
+    "tr": "yeni",
+    "ru": "новый, свежий",
+    "category": "прилагательное",
+    "example_tr": "Yeni bir telefon aldım.",
+    "example_ru": "Я купил новый телефон."
+  },
+  {
+    "id": 67,
+    "tr": "dünya",
+    "ru": "мир, земля",
+    "category": "существительное",
+    "example_tr": "Dünya çok büyük.",
+    "example_ru": "Мир очень большой."
+  },
+  {
+    "id": 68,
+    "tr": "neden",
+    "ru": "почему; причина",
+    "category": "вопрос",
+    "example_tr": "Neden bu kadar geç kaldın?",
+    "example_ru": "Почему ты так поздно пришёл?"
+  },
+  {
+    "id": 69,
+    "tr": "şekil",
+    "ru": "форма, фигура, образ",
+    "category": "существительное",
+    "example_tr": "Bu şekil bir kalbe benziyor.",
+    "example_ru": "Эта фигура похожа на сердце."
+  },
+  {
+    "id": 70,
+    "tr": "bilgi",
+    "ru": "информация, знание",
+    "category": "существительное",
+    "example_tr": "Bu konuda daha fazla bilgi istiyorum.",
+    "example_ru": "Я хочу больше информации на эту тему."
+  },
+  {
+    "id": 71,
+    "tr": "yol",
+    "ru": "дорога, путь",
+    "category": "существительное",
+    "example_tr": "Bu yol havalimanına gidiyor.",
+    "example_ru": "Эта дорога ведёт в аэропорт."
+  },
+  {
+    "id": 72,
+    "tr": "iki",
+    "ru": "два",
+    "category": "числительное",
+    "example_tr": "İki bardak çay alabilir miyim?",
+    "example_ru": "Можно мне два стакана чая?"
+  },
+  {
+    "id": 73,
+    "tr": "bakmak",
+    "ru": "смотреть, присматривать",
+    "category": "глагол",
+    "example_tr": "Pencereye bakmak hoşuma gidiyor.",
+    "example_ru": "Мне нравится смотреть в окно."
+  },
+  {
+    "id": 74,
+    "tr": "sahip",
+    "ru": "обладатель, хозяин",
+    "category": "существительное",
+    "example_tr": "Kafenin sahibi çok kibar.",
+    "example_ru": "Хозяин кафе очень вежливый."
+  },
+  {
+    "id": 75,
+    "tr": "durum",
+    "ru": "ситуация, положение, состояние",
+    "category": "существительное",
+    "example_tr": "Durum sandığımdan daha iyi.",
+    "example_ru": "Ситуация лучше, чем я думал."
+  },
+  {
+    "id": 76,
+    "tr": "söylemek",
+    "ru": "говорить, сказать",
+    "category": "глагол",
+    "example_tr": "Sana bir şey söylemek istiyorum.",
+    "example_ru": "Я хочу тебе кое-что сказать."
+  },
+  {
+    "id": 77,
+    "tr": "mi",
+    "ru": "ли (вопросительная частица)",
+    "category": "частица",
+    "example_tr": "Bu çay sıcak mı?",
+    "example_ru": "Этот чай горячий?"
+  },
+  {
+    "id": 78,
+    "tr": "geçmek",
+    "ru": "проходить, переходить, проезжать",
+    "category": "глагол",
+    "example_tr": "Otobüs tam önümüzden geçti.",
+    "example_ru": "Автобус проехал прямо перед нами."
+  },
+  {
+    "id": 79,
+    "tr": "göre",
+    "ru": "по мнению, согласно, по сравнению",
+    "category": "послелог",
+    "example_tr": "Bana göre bu film çok sıkıcı.",
+    "example_ru": "По-моему, этот фильм очень скучный."
+  },
+  {
+    "id": 80,
+    "tr": "girmek",
+    "ru": "входить, поступать",
+    "category": "глагол",
+    "example_tr": "Bu kapıdan girmek yasak.",
+    "example_ru": "Входить через эту дверь запрещено."
+  },
+  {
+    "id": 81,
+    "tr": "çocuk",
+    "ru": "ребёнок",
+    "category": "существительное",
+    "example_tr": "Çocuk parkta oynuyor.",
+    "example_ru": "Ребёнок играет в парке."
+  },
+  {
+    "id": 82,
+    "tr": "güzel",
+    "ru": "красивый, хороший, приятный",
+    "category": "прилагательное",
+    "example_tr": "Bugün hava çok güzel.",
+    "example_ru": "Сегодня очень хорошая погода."
+  },
+  {
+    "id": 83,
+    "tr": "açmak",
+    "ru": "открывать, включать",
+    "category": "глагол",
+    "example_tr": "Pencereyi açmak ister misin?",
+    "example_ru": "Ты хочешь открыть окно?"
+  },
+  {
+    "id": 84,
+    "tr": "kişi",
+    "ru": "человек, личность",
+    "category": "существительное",
+    "example_tr": "Otobüste sadece üç kişi var.",
+    "example_ru": "В автобусе всего три человека."
+  },
+  {
+    "id": 85,
+    "tr": "ev",
+    "ru": "дом, квартира",
+    "category": "существительное",
+    "example_tr": "Evim okula çok yakın.",
+    "example_ru": "Мой дом очень близко к школе."
+  },
+  {
+    "id": 86,
+    "tr": "oyun",
+    "ru": "игра",
+    "category": "существительное",
+    "example_tr": "Bu oyun çocuklar için çok eğlenceli.",
+    "example_ru": "Эта игра очень весёлая для детей."
+  },
+  {
+    "id": 87,
+    "tr": "baş",
+    "ru": "голова; начало",
+    "category": "существительное",
+    "example_tr": "Başım biraz ağrıyor.",
+    "example_ru": "У меня немного болит голова."
+  },
+  {
+    "id": 88,
+    "tr": "biri",
+    "ru": "кто-то, один (из)",
+    "category": "местоимение",
+    "example_tr": "Kapıda biri var.",
+    "example_ru": "Кто-то стоит у двери."
+  },
+  {
+    "id": 89,
+    "tr": "önem",
+    "ru": "важность, значение",
+    "category": "существительное",
+    "example_tr": "Bu bilgi büyük önem taşıyor.",
+    "example_ru": "Эта информация имеет большое значение."
+  },
+  {
+    "id": 90,
+    "tr": "yüz",
+    "ru": "лицо; сто",
+    "category": "существительное",
+    "example_tr": "Yüzünü yıkamadan uyumam.",
+    "example_ru": "Я не ложусь спать, не умывшись."
+  },
+  {
+    "id": 91,
+    "tr": "fark",
+    "ru": "разница, различие",
+    "category": "существительное",
+    "example_tr": "İkisi arasında büyük bir fark var.",
+    "example_ru": "Между ними большая разница."
+  },
+  {
+    "id": 92,
+    "tr": "ülke",
+    "ru": "страна",
+    "category": "существительное",
+    "example_tr": "Hangi ülkeden geliyorsun?",
+    "example_ru": "Из какой страны ты приехал?"
+  },
+  {
+    "id": 93,
+    "tr": "düşünmek",
+    "ru": "думать, размышлять",
+    "category": "глагол",
+    "example_tr": "Bu konuyu düşünmek istiyorum.",
+    "example_ru": "Я хочу подумать над этим вопросом."
+  },
+  {
+    "id": 94,
+    "tr": "nasıl",
+    "ru": "как, каким образом",
+    "category": "вопрос",
+    "example_tr": "Nasıl yardımcı olabilirim?",
+    "example_ru": "Как я могу помочь?"
+  },
+  {
+    "id": 95,
+    "tr": "oluşmak",
+    "ru": "образовываться, состоять, возникать",
+    "category": "глагол",
+    "example_tr": "Takım beş oyuncudan oluşuyor.",
+    "example_ru": "Команда состоит из пяти игроков."
+  },
+  {
+    "id": 96,
+    "tr": "arkadaş",
+    "ru": "друг, подруга",
+    "category": "существительное",
+    "example_tr": "En iyi arkadaşım Ankara'da yaşıyor.",
+    "example_ru": "Моя лучшая подруга живёт в Анкаре."
+  },
+  {
+    "id": 97,
+    "tr": "yan",
+    "ru": "сторона, бок; рядом",
+    "category": "существительное",
+    "example_tr": "Yanımda oturmak ister misin?",
+    "example_ru": "Хочешь сесть рядом со мной?"
+  },
+  {
+    "id": 98,
+    "tr": "hal",
+    "ru": "состояние, положение; случай",
+    "category": "существительное",
+    "example_tr": "Bugün halim yok, erken yatacağım.",
+    "example_ru": "Сегодня я плохо себя чувствую, лягу пораньше."
+  },
+  {
+    "id": 99,
+    "tr": "karşı",
+    "ru": "напротив, против",
+    "category": "послелог",
+    "example_tr": "Evin karşısında büyük bir park var.",
+    "example_ru": "Напротив дома есть большой парк."
+  },
+  {
+    "id": 100,
+    "tr": "getirmek",
+    "ru": "приносить, приводить, привозить",
+    "category": "глагол",
+    "example_tr": "Misafirlere çay getirmek istiyorum.",
+    "example_ru": "Я хочу принести гостям чай."
+  },
+  {
+    "id": 101,
+    "tr": "hayat",
+    "ru": "жизнь",
+    "category": "существительное",
+    "example_tr": "Hayat çok kısa, tadını çıkar.",
+    "example_ru": "Жизнь очень коротка, наслаждайся ею."
+  },
+  {
+    "id": 102,
+    "tr": "ancak",
+    "ru": "однако, только",
+    "category": "союз",
+    "example_tr": "Çok çalıştı ancak başaramadı.",
+    "example_ru": "Он много работал, однако не смог добиться успеха."
+  },
+  {
+    "id": 103,
+    "tr": "diğer",
+    "ru": "другой, остальной",
+    "category": "прилагательное",
+    "example_tr": "Diğer odada kimse yok.",
+    "example_ru": "В другой комнате никого нет."
+  },
+  {
+    "id": 104,
+    "tr": "ad",
+    "ru": "имя, название",
+    "category": "существительное",
+    "example_tr": "Adınız nedir?",
+    "example_ru": "Как вас зовут?"
+  },
+  {
+    "id": 105,
+    "tr": "orta",
+    "ru": "середина; средний",
+    "category": "существительное",
+    "example_tr": "Masanın ortasında bir vazo var.",
+    "example_ru": "Посередине стола стоит ваза."
+  },
+  {
+    "id": 106,
+    "tr": "aynı",
+    "ru": "тот же, одинаковый",
+    "category": "прилагательное",
+    "example_tr": "Aynı okula gidiyoruz.",
+    "example_ru": "Мы ходим в одну и ту же школу."
+  },
+  {
+    "id": 107,
+    "tr": "kadın",
+    "ru": "женщина",
+    "category": "существительное",
+    "example_tr": "O kadın çok ünlü bir yazar.",
+    "example_ru": "Эта женщина — очень известная писательница."
+  },
+  {
+    "id": 108,
+    "tr": "sadece",
+    "ru": "только, лишь",
+    "category": "частица",
+    "example_tr": "Sadece bir sorum var.",
+    "example_ru": "У меня только один вопрос."
+  },
+  {
+    "id": 109,
+    "tr": "genel",
+    "ru": "общий, генеральный",
+    "category": "прилагательное",
+    "example_tr": "Genel olarak haklısın.",
+    "example_ru": "В целом ты прав."
+  },
+  {
+    "id": 110,
+    "tr": "bulmak",
+    "ru": "находить, считать",
+    "category": "глагол",
+    "example_tr": "Bu adresi bulmak çok zor.",
+    "example_ru": "Найти этот адрес очень трудно."
+  },
+  {
+    "id": 111,
+    "tr": "göstermek",
+    "ru": "показывать, демонстрировать",
+    "category": "глагол",
+    "example_tr": "Bana fotoğrafları göstermek ister misin?",
+    "example_ru": "Ты хочешь показать мне фотографии?"
+  },
+  {
+    "id": 112,
+    "tr": "fazla",
+    "ru": "слишком, много; лишний",
+    "category": "наречие",
+    "example_tr": "Bu ceket fazla pahalı.",
+    "example_ru": "Этот пиджак слишком дорогой."
+  },
+  {
+    "id": 113,
+    "tr": "şu",
+    "ru": "этот, тот; вот",
+    "category": "местоимение",
+    "example_tr": "Şu kitabı bana verir misin?",
+    "example_ru": "Передашь мне вон ту книгу?"
+  },
+  {
+    "id": 114,
+    "tr": "su",
+    "ru": "вода",
+    "category": "существительное",
+    "example_tr": "Bir bardak su alabilir miyim?",
+    "example_ru": "Можно мне стакан воды?"
+  },
+  {
+    "id": 115,
+    "tr": "başka",
+    "ru": "другой, ещё",
+    "category": "прилагательное",
+    "example_tr": "Başka bir fikrin var mı?",
+    "example_ru": "У тебя есть другая идея?"
+  },
+  {
+    "id": 116,
+    "tr": "ay",
+    "ru": "месяц; луна",
+    "category": "существительное",
+    "example_tr": "Bu ay çok yoğunum.",
+    "example_ru": "В этом месяце я очень занят."
+  },
+  {
+    "id": 117,
+    "tr": "kurmak",
+    "ru": "основывать, устанавливать, строить",
+    "category": "глагол",
+    "example_tr": "Burada yeni bir iş kurmak istiyorum.",
+    "example_ru": "Я хочу открыть здесь новый бизнес."
+  },
+  {
+    "id": 118,
+    "tr": "çekmek",
+    "ru": "тянуть, привлекать, снимать",
+    "category": "глагол",
+    "example_tr": "Bu fotoğrafı çekmek ister misin?",
+    "example_ru": "Ты хочешь сделать этот снимок?"
+  },
+  {
+    "id": 119,
+    "tr": "sonuç",
+    "ru": "результат, вывод",
+    "category": "существительное",
+    "example_tr": "Sonuç beklediğimizden iyi.",
+    "example_ru": "Результат лучше, чем мы ожидали."
+  },
+  {
+    "id": 120,
+    "tr": "gerçek",
+    "ru": "реальность; настоящий",
+    "category": "существительное",
+    "example_tr": "Bu gerçek mi, yoksa rüya mı?",
+    "example_ru": "Это реальность или сон?"
+  },
+  {
+    "id": 121,
+    "tr": "tüm",
+    "ru": "весь, целый",
+    "category": "прилагательное",
+    "example_tr": "Tüm gün evde çalıştım.",
+    "example_ru": "Я работал дома весь день."
+  },
+  {
+    "id": 122,
+    "tr": "an",
+    "ru": "миг, момент",
+    "category": "существительное",
+    "example_tr": "O an çok korktum.",
+    "example_ru": "В тот момент я очень испугался."
+  },
+  {
+    "id": 123,
+    "tr": "yani",
+    "ru": "то есть, значит",
+    "category": "союз",
+    "example_tr": "Yarın geliyorsun, yani cumartesi.",
+    "example_ru": "Ты приедешь завтра, то есть в субботу."
+  },
+  {
+    "id": 124,
+    "tr": "alan",
+    "ru": "область, сфера; поле",
+    "category": "существительное",
+    "example_tr": "Bu alan benim ilgimi çekiyor.",
+    "example_ru": "Эта область меня интересует."
+  },
+  {
+    "id": 125,
+    "tr": "konuşmak",
+    "ru": "говорить, разговаривать",
+    "category": "глагол",
+    "example_tr": "Seninle biraz konuşmak istiyorum.",
+    "example_ru": "Я хочу немного с тобой поговорить."
+  },
+  {
+    "id": 126,
+    "tr": "söz",
+    "ru": "слово, речь, обещание",
+    "category": "существительное",
+    "example_tr": "Söz veriyorum, yarın ararım.",
+    "example_ru": "Обещаю, завтра позвоню."
+  },
+  {
+    "id": 127,
+    "tr": "tarih",
+    "ru": "дата, история",
+    "category": "существительное",
+    "example_tr": "Bugünün tarihi ne?",
+    "example_ru": "Какое сегодня число?"
+  },
+  {
+    "id": 128,
+    "tr": "alt",
+    "ru": "низ; нижняя часть",
+    "category": "существительное",
+    "example_tr": "Kitap masanın altında.",
+    "example_ru": "Книга под столом."
+  },
+  {
+    "id": 129,
+    "tr": "bölge",
+    "ru": "регион, район, область",
+    "category": "существительное",
+    "example_tr": "Bu bölge çok güzel bir yer.",
+    "example_ru": "Этот регион — очень красивое место."
+  },
+  {
+    "id": 130,
+    "tr": "sorun",
+    "ru": "проблема, вопрос",
+    "category": "существительное",
+    "example_tr": "Endişelenme, sorun değil.",
+    "example_ru": "Не волнуйся, это не проблема."
+  },
+  {
+    "id": 131,
+    "tr": "bura",
+    "ru": "здесь, это место (разг.)",
+    "category": "местоимение",
+    "example_tr": "Bura çok kalabalık.",
+    "example_ru": "Здесь очень людно."
+  },
+  {
+    "id": 132,
+    "tr": "sağlamak",
+    "ru": "обеспечивать, предоставлять",
+    "category": "глагол",
+    "example_tr": "Bu iş bana iyi bir gelir sağlıyor.",
+    "example_ru": "Эта работа обеспечивает мне хороший доход."
+  },
+  {
+    "id": 133,
+    "tr": "sıra",
+    "ru": "очередь; ряд, парта",
+    "category": "существительное",
+    "example_tr": "Sırada çok insan var.",
+    "example_ru": "В очереди много людей."
+  },
+  {
+    "id": 134,
+    "tr": "dönem",
+    "ru": "период, семестр",
+    "category": "существительное",
+    "example_tr": "Bu dönem çok çalışmam gerekiyor.",
+    "example_ru": "В этот период мне нужно много работать."
+  },
+  {
+    "id": 135,
+    "tr": "saat",
+    "ru": "час, часы",
+    "category": "существительное",
+    "example_tr": "Saat kaç?",
+    "example_ru": "Который час?"
+  },
+  {
+    "id": 136,
+    "tr": "atmak",
+    "ru": "бросать, кидать",
+    "category": "глагол",
+    "example_tr": "Topu bana atmak ister misin?",
+    "example_ru": "Хочешь бросить мне мяч?"
+  },
+  {
+    "id": 137,
+    "tr": "sistem",
+    "ru": "система",
+    "category": "существительное",
+    "example_tr": "Bu sistem çok hızlı çalışıyor.",
+    "example_ru": "Эта система работает очень быстро."
+  },
+  {
+    "id": 138,
+    "tr": "doğru",
+    "ru": "правильный, верный; прямо",
+    "category": "прилагательное",
+    "example_tr": "Bu cevap doğru mu?",
+    "example_ru": "Этот ответ правильный?"
+  },
+  {
+    "id": 139,
+    "tr": "hem",
+    "ru": "и… и…; притом",
+    "category": "союз",
+    "example_tr": "Hem çay hem kahve var.",
+    "example_ru": "Есть и чай, и кофе."
+  },
+  {
+    "id": 140,
+    "tr": "hep",
+    "ru": "всегда, постоянно",
+    "category": "наречие",
+    "example_tr": "Hep aynı yere gidiyoruz.",
+    "example_ru": "Мы всегда ходим в одно и то же место."
+  },
+  {
+    "id": 141,
+    "tr": "yemek",
+    "ru": "еда, блюдо",
+    "category": "существительное",
+    "example_tr": "Yemek çok lezzetli.",
+    "example_ru": "Еда очень вкусная."
+  },
+  {
+    "id": 142,
+    "tr": "ilgili",
+    "ru": "связанный, касающийся",
+    "category": "прилагательное",
+    "example_tr": "Bu konuyla ilgili bir sorum var.",
+    "example_ru": "У меня есть вопрос по этой теме."
+  },
+  {
+    "id": 143,
+    "tr": "devam",
+    "ru": "продолжение; далее",
+    "category": "существительное",
+    "example_tr": "Hikâyenin devamı yarın.",
+    "example_ru": "Продолжение истории — завтра."
+  },
+  {
+    "id": 144,
+    "tr": "ön",
+    "ru": "перед, передняя часть",
+    "category": "существительное",
+    "example_tr": "Okulun önünde seni bekliyorum.",
+    "example_ru": "Я жду тебя перед школой."
+  },
+  {
+    "id": 145,
+    "tr": "gelişmek",
+    "ru": "развиваться, прогрессировать",
+    "category": "глагол",
+    "example_tr": "Türkçem her gün gelişiyor.",
+    "example_ru": "Мой турецкий с каждым днём улучшается."
+  },
+  {
+    "id": 146,
+    "tr": "böyle",
+    "ru": "такой, так",
+    "category": "наречие",
+    "example_tr": "Böyle bir şey beklemiyordum.",
+    "example_ru": "Я не ожидал ничего такого."
+  },
+  {
+    "id": 147,
+    "tr": "yazmak",
+    "ru": "писать",
+    "category": "глагол",
+    "example_tr": "Sana bir mektup yazmak istiyorum.",
+    "example_ru": "Я хочу написать тебе письмо."
+  },
+  {
+    "id": 148,
+    "tr": "birlikte",
+    "ru": "вместе, совместно",
+    "category": "наречие",
+    "example_tr": "Birlikte akşam yemeği yiyelim.",
+    "example_ru": "Давай вместе поужинаем."
+  },
+  {
+    "id": 149,
+    "tr": "gerek",
+    "ru": "нужно, необходимо",
+    "category": "связка",
+    "example_tr": "Biraz dinlenmen gerek.",
+    "example_ru": "Тебе нужно немного отдохнуть."
+  },
+  {
+    "id": 150,
+    "tr": "güç",
+    "ru": "сила, мощь; трудный",
+    "category": "существительное",
+    "example_tr": "Bu ilaç bana güç veriyor.",
+    "example_ru": "Это лекарство придаёт мне силы."
+  },
+  {
+    "id": 151,
+    "tr": "diye",
+    "ru": "чтобы; говоря, что",
+    "category": "союз",
+    "example_tr": "Üşümeyeyim diye kalın bir ceket giydim.",
+    "example_ru": "Я надел тёплую куртку, чтобы не замёрзнуть."
+  },
+  {
+    "id": 152,
+    "tr": "yaş",
+    "ru": "возраст",
+    "category": "существительное",
+    "example_tr": "Yaşın kaç?",
+    "example_ru": "Сколько тебе лет?"
+  },
+  {
+    "id": 153,
+    "tr": "beklemek",
+    "ru": "ждать, ожидать",
+    "category": "глагол",
+    "example_tr": "Sırada beklemek çok sıkıcı.",
+    "example_ru": "Ждать в очереди очень скучно."
+  },
+  {
+    "id": 154,
+    "tr": "değer",
+    "ru": "ценность, стоимость",
+    "category": "существительное",
+    "example_tr": "Bu tablonun değeri çok yüksek.",
+    "example_ru": "Стоимость этой картины очень высокая."
+  },
+  {
+    "id": 155,
+    "tr": "göz",
+    "ru": "глаз",
+    "category": "существительное",
+    "example_tr": "Gözlerin çok güzel.",
+    "example_ru": "У тебя очень красивые глаза."
+  },
+  {
+    "id": 156,
+    "tr": "sürmek",
+    "ru": "длиться, продолжаться; водить",
+    "category": "глагол",
+    "example_tr": "Toplantı iki saat sürdü.",
+    "example_ru": "Собрание длилось два часа."
+  },
+  {
+    "id": 157,
+    "tr": "görev",
+    "ru": "задача, обязанность, должность",
+    "category": "существительное",
+    "example_tr": "Bugünkü görevin nedir?",
+    "example_ru": "Какая у тебя сегодня задача?"
+  },
+  {
+    "id": 158,
+    "tr": "site",
+    "ru": "сайт; жилой комплекс",
+    "category": "существительное",
+    "example_tr": "Bu site çok hızlı açılıyor.",
+    "example_ru": "Этот сайт очень быстро открывается."
+  },
+  {
+    "id": 159,
+    "tr": "sevmek",
+    "ru": "любить, нравиться",
+    "category": "глагол",
+    "example_tr": "Birini sevmek güzel bir duygu.",
+    "example_ru": "Любить кого-то — прекрасное чувство."
+  },
+  {
+    "id": 160,
+    "tr": "dış",
+    "ru": "внешняя часть, внешний",
+    "category": "существительное",
+    "example_tr": "Evin dışı çok eski görünüyor.",
+    "example_ru": "Дом снаружи выглядит очень старым."
+  },
+  {
+    "id": 161,
+    "tr": "bazı",
+    "ru": "некоторые, иной",
+    "category": "местоимение",
+    "example_tr": "Bazı insanlar sabah koşuyor.",
+    "example_ru": "Некоторые люди бегают по утрам."
+  },
+  {
+    "id": 162,
+    "tr": "devlet",
+    "ru": "государство",
+    "category": "существительное",
+    "example_tr": "Devlet bu projeyi destekliyor.",
+    "example_ru": "Государство поддерживает этот проект."
+  },
+  {
+    "id": 163,
+    "tr": "bütün",
+    "ru": "целый, весь; полностью",
+    "category": "прилагательное",
+    "example_tr": "Bütün aile birlikte yemek yedi.",
+    "example_ru": "Вся семья поужинала вместе."
+  },
+  {
+    "id": 164,
+    "tr": "yüksek",
+    "ru": "высокий; высший",
+    "category": "прилагательное",
+    "example_tr": "Bu bina çok yüksek.",
+    "example_ru": "Это здание очень высокое."
+  },
+  {
+    "id": 165,
+    "tr": "süre",
+    "ru": "срок, продолжительность",
+    "category": "существительное",
+    "example_tr": "Kursun süresi üç ay.",
+    "example_ru": "Курс длится три месяца."
+  },
+  {
+    "id": 166,
+    "tr": "tek",
+    "ru": "единственный, один; нечётный",
+    "category": "прилагательное",
+    "example_tr": "Tek bir sorum var.",
+    "example_ru": "У меня один-единственный вопрос."
+  },
+  {
+    "id": 167,
+    "tr": "zor",
+    "ru": "трудный, сложный; едва",
+    "category": "прилагательное",
+    "example_tr": "Bu soru çok zor.",
+    "example_ru": "Этот вопрос очень трудный."
+  },
+  {
+    "id": 168,
+    "tr": "aramak",
+    "ru": "искать, звонить",
+    "category": "глагол",
+    "example_tr": "İnternette iş aramak kolay.",
+    "example_ru": "Искать работу в интернете легко."
+  },
+  {
+    "id": 169,
+    "tr": "kazanmak",
+    "ru": "зарабатывать, выигрывать, приобретать",
+    "category": "глагол",
+    "example_tr": "Biraz para kazanmak istiyorum.",
+    "example_ru": "Я хочу немного заработать."
+  },
+  {
+    "id": 170,
+    "tr": "para",
+    "ru": "деньги",
+    "category": "существительное",
+    "example_tr": "Hiç param yok.",
+    "example_ru": "У меня совсем нет денег."
+  },
+  {
+    "id": 171,
+    "tr": "alınmak",
+    "ru": "обижаться; приобретаться",
+    "category": "глагол",
+    "example_tr": "Böyle bir şeye alınmak anlamsız.",
+    "example_ru": "Обижаться на такое бессмысленно."
+  },
+  {
+    "id": 172,
+    "tr": "katmak",
+    "ru": "добавлять, включать",
+    "category": "глагол",
+    "example_tr": "Çaya biraz şeker katmak ister misin?",
+    "example_ru": "Хочешь добавить в чай немного сахара?"
+  },
+  {
+    "id": 173,
+    "tr": "film",
+    "ru": "фильм",
+    "category": "существительное",
+    "example_tr": "Bu film çok sürükleyici.",
+    "example_ru": "Этот фильм очень захватывающий."
+  },
+  {
+    "id": 174,
+    "tr": "eğitim",
+    "ru": "образование, обучение",
+    "category": "существительное",
+    "example_tr": "İyi bir eğitim almak istiyorum.",
+    "example_ru": "Я хочу получить хорошее образование."
+  },
+  {
+    "id": 175,
+    "tr": "sayı",
+    "ru": "число, количество",
+    "category": "существительное",
+    "example_tr": "Bu sayı çok büyük.",
+    "example_ru": "Это число очень большое."
+  },
+  {
+    "id": 176,
+    "tr": "tutmak",
+    "ru": "держать, ловить, занимать",
+    "category": "глагол",
+    "example_tr": "Kapıyı tutmak ister misin?",
+    "example_ru": "Подержишь дверь?"
+  },
+  {
+    "id": 177,
+    "tr": "ölmek",
+    "ru": "умирать",
+    "category": "глагол",
+    "example_tr": "Ölmek istemiyorum, yaşamak istiyorum.",
+    "example_ru": "Я не хочу умирать, я хочу жить."
+  },
+  {
+    "id": 178,
+    "tr": "çünkü",
+    "ru": "потому что, ведь",
+    "category": "союз",
+    "example_tr": "Gitmem gerek, çünkü ödevim var.",
+    "example_ru": "Мне нужно идти, потому что у меня домашнее задание."
+  },
+  {
+    "id": 179,
+    "tr": "hiç",
+    "ru": "совсем, никогда, вовсе",
+    "category": "наречие",
+    "example_tr": "Hiç vaktim yok.",
+    "example_ru": "У меня совсем нет времени."
+  },
+  {
+    "id": 180,
+    "tr": "durmak",
+    "ru": "стоять, останавливаться",
+    "category": "глагол",
+    "example_tr": "Burada durmak yasak mı?",
+    "example_ru": "Здесь стоять запрещено?"
+  },
+  {
+    "id": 181,
+    "tr": "karar",
+    "ru": "решение",
+    "category": "существительное",
+    "example_tr": "Bu karar çok önemli.",
+    "example_ru": "Это решение очень важное."
+  },
+  {
+    "id": 182,
+    "tr": "düzenlemek",
+    "ru": "организовывать, устраивать, редактировать",
+    "category": "глагол",
+    "example_tr": "Yarın bir parti düzenlemek istiyorum.",
+    "example_ru": "Я хочу устроить завтра вечеринку."
+  },
+  {
+    "id": 183,
+    "tr": "üye",
+    "ru": "член (организации)",
+    "category": "существительное",
+    "example_tr": "Kulübün yeni bir üyesiyim.",
+    "example_ru": "Я новый член клуба."
+  },
+  {
+    "id": 184,
+    "tr": "başkan",
+    "ru": "председатель, президент, глава",
+    "category": "существительное",
+    "example_tr": "Başkan bugün bir konuşma yapacak.",
+    "example_ru": "Председатель сегодня выступит с речью."
+  },
+  {
+    "id": 185,
+    "tr": "erkek",
+    "ru": "мужчина; мужской",
+    "category": "существительное",
+    "example_tr": "O erkek kim?",
+    "example_ru": "Кто этот мужчина?"
+  },
+  {
+    "id": 186,
+    "tr": "az",
+    "ru": "мало, немного; меньший",
+    "category": "наречие",
+    "example_tr": "Az uyudum, çok yorgunum.",
+    "example_ru": "Я мало спал, очень устал."
+  },
+  {
+    "id": 187,
+    "tr": "anlamak",
+    "ru": "понимать",
+    "category": "глагол",
+    "example_tr": "Seni anlamak istiyorum.",
+    "example_ru": "Я хочу тебя понять."
+  },
+  {
+    "id": 188,
+    "tr": "bugün",
+    "ru": "сегодня",
+    "category": "наречие",
+    "example_tr": "Bugün çok güzel bir gün.",
+    "example_ru": "Сегодня прекрасный день."
+  },
+  {
+    "id": 189,
+    "tr": "bile",
+    "ru": "даже",
+    "category": "частица",
+    "example_tr": "Bunu çocuklar bile biliyor.",
+    "example_ru": "Это знают даже дети."
+  },
+  {
+    "id": 190,
+    "tr": "belediye",
+    "ru": "муниципалитет, мэрия",
+    "category": "существительное",
+    "example_tr": "Belediye parkı yeniledi.",
+    "example_ru": "Муниципалитет обновил парк."
+  },
+  {
+    "id": 191,
+    "tr": "isim",
+    "ru": "название, имя",
+    "category": "существительное",
+    "example_tr": "Bu çiçeğin ismi nedir?",
+    "example_ru": "Как называется этот цветок?"
+  },
+  {
+    "id": 192,
+    "tr": "izlemek",
+    "ru": "смотреть, следить, наблюдать",
+    "category": "глагол",
+    "example_tr": "Akşamları dizi izlemek istiyorum.",
+    "example_ru": "По вечерам я хочу смотреть сериалы."
+  },
+  {
+    "id": 193,
+    "tr": "kitap",
+    "ru": "книга",
+    "category": "существительное",
+    "example_tr": "Bu kitap çok sürükleyici.",
+    "example_ru": "Эта книга очень увлекательная."
+  },
+  {
+    "id": 194,
+    "tr": "anlatmak",
+    "ru": "рассказывать, объяснять",
+    "category": "глагол",
+    "example_tr": "Bana hikâyeyi anlatmak ister misin?",
+    "example_ru": "Расскажешь мне эту историю?"
+  },
+  {
+    "id": 195,
+    "tr": "bırakmak",
+    "ru": "оставлять, бросать",
+    "category": "глагол",
+    "example_tr": "Sigarayı bırakmak istiyorum.",
+    "example_ru": "Я хочу бросить курить."
+  },
+  {
+    "id": 196,
+    "tr": "artık",
+    "ru": "больше не; теперь; остаток",
+    "category": "наречие",
+    "example_tr": "Artık sigara içmiyorum.",
+    "example_ru": "Я больше не курю."
+  },
+  {
+    "id": 197,
+    "tr": "bölüm",
+    "ru": "часть, раздел, эпизод, отдел",
+    "category": "существительное",
+    "example_tr": "Dizinin yeni bölümü çok güzeldi.",
+    "example_ru": "Новая серия сериала была очень хорошей."
+  },
+  {
+    "id": 198,
+    "tr": "aile",
+    "ru": "семья",
+    "category": "существительное",
+    "example_tr": "Ailemle birlikte yaşıyorum.",
+    "example_ru": "Я живу вместе с семьёй."
+  },
+  {
+    "id": 199,
+    "tr": "üniversite",
+    "ru": "университет",
+    "category": "существительное",
+    "example_tr": "Üniversite öğrencisiyim.",
+    "example_ru": "Я студент университета."
+  },
+  {
+    "id": 200,
+    "tr": "değişmek",
+    "ru": "меняться, изменяться",
+    "category": "глагол",
+    "example_tr": "Hayat her gün değişiyor.",
+    "example_ru": "Жизнь меняется каждый день."
+  },
+  {
+    "id": 201,
+    "tr": "açıklamak",
+    "ru": "объяснять, разъяснять",
+    "category": "глагол",
+    "example_tr": "Kuralı bana açıklamak ister misin?",
+    "example_ru": "Объяснишь мне правило?"
+  },
+  {
+    "id": 202,
+    "tr": "etki",
+    "ru": "влияние, воздействие",
+    "category": "существительное",
+    "example_tr": "Bu ilacın hiçbir etkisi yok.",
+    "example_ru": "У этого лекарства нет никакого эффекта."
+  },
+  {
+    "id": 203,
+    "tr": "hareket",
+    "ru": "движение, действие; поступок",
+    "category": "существительное",
+    "example_tr": "Bu hareket beni çok duygulandırdı.",
+    "example_ru": "Этот поступок меня очень растрогал."
+  },
+  {
+    "id": 204,
+    "tr": "halk",
+    "ru": "народ, публика",
+    "category": "существительное",
+    "example_tr": "Halk bu kararı destekliyor.",
+    "example_ru": "Народ поддерживает это решение."
+  },
+  {
+    "id": 205,
+    "tr": "dil",
+    "ru": "язык (орган; речь)",
+    "category": "существительное",
+    "example_tr": "Türkçe çok güzel bir dil.",
+    "example_ru": "Турецкий — очень красивый язык."
+  },
+  {
+    "id": 206,
+    "tr": "herkes",
+    "ru": "все, каждый",
+    "category": "местоимение",
+    "example_tr": "Herkes burada mı?",
+    "example_ru": "Все здесь?"
+  },
+  {
+    "id": 207,
+    "tr": "tam",
+    "ru": "полный, ровно, точно",
+    "category": "прилагательное",
+    "example_tr": "Tam bir saat bekledim.",
+    "example_ru": "Я прождал ровно час."
+  },
+  {
+    "id": 208,
+    "tr": "başarı",
+    "ru": "успех",
+    "category": "существительное",
+    "example_tr": "Bu büyük bir başarı.",
+    "example_ru": "Это большой успех."
+  },
+  {
+    "id": 209,
+    "tr": "okumak",
+    "ru": "читать, учиться",
+    "category": "глагол",
+    "example_tr": "Kitap okumak çok faydalı.",
+    "example_ru": "Читать книги очень полезно."
+  },
+  {
+    "id": 210,
+    "tr": "parti",
+    "ru": "вечеринка; партия",
+    "category": "существительное",
+    "example_tr": "Bu akşam bir partiye gidiyorum.",
+    "example_ru": "Сегодня вечером я иду на вечеринку."
+  },
+  {
+    "id": 211,
+    "tr": "taşımak",
+    "ru": "нести, перевозить, переносить",
+    "category": "глагол",
+    "example_tr": "Bu çantayı taşımak çok zor.",
+    "example_ru": "Нести эту сумку очень трудно."
+  },
+  {
+    "id": 212,
+    "tr": "dönmek",
+    "ru": "возвращаться, поворачиваться",
+    "category": "глагол",
+    "example_tr": "Eve dönmek istiyorum.",
+    "example_ru": "Я хочу вернуться домой."
+  },
+  {
+    "id": 213,
+    "tr": "ayrıca",
+    "ru": "кроме того, также",
+    "category": "союз",
+    "example_tr": "Ayrıca sana bir hediyem var.",
+    "example_ru": "Кроме того, у меня для тебя есть подарок."
+  },
+  {
+    "id": 214,
+    "tr": "anlam",
+    "ru": "смысл, значение",
+    "category": "существительное",
+    "example_tr": "Bu kelimenin anlamı nedir?",
+    "example_ru": "Какое значение у этого слова?"
+  },
+  {
+    "id": 215,
+    "tr": "yakın",
+    "ru": "близкий, рядом",
+    "category": "прилагательное",
+    "example_tr": "Okul evime çok yakın.",
+    "example_ru": "Школа очень близко к моему дому."
+  },
+  {
+    "id": 216,
+    "tr": "biraz",
+    "ru": "немного, чуть-чуть",
+    "category": "наречие",
+    "example_tr": "Biraz daha çay ister misin?",
+    "example_ru": "Хочешь ещё немного чая?"
+  },
+  {
+    "id": 217,
+    "tr": "grup",
+    "ru": "группа",
+    "category": "существительное",
+    "example_tr": "Bu grup çok yetenekli.",
+    "example_ru": "Эта группа очень талантливая."
+  },
+  {
+    "id": 218,
+    "tr": "uzun",
+    "ru": "длинный, долгий",
+    "category": "прилагательное",
+    "example_tr": "Bugün çok uzun bir gün oldu.",
+    "example_ru": "Сегодня был очень долгий день."
+  },
+  {
+    "id": 219,
+    "tr": "özellik",
+    "ru": "особенность, свойство",
+    "category": "существительное",
+    "example_tr": "Bu telefonun en güzel özelliği ne?",
+    "example_ru": "Какая самая лучшая особенность этого телефона?"
+  },
+  {
+    "id": 220,
+    "tr": "ilçe",
+    "ru": "район (административный)",
+    "category": "существительное",
+    "example_tr": "Hangi ilçede oturuyorsun?",
+    "example_ru": "В каком районе ты живёшь?"
+  },
+  {
+    "id": 221,
+    "tr": "geri",
+    "ru": "назад, обратно; задний",
+    "category": "наречие",
+    "example_tr": "Biraz geri gider misin?",
+    "example_ru": "Отойдёшь немного назад?"
+  },
+  {
+    "id": 222,
+    "tr": "olay",
+    "ru": "событие, происшествие, случай",
+    "category": "существительное",
+    "example_tr": "Bu olay herkesi şaşırttı.",
+    "example_ru": "Это событие всех удивило."
+  },
+  {
+    "id": 223,
+    "tr": "yapı",
+    "ru": "структура, строение, здание",
+    "category": "существительное",
+    "example_tr": "Bu yapı çok eski.",
+    "example_ru": "Это строение очень старое."
+  },
+  {
+    "id": 224,
+    "tr": "yine",
+    "ru": "снова, опять; всё же",
+    "category": "наречие",
+    "example_tr": "Yine geç kaldın.",
+    "example_ru": "Ты опять опоздал."
+  },
+  {
+    "id": 225,
+    "tr": "hız",
+    "ru": "скорость",
+    "category": "существительное",
+    "example_tr": "Lütfen hız yapmayın.",
+    "example_ru": "Пожалуйста, не превышайте скорость."
+  },
+  {
+    "id": 226,
+    "tr": "üzere",
+    "ru": "чтобы; до (встречи); над",
+    "category": "послелог",
+    "example_tr": "Yarın görüşmek üzere!",
+    "example_ru": "До завтра, до встречи!"
+  },
+  {
+    "id": 227,
+    "tr": "üst",
+    "ru": "верх, верхняя часть; верхний",
+    "category": "существительное",
+    "example_tr": "Kitap masanın üstünde.",
+    "example_ru": "Книга на столе."
+  },
+  {
+    "id": 228,
+    "tr": "madde",
+    "ru": "вещество; статья, пункт",
+    "category": "существительное",
+    "example_tr": "Kanunun birinci maddesi çok önemli.",
+    "example_ru": "Первая статья закона очень важна."
+  },
+  {
+    "id": 229,
+    "tr": "satmak",
+    "ru": "продавать",
+    "category": "глагол",
+    "example_tr": "Evini satmak istiyor musun?",
+    "example_ru": "Ты хочешь продать свой дом?"
+  },
+  {
+    "id": 230,
+    "tr": "oynamak",
+    "ru": "играть, танцевать",
+    "category": "глагол",
+    "example_tr": "Futbol oynamak çok eğlenceli.",
+    "example_ru": "Играть в футбол очень весело."
+  },
+  {
+    "id": 231,
+    "tr": "haber",
+    "ru": "новость, известие",
+    "category": "существительное",
+    "example_tr": "Sana güzel bir haberim var.",
+    "example_ru": "У меня для тебя хорошая новость."
+  },
+  {
+    "id": 232,
+    "tr": "şirket",
+    "ru": "компания, фирма",
+    "category": "существительное",
+    "example_tr": "Bu şirket çok hızlı büyüyor.",
+    "example_ru": "Эта компания очень быстро растёт."
+  },
+  {
+    "id": 233,
+    "tr": "ses",
+    "ru": "звук, голос",
+    "category": "существительное",
+    "example_tr": "Sesini duyamıyorum.",
+    "example_ru": "Я не слышу тебя."
+  },
+  {
+    "id": 234,
+    "tr": "eğer",
+    "ru": "если",
+    "category": "союз",
+    "example_tr": "Eğer gelirsen çok sevinirim.",
+    "example_ru": "Если ты придёшь, я очень обрадуюсь."
+  },
+  {
+    "id": 235,
+    "tr": "dikkat",
+    "ru": "внимание, осторожность",
+    "category": "существительное",
+    "example_tr": "Dikkat et, zemin ıslak.",
+    "example_ru": "Осторожно, пол мокрый."
+  },
+  {
+    "id": 236,
+    "tr": "sormak",
+    "ru": "спрашивать, задавать вопрос",
+    "category": "глагол",
+    "example_tr": "Sana bir şey sormak istiyorum.",
+    "example_ru": "Я хочу тебя кое-что спросить."
+  },
+  {
+    "id": 237,
+    "tr": "belirmek",
+    "ru": "появляться, возникать",
+    "category": "глагол",
+    "example_tr": "Ufukta bir gemi belirdi.",
+    "example_ru": "На горизонте показался корабль."
+  },
+  {
+    "id": 238,
+    "tr": "kaynak",
+    "ru": "источник, ресурс",
+    "category": "существительное",
+    "example_tr": "Bu bilginin kaynağı nedir?",
+    "example_ru": "Каков источник этой информации?"
+  },
+  {
+    "id": 239,
+    "tr": "şimdi",
+    "ru": "сейчас, теперь",
+    "category": "наречие",
+    "example_tr": "Şimdi dışarı çıkmak istemiyorum.",
+    "example_ru": "Сейчас я не хочу выходить на улицу."
+  },
+  {
+    "id": 240,
+    "tr": "özel",
+    "ru": "особый, специальный; частный",
+    "category": "прилагательное",
+    "example_tr": "Bugün benim için özel bir gün.",
+    "example_ru": "Сегодня для меня особенный день."
+  },
+  {
+    "id": 241,
+    "tr": "adam",
+    "ru": "мужчина, человек",
+    "category": "существительное",
+    "example_tr": "O adam çok yardımsever.",
+    "example_ru": "Тот мужчина очень отзывчивый."
+  },
+  {
+    "id": 242,
+    "tr": "sağlık",
+    "ru": "здоровье",
+    "category": "существительное",
+    "example_tr": "Sağlık her şeyden önemli.",
+    "example_ru": "Здоровье важнее всего."
+  },
+  {
+    "id": 243,
+    "tr": "içeri",
+    "ru": "внутрь, внутри",
+    "category": "наречие",
+    "example_tr": "Hava soğuk, içeri girelim.",
+    "example_ru": "На улице холодно, давай зайдём внутрь."
+  },
+  {
+    "id": 244,
+    "tr": "merkez",
+    "ru": "центр",
+    "category": "существительное",
+    "example_tr": "Otel şehrin merkezinde.",
+    "example_ru": "Отель находится в центре города."
+  },
+  {
+    "id": 245,
+    "tr": "hafta",
+    "ru": "неделя",
+    "category": "существительное",
+    "example_tr": "Gelecek hafta tatil başlıyor.",
+    "example_ru": "На следующей неделе начинаются каникулы."
+  },
+  {
+    "id": 246,
+    "tr": "geçirmek",
+    "ru": "проводить (время); проводить, переправлять",
+    "category": "глагол",
+    "example_tr": "Hafta sonunu ailemle geçirmek istiyorum.",
+    "example_ru": "Я хочу провести выходные с семьёй."
+  },
+  {
+    "id": 247,
+    "tr": "düşmek",
+    "ru": "падать, снижаться",
+    "category": "глагол",
+    "example_tr": "Çocuk ağaçtan düşmek üzere.",
+    "example_ru": "Ребёнок вот-вот упадёт с дерева."
+  },
+  {
+    "id": 248,
+    "tr": "ihtiyaç",
+    "ru": "потребность, нужда",
+    "category": "существительное",
+    "example_tr": "Su içmeye ihtiyacım var.",
+    "example_ru": "Мне нужно попить воды."
+  },
+  {
+    "id": 249,
+    "tr": "baba",
+    "ru": "отец, папа",
+    "category": "существительное",
+    "example_tr": "Babam çok iyi bir aşçı.",
+    "example_ru": "Мой папа очень хороший повар."
+  },
+  {
+    "id": 250,
+    "tr": "soru",
+    "ru": "вопрос",
+    "category": "существительное",
+    "example_tr": "Öğretmen bana bir soru sordu.",
+    "example_ru": "Учитель задал мне вопрос."
+  },
+  {
+    "id": 251,
+    "tr": "öyle",
+    "ru": "так, такой; столь",
+    "category": "наречие",
+    "example_tr": "Öyle yoruldum ki hemen uyuyacağım.",
+    "example_ru": "Я так устал, что сейчас же усну."
+  },
+  {
+    "id": 252,
+    "tr": "koymak",
+    "ru": "класть, ставить",
+    "category": "глагол",
+    "example_tr": "Kitabı masaya koymak ister misin?",
+    "example_ru": "Хочешь положить книгу на стол?"
+  },
+  {
+    "id": 253,
+    "tr": "şehir",
+    "ru": "город",
+    "category": "существительное",
+    "example_tr": "Bu şehir çok canlı.",
+    "example_ru": "Этот город очень оживлённый."
+  },
+  {
+    "id": 254,
+    "tr": "il",
+    "ru": "провинция; область",
+    "category": "существительное",
+    "example_tr": "Hangi ilden geliyorsun?",
+    "example_ru": "Из какой провинции ты приехал?"
+  },
+  {
+    "id": 255,
+    "tr": "yönetim",
+    "ru": "управление, руководство, администрация",
+    "category": "существительное",
+    "example_tr": "Yönetim yeni bir karar aldı.",
+    "example_ru": "Руководство приняло новое решение."
+  },
+  {
+    "id": 256,
+    "tr": "ürün",
+    "ru": "продукт, товар, изделие",
+    "category": "существительное",
+    "example_tr": "Bu ürün çok kaliteli.",
+    "example_ru": "Этот товар очень качественный."
+  },
+  {
+    "id": 257,
+    "tr": "artmak",
+    "ru": "увеличиваться, возрастать",
+    "category": "глагол",
+    "example_tr": "Fiyatlar her gün artıyor.",
+    "example_ru": "Цены растут каждый день."
+  },
+  {
+    "id": 258,
+    "tr": "seçmek",
+    "ru": "выбирать",
+    "category": "глагол",
+    "example_tr": "Hangi elbiseyi seçmek istersin?",
+    "example_ru": "Какое платье ты хочешь выбрать?"
+  },
+  {
+    "id": 259,
+    "tr": "program",
+    "ru": "программа",
+    "category": "существительное",
+    "example_tr": "Bu programı çok faydalı buluyorum.",
+    "example_ru": "Я нахожу эту программу очень полезной."
+  },
+  {
+    "id": 260,
+    "tr": "araç",
+    "ru": "транспортное средство; инструмент, средство",
+    "category": "существительное",
+    "example_tr": "Okula hangi araçla gidiyorsun?",
+    "example_ru": "На чём ты ездишь в школу?"
+  },
+  {
+    "id": 261,
+    "tr": "savaş",
+    "ru": "война",
+    "category": "существительное",
+    "example_tr": "Savaş çok kötü bir şey.",
+    "example_ru": "Война — это нечто ужасное."
+  },
+  {
+    "id": 262,
+    "tr": "duymak",
+    "ru": "слышать, чувствовать",
+    "category": "глагол",
+    "example_tr": "Bu haberi duymak beni çok üzdü.",
+    "example_ru": "Я очень расстроился, услышав эту новость."
+  },
+  {
+    "id": 263,
+    "tr": "kabul",
+    "ru": "принятие, согласие; приём",
+    "category": "существительное",
+    "example_tr": "Teklifini kabul ediyorum.",
+    "example_ru": "Я принимаю твоё предложение."
+  },
+  {
+    "id": 264,
+    "tr": "oda",
+    "ru": "комната; номер (в отеле)",
+    "category": "существительное",
+    "example_tr": "Otel odası çok temizdi.",
+    "example_ru": "Номер в отеле был очень чистым."
+  },
+  {
+    "id": 265,
+    "tr": "açık",
+    "ru": "открытый, ясный, светлый",
+    "category": "прилагательное",
+    "example_tr": "Pencere açık, biraz üşüyorum.",
+    "example_ru": "Окно открыто, я немного мёрзну."
+  },
+  {
+    "id": 266,
+    "tr": "zaten",
+    "ru": "уже, и так, вообще",
+    "category": "наречие",
+    "example_tr": "Ben zaten biliyorum.",
+    "example_ru": "Я и так знаю."
+  },
+  {
+    "id": 267,
+    "tr": "ulaşmak",
+    "ru": "достигать, добираться",
+    "category": "глагол",
+    "example_tr": "Eve ulaşmak bir saat sürdü.",
+    "example_ru": "Добираться до дома заняло час."
+  },
+  {
+    "id": 268,
+    "tr": "eski",
+    "ru": "старый, прежний, бывший",
+    "category": "прилагательное",
+    "example_tr": "Bu eski bir fotoğraf.",
+    "example_ru": "Это старая фотография."
+  },
+  {
+    "id": 269,
+    "tr": "telefon",
+    "ru": "телефон",
+    "category": "существительное",
+    "example_tr": "Telefonun çalıyor.",
+    "example_ru": "У тебя звонит телефон."
+  },
+  {
+    "id": 270,
+    "tr": "çeşit",
+    "ru": "вид, разновидность, сорт",
+    "category": "существительное",
+    "example_tr": "Bu çayın kaç çeşidi var?",
+    "example_ru": "Сколько сортов этого чая есть?"
+  },
+  {
+    "id": 271,
+    "tr": "küçük",
+    "ru": "маленький, младший",
+    "category": "прилагательное",
+    "example_tr": "Küçük bir köyde doğdum.",
+    "example_ru": "Я родился в маленькой деревне."
+  },
+  {
+    "id": 272,
+    "tr": "takım",
+    "ru": "команда; комплект, набор",
+    "category": "существительное",
+    "example_tr": "Takımımız dün kazandı.",
+    "example_ru": "Наша команда вчера выиграла."
+  },
+  {
+    "id": 273,
+    "tr": "ardından",
+    "ru": "затем, после этого; вслед за",
+    "category": "наречие",
+    "example_tr": "Önce çorba içtik, ardından tatlı yedik.",
+    "example_ru": "Сначала мы поели суп, затем десерт."
+  },
+  {
+    "id": 274,
+    "tr": "hizmet",
+    "ru": "услуга, обслуживание, служба",
+    "category": "существительное",
+    "example_tr": "Bu otelin hizmeti çok iyi.",
+    "example_ru": "Обслуживание в этом отеле очень хорошее."
+  },
+  {
+    "id": 275,
+    "tr": "bağ",
+    "ru": "связь, узы",
+    "category": "существительное",
+    "example_tr": "İkimiz arasında güçlü bir bağ var.",
+    "example_ru": "Между нами сильная связь."
+  },
+  {
+    "id": 276,
+    "tr": "okul",
+    "ru": "школа",
+    "category": "существительное",
+    "example_tr": "Okul eve çok yakın.",
+    "example_ru": "Школа очень близко к дому."
+  },
+  {
+    "id": 277,
+    "tr": "kız",
+    "ru": "девочка, девушка; дочь",
+    "category": "существительное",
+    "example_tr": "O kız çok güzel gülüyor.",
+    "example_ru": "Та девушка очень красиво улыбается."
+  },
+  {
+    "id": 278,
+    "tr": "öğrenmek",
+    "ru": "учить, узнавать",
+    "category": "глагол",
+    "example_tr": "Türkçe öğrenmek çok keyifli.",
+    "example_ru": "Учить турецкий очень приятно."
+  },
+  {
+    "id": 279,
+    "tr": "tür",
+    "ru": "вид, род, сорт",
+    "category": "существительное",
+    "example_tr": "Ne tür müzik dinliyorsun?",
+    "example_ru": "Какую музыку ты слушаешь?"
+  },
+  {
+    "id": 280,
+    "tr": "işte",
+    "ru": "вот, именно",
+    "category": "частица",
+    "example_tr": "İşte benim evim!",
+    "example_ru": "Вот мой дом!"
+  },
+  {
+    "id": 281,
+    "tr": "anne",
+    "ru": "мать, мама",
+    "category": "существительное",
+    "example_tr": "Annem çok lezzetli yemek yapar.",
+    "example_ru": "Моя мама очень вкусно готовит."
+  },
+  {
+    "id": 282,
+    "tr": "tanımak",
+    "ru": "знать, узнавать, быть знакомым",
+    "category": "глагол",
+    "example_tr": "Onu tanımak ister misin?",
+    "example_ru": "Хочешь узнать его поближе?"
+  },
+  {
+    "id": 283,
+    "tr": "amaç",
+    "ru": "цель, назначение",
+    "category": "существительное",
+    "example_tr": "Bu kursun amacı ne?",
+    "example_ru": "Какова цель этого курса?"
+  },
+  {
+    "id": 284,
+    "tr": "hemen",
+    "ru": "сейчас же, сразу, немедленно",
+    "category": "наречие",
+    "example_tr": "Hemen geliyorum, bekle!",
+    "example_ru": "Я сейчас же приду, подожди!"
+  },
+  {
+    "id": 285,
+    "tr": "uygulama",
+    "ru": "приложение; применение, практика",
+    "category": "существительное",
+    "example_tr": "Bu uygulama çok kullanışlı.",
+    "example_ru": "Это приложение очень удобное."
+  },
+  {
+    "id": 286,
+    "tr": "yorum",
+    "ru": "комментарий, отзыв, толкование",
+    "category": "существительное",
+    "example_tr": "Yorumun için teşekkür ederim.",
+    "example_ru": "Спасибо за твой комментарий."
+  },
+  {
+    "id": 287,
+    "tr": "birçok",
+    "ru": "многие, множество",
+    "category": "местоимение",
+    "example_tr": "Birçok insan bunu biliyor.",
+    "example_ru": "Многие люди это знают."
+  },
+  {
+    "id": 288,
+    "tr": "yazı",
+    "ru": "текст, статья, письмо; письменность",
+    "category": "существительное",
+    "example_tr": "Bu yazı çok ilginç.",
+    "example_ru": "Эта статья очень интересная."
+  },
+  {
+    "id": 289,
+    "tr": "akıl",
+    "ru": "ум, разум, рассудок",
+    "category": "существительное",
+    "example_tr": "Akıl yaşta değil baştadır.",
+    "example_ru": "Ум не в возрасте, а в голове."
+  },
+  {
+    "id": 290,
+    "tr": "renk",
+    "ru": "цвет",
+    "category": "существительное",
+    "example_tr": "En sevdiğin renk nedir?",
+    "example_ru": "Какой твой любимый цвет?"
+  },
+  {
+    "id": 291,
+    "tr": "seçim",
+    "ru": "выбор",
+    "category": "существительное",
+    "example_tr": "Bu zor bir seçim.",
+    "example_ru": "Это трудный выбор."
+  },
+  {
+    "id": 292,
+    "tr": "işlem",
+    "ru": "операция, процесс, действие",
+    "category": "существительное",
+    "example_tr": "Banka işlemi tamamlandı.",
+    "example_ru": "Банковская операция завершена."
+  },
+  {
+    "id": 293,
+    "tr": "model",
+    "ru": "модель",
+    "category": "существительное",
+    "example_tr": "Bu araba yeni bir model.",
+    "example_ru": "Эта машина — новая модель."
+  },
+  {
+    "id": 294,
+    "tr": "uygun",
+    "ru": "подходящий, соответствующий; удобный",
+    "category": "прилагательное",
+    "example_tr": "Bu otel bütçemize uygun.",
+    "example_ru": "Этот отель подходит нашему бюджету."
+  },
+  {
+    "id": 295,
+    "tr": "kontrol",
+    "ru": "контроль, проверка",
+    "category": "существительное",
+    "example_tr": "Yarın kontrol için doktora gidiyorum.",
+    "example_ru": "Завтра я иду к врачу на обследование."
+  },
+  {
+    "id": 296,
+    "tr": "özellikle",
+    "ru": "особенно, в особенности",
+    "category": "наречие",
+    "example_tr": "Özellikle Türk çayını seviyorum.",
+    "example_ru": "Я особенно люблю турецкий чай."
+  },
+  {
+    "id": 297,
+    "tr": "yürümek",
+    "ru": "идти пешком, ходить",
+    "category": "глагол",
+    "example_tr": "Sahilde yürümek çok güzel.",
+    "example_ru": "Гулять по набережной очень приятно."
+  },
+  {
+    "id": 298,
+    "tr": "kim",
+    "ru": "кто",
+    "category": "вопрос",
+    "example_tr": "Kapıdaki kim?",
+    "example_ru": "Кто там у двери?"
+  },
+  {
+    "id": 299,
+    "tr": "ilişki",
+    "ru": "отношения, связь",
+    "category": "существительное",
+    "example_tr": "Aralarındaki ilişki çok güzel.",
+    "example_ru": "Отношения между ними очень хорошие."
+  },
+  {
+    "id": 300,
+    "tr": "göndermek",
+    "ru": "отправлять, посылать",
+    "category": "глагол",
+    "example_tr": "Sana bir mesaj göndermek istiyorum.",
+    "example_ru": "Я хочу отправить тебе сообщение."
+  },
+  {
+    "id": 301,
+    "tr": "sebep",
+    "ru": "причина, повод",
+    "category": "существительное",
+    "example_tr": "Bana bir sebep söyle.",
+    "example_ru": "Назови мне причину."
+  },
+  {
+    "id": 302,
+    "tr": "fiyat",
+    "ru": "цена",
+    "category": "существительное",
+    "example_tr": "Bu ürünün fiyatı nedir?",
+    "example_ru": "Какова цена этого товара?"
+  },
+  {
+    "id": 303,
+    "tr": "kısa",
+    "ru": "короткий, краткий",
+    "category": "прилагательное",
+    "example_tr": "Kısa bir mesaj yazdım.",
+    "example_ru": "Я написал короткое сообщение."
+  },
+  {
+    "id": 304,
+    "tr": "fakat",
+    "ru": "но, всё же",
+    "category": "союз",
+    "example_tr": "Çok denedim fakat olmadı.",
+    "example_ru": "Я очень старался, но не получилось."
+  },
+  {
+    "id": 305,
+    "tr": "bin",
+    "ru": "тысяча",
+    "category": "числительное",
+    "example_tr": "Bu bisiklet bin lira.",
+    "example_ru": "Этот велосипед стоит тысячу лир."
+  },
+  {
+    "id": 306,
+    "tr": "yaratmak",
+    "ru": "создавать, творить",
+    "category": "глагол",
+    "example_tr": "Yeni bir şey yaratmak istiyorum.",
+    "example_ru": "Я хочу создать что-то новое."
+  },
+  {
+    "id": 307,
+    "tr": "sunmak",
+    "ru": "представлять, предлагать, подавать",
+    "category": "глагол",
+    "example_tr": "Size bir teklif sunmak istiyorum.",
+    "example_ru": "Я хочу сделать вам предложение."
+  },
+  {
+    "id": 308,
+    "tr": "tekrar",
+    "ru": "снова, опять; повторение",
+    "category": "наречие",
+    "example_tr": "Tekrar denemek ister misin?",
+    "example_ru": "Хочешь попробовать ещё раз?"
+  },
+  {
+    "id": 309,
+    "tr": "nokta",
+    "ru": "точка; пункт",
+    "category": "существительное",
+    "example_tr": "Cümlenin sonuna bir nokta koy.",
+    "example_ru": "Поставь точку в конце предложения."
+  },
+  {
+    "id": 310,
+    "tr": "yaşam",
+    "ru": "жизнь, образ жизни",
+    "category": "существительное",
+    "example_tr": "Sağlıklı bir yaşam sürmek istiyorum.",
+    "example_ru": "Я хочу вести здоровый образ жизни."
+  },
+  {
+    "id": 311,
+    "tr": "gece",
+    "ru": "ночь; ночью",
+    "category": "существительное",
+    "example_tr": "Gece çok sessizdi.",
+    "example_ru": "Ночь была очень тихой."
+  },
+  {
+    "id": 312,
+    "tr": "ifade",
+    "ru": "выражение, высказывание",
+    "category": "существительное",
+    "example_tr": "Yüzündeki ifade çok güzeldi.",
+    "example_ru": "Выражение его лица было очень красивым."
+  },
+  {
+    "id": 313,
+    "tr": "ikinci",
+    "ru": "второй",
+    "category": "числительное",
+    "example_tr": "İkinci katta oturuyorum.",
+    "example_ru": "Я живу на втором этаже."
+  },
+  {
+    "id": 314,
+    "tr": "gelecek",
+    "ru": "будущее; следующий",
+    "category": "существительное",
+    "example_tr": "Gelecek için plan yapıyorum.",
+    "example_ru": "Я строю планы на будущее."
+  },
+  {
+    "id": 315,
+    "tr": "ayırmak",
+    "ru": "отделять, разделять, выделять",
+    "category": "глагол",
+    "example_tr": "Bana biraz zaman ayırmak ister misin?",
+    "example_ru": "Ты не уделишь мне немного времени?"
+  },
+  {
+    "id": 316,
+    "tr": "hiçbir",
+    "ru": "никакой, ни один",
+    "category": "местоимение",
+    "example_tr": "Hiçbir şey anlamadım.",
+    "example_ru": "Я ничего не понял."
+  },
+  {
+    "id": 317,
+    "tr": "hava",
+    "ru": "воздух, погода",
+    "category": "существительное",
+    "example_tr": "Hava bugün çok güzel.",
+    "example_ru": "Погода сегодня очень хорошая."
+  },
+  {
+    "id": 318,
+    "tr": "gelir",
+    "ru": "доход",
+    "category": "существительное",
+    "example_tr": "Bu iş iyi bir gelir getiriyor.",
+    "example_ru": "Эта работа приносит хороший доход."
+  },
+  {
+    "id": 319,
+    "tr": "kolay",
+    "ru": "лёгкий, простой",
+    "category": "прилагательное",
+    "example_tr": "Bu soru çok kolay.",
+    "example_ru": "Этот вопрос очень лёгкий."
+  },
+  {
+    "id": 320,
+    "tr": "üç",
+    "ru": "три",
+    "category": "числительное",
+    "example_tr": "Üç gün sonra görüşürüz.",
+    "example_ru": "Увидимся через три дня."
+  },
+  {
+    "id": 321,
+    "tr": "bitmek",
+    "ru": "заканчиваться, кончаться",
+    "category": "глагол",
+    "example_tr": "Ders saat beşte bitiyor.",
+    "example_ru": "Урок заканчивается в пять."
+  },
+  {
+    "id": 322,
+    "tr": "teknik",
+    "ru": "техника, метод; технический",
+    "category": "существительное",
+    "example_tr": "Bu tekniği hemen deneyelim.",
+    "example_ru": "Давай сразу попробуем этот метод."
+  },
+  {
+    "id": 323,
+    "tr": "kötü",
+    "ru": "плохой, скверный",
+    "category": "прилагательное",
+    "example_tr": "Bugün kendimi kötü hissediyorum.",
+    "example_ru": "Сегодня я плохо себя чувствую."
+  },
+  {
+    "id": 324,
+    "tr": "yardım",
+    "ru": "помощь",
+    "category": "существительное",
+    "example_tr": "Yardım etmek ister misin?",
+    "example_ru": "Хочешь помочь?"
+  },
+  {
+    "id": 325,
+    "tr": "maç",
+    "ru": "матч, соревнование",
+    "category": "существительное",
+    "example_tr": "Bu akşam maç var mı?",
+    "example_ru": "Сегодня вечером есть матч?"
+  },
+  {
+    "id": 326,
+    "tr": "kez",
+    "ru": "раз (однажды)",
+    "category": "существительное",
+    "example_tr": "Bu filmi iki kez izledim.",
+    "example_ru": "Я посмотрел этот фильм два раза."
+  },
+  {
+    "id": 327,
+    "tr": "hangi",
+    "ru": "какой, который",
+    "category": "вопрос",
+    "example_tr": "Hangi rengi seviyorsun?",
+    "example_ru": "Какой цвет тебе нравится?"
+  },
+  {
+    "id": 328,
+    "tr": "kısım",
+    "ru": "часть, раздел",
+    "category": "существительное",
+    "example_tr": "Kitabın bu kısmı çok sıkıcı.",
+    "example_ru": "Эта часть книги очень скучная."
+  },
+  {
+    "id": 329,
+    "tr": "arka",
+    "ru": "зад, задняя часть; задний",
+    "category": "существительное",
+    "example_tr": "Evin arkasında küçük bir bahçe var.",
+    "example_ru": "За домом есть маленький сад."
+  },
+  {
+    "id": 330,
+    "tr": "inanmak",
+    "ru": "верить",
+    "category": "глагол",
+    "example_tr": "Sana inanmak istiyorum.",
+    "example_ru": "Я хочу тебе верить."
+  },
+  {
+    "id": 331,
+    "tr": "ders",
+    "ru": "урок, предмет, занятие",
+    "category": "существительное",
+    "example_tr": "Türkçe dersi çok eğlenceli geçiyor.",
+    "example_ru": "Урок турецкого проходит очень весело."
+  },
+  {
+    "id": 332,
+    "tr": "oran",
+    "ru": "доля, пропорция, соотношение",
+    "category": "существительное",
+    "example_tr": "Bu oran çok yüksek.",
+    "example_ru": "Эта доля очень высокая."
+  },
+  {
+    "id": 333,
+    "tr": "kardeş",
+    "ru": "брат, сестра",
+    "category": "существительное",
+    "example_tr": "Kardeşim benden küçük.",
+    "example_ru": "Мой брат (или сестра) младше меня."
+  },
+  {
+    "id": 334,
+    "tr": "teşekkür",
+    "ru": "благодарность, спасибо",
+    "category": "существительное",
+    "example_tr": "Teşekkür ederim, çok kibarsın.",
+    "example_ru": "Спасибо, ты очень любезен."
+  },
+  {
+    "id": 335,
+    "tr": "genç",
+    "ru": "молодой; молодёжь",
+    "category": "прилагательное",
+    "example_tr": "O çok genç ve başarılı.",
+    "example_ru": "Он очень молодой и успешный."
+  },
+  {
+    "id": 336,
+    "tr": "birlik",
+    "ru": "объединение, союз, единство",
+    "category": "существительное",
+    "example_tr": "Birlik içinde daha güçlüyüz.",
+    "example_ru": "В единстве мы сильнее."
+  },
+  {
+    "id": 337,
+    "tr": "temel",
+    "ru": "основа, база; основной",
+    "category": "существительное",
+    "example_tr": "Bu bilgi her şeyin temeli.",
+    "example_ru": "Это знание — основа всего."
+  },
+  {
+    "id": 338,
+    "tr": "derece",
+    "ru": "градус, степень",
+    "category": "существительное",
+    "example_tr": "Bugün hava otuz derece.",
+    "example_ru": "Сегодня тридцать градусов."
+  },
+  {
+    "id": 339,
+    "tr": "geçen",
+    "ru": "прошлый, минувший",
+    "category": "прилагательное",
+    "example_tr": "Geçen hafta İzmir'e gittim.",
+    "example_ru": "На прошлой неделе я ездил в Измир."
+  },
+  {
+    "id": 340,
+    "tr": "kayıt",
+    "ru": "запись; регистрация",
+    "category": "существительное",
+    "example_tr": "Bu kayıt çok önemli.",
+    "example_ru": "Эта запись очень важна."
+  },
+  {
+    "id": 341,
+    "tr": "hastalık",
+    "ru": "болезнь, заболевание",
+    "category": "существительное",
+    "example_tr": "Bu hastalık çabuk geçer.",
+    "example_ru": "Эта болезнь быстро проходит."
+  },
+  {
+    "id": 342,
+    "tr": "hazırlamak",
+    "ru": "готовить, подготавливать",
+    "category": "глагол",
+    "example_tr": "Akşam yemeği hazırlamak istiyorum.",
+    "example_ru": "Я хочу приготовить ужин."
+  },
+  {
+    "id": 343,
+    "tr": "kimse",
+    "ru": "никто, кто-либо",
+    "category": "местоимение",
+    "example_tr": "Evde kimse yok.",
+    "example_ru": "Дома никого нет."
+  },
+  {
+    "id": 344,
+    "tr": "inmek",
+    "ru": "спускаться, сходить, снижаться",
+    "category": "глагол",
+    "example_tr": "Bir sonraki durakta inmek istiyorum.",
+    "example_ru": "Я хочу выйти на следующей остановке."
+  },
+  {
+    "id": 345,
+    "tr": "belki",
+    "ru": "может быть, возможно",
+    "category": "наречие",
+    "example_tr": "Belki yarın geliriz.",
+    "example_ru": "Может быть, завтра мы придём."
+  },
+  {
+    "id": 346,
+    "tr": "evet",
+    "ru": "да",
+    "category": "междометие",
+    "example_tr": "Evet, sana katılıyorum.",
+    "example_ru": "Да, я с тобой согласен."
+  },
+  {
+    "id": 347,
+    "tr": "destek",
+    "ru": "поддержка, опора",
+    "category": "существительное",
+    "example_tr": "Desteğin için çok teşekkür ederim.",
+    "example_ru": "Большое спасибо за твою поддержку."
+  },
+  {
+    "id": 348,
+    "tr": "eklemek",
+    "ru": "добавлять, прибавлять, прикреплять",
+    "category": "глагол",
+    "example_tr": "Çorbaya biraz tuz eklemek ister misin?",
+    "example_ru": "Хочешь добавить в суп немного соли?"
+  },
+  {
+    "id": 349,
+    "tr": "kesmek",
+    "ru": "резать, рубить, прекращать",
+    "category": "глагол",
+    "example_tr": "Ekmeği kesmek ister misin?",
+    "example_ru": "Хочешь нарезать хлеб?"
+  },
+  {
+    "id": 350,
+    "tr": "paylaşmak",
+    "ru": "делиться, разделять",
+    "category": "глагол",
+    "example_tr": "Seninle bir şey paylaşmak istiyorum.",
+    "example_ru": "Я хочу кое-чем с тобой поделиться."
+  },
+  {
+    "id": 351,
+    "tr": "internet",
+    "ru": "интернет",
+    "category": "существительное",
+    "example_tr": "Burada internet çok yavaş.",
+    "example_ru": "Здесь интернет очень медленный."
+  },
+  {
+    "id": 352,
+    "tr": "parça",
+    "ru": "часть, кусок, деталь",
+    "category": "существительное",
+    "example_tr": "Güzel bir müzik parçası dinliyorum.",
+    "example_ru": "Я слушаю красивую музыкальную композицию."
+  },
+  {
+    "id": 353,
+    "tr": "aslında",
+    "ru": "на самом деле, собственно",
+    "category": "наречие",
+    "example_tr": "Aslında haklısın.",
+    "example_ru": "На самом деле ты прав."
+  },
+  {
+    "id": 354,
+    "tr": "uygulamak",
+    "ru": "применять, внедрять, осуществлять",
+    "category": "глагол",
+    "example_tr": "Bu kuralı her gün uygulamak istiyorum.",
+    "example_ru": "Я хочу применять это правило каждый день."
+  },
+  {
+    "id": 355,
+    "tr": "örnek",
+    "ru": "пример, образец",
+    "category": "существительное",
+    "example_tr": "Bana bir örnek verebilir misin?",
+    "example_ru": "Можешь привести мне пример?"
+  },
+  {
+    "id": 356,
+    "tr": "öğrenci",
+    "ru": "ученик, студент",
+    "category": "существительное",
+    "example_tr": "Bu sınıfta yirmi öğrenci var.",
+    "example_ru": "В этом классе двадцать учеников."
+  },
+  {
+    "id": 357,
+    "tr": "kültür",
+    "ru": "культура",
+    "category": "существительное",
+    "example_tr": "Türk kültürü çok zengin.",
+    "example_ru": "Турецкая культура очень богатая."
+  },
+  {
+    "id": 358,
+    "tr": "unutmak",
+    "ru": "забывать",
+    "category": "глагол",
+    "example_tr": "Seni unutmak istemiyorum.",
+    "example_ru": "Я не хочу тебя забывать."
+  },
+  {
+    "id": 359,
+    "tr": "kafa",
+    "ru": "голова, ум",
+    "category": "существительное",
+    "example_tr": "Kafam ağrıyor.",
+    "example_ru": "У меня болит голова."
+  },
+  {
+    "id": 360,
+    "tr": "pek",
+    "ru": "совсем не, не очень; весьма",
+    "category": "наречие",
+    "example_tr": "Pek iyi değilim.",
+    "example_ru": "Мне не очень хорошо."
+  },
+  {
+    "id": 361,
+    "tr": "cevap",
+    "ru": "ответ",
+    "category": "существительное",
+    "example_tr": "Cevabını bekliyorum.",
+    "example_ru": "Жду твоего ответа."
+  },
+  {
+    "id": 362,
+    "tr": "spor",
+    "ru": "спорт",
+    "category": "существительное",
+    "example_tr": "Her sabah spor yapıyorum.",
+    "example_ru": "Каждое утро я занимаюсь спортом."
+  },
+  {
+    "id": 363,
+    "tr": "açı",
+    "ru": "угол",
+    "category": "существительное",
+    "example_tr": "Bu açıdan bakınca haklısın.",
+    "example_ru": "С этой точки зрения ты прав."
+  },
+  {
+    "id": 364,
+    "tr": "dolar",
+    "ru": "доллар",
+    "category": "существительное",
+    "example_tr": "Bir dolar kaç lira?",
+    "example_ru": "Сколько лир в одном долларе?"
+  },
+  {
+    "id": 365,
+    "tr": "birbiri",
+    "ru": "друг друга, один другого",
+    "category": "местоимение",
+    "example_tr": "Onlar birbirini çok seviyor.",
+    "example_ru": "Они очень любят друг друга."
+  },
+  {
+    "id": 366,
+    "tr": "yardımcı",
+    "ru": "помощник; вспомогательный",
+    "category": "существительное",
+    "example_tr": "Sen benim en iyi yardımcımsın.",
+    "example_ru": "Ты мой лучший помощник."
+  },
+  {
+    "id": 367,
+    "tr": "aşağı",
+    "ru": "вниз, ниже; нижний",
+    "category": "наречие",
+    "example_tr": "Aşağı inerken dikkat et.",
+    "example_ru": "Будь осторожен, спускаясь вниз."
+  },
+  {
+    "id": 368,
+    "tr": "eş",
+    "ru": "пара, супруг(а); равный",
+    "category": "существительное",
+    "example_tr": "Eşimle yeni bir eve taşındık.",
+    "example_ru": "Мы с супругом переехали в новый дом."
+  },
+  {
+    "id": 369,
+    "tr": "sayfa",
+    "ru": "страница",
+    "category": "существительное",
+    "example_tr": "Kitabın ilk sayfasını oku.",
+    "example_ru": "Прочитай первую страницу книги."
+  },
+  {
+    "id": 370,
+    "tr": "ait",
+    "ru": "принадлежащий (кому-л.)",
+    "category": "послелог",
+    "example_tr": "Bu çanta bana ait.",
+    "example_ru": "Эта сумка принадлежит мне."
+  },
+  {
+    "id": 371,
+    "tr": "dakika",
+    "ru": "минута",
+    "category": "существительное",
+    "example_tr": "Bir dakika bekler misin?",
+    "example_ru": "Подожди минутку, хорошо?"
+  },
+  {
+    "id": 372,
+    "tr": "mutlu",
+    "ru": "счастливый, радостный",
+    "category": "прилагательное",
+    "example_tr": "Seni gördüğüme çok mutluyum.",
+    "example_ru": "Я очень рад тебя видеть."
+  },
+  {
+    "id": 373,
+    "tr": "mümkün",
+    "ru": "возможный, возможно",
+    "category": "прилагательное",
+    "example_tr": "Mümkünse yarın buluşalım.",
+    "example_ru": "Если возможно, давай встретимся завтра."
+  },
+  {
+    "id": 374,
+    "tr": "işlemek",
+    "ru": "работать, обрабатывать, действовать",
+    "category": "глагол",
+    "example_tr": "Bu makine çok yavaş işliyor.",
+    "example_ru": "Эта машина работает очень медленно."
+  },
+  {
+    "id": 375,
+    "tr": "yön",
+    "ru": "направление; сторона",
+    "category": "существительное",
+    "example_tr": "Hangi yöne gidiyoruz?",
+    "example_ru": "В каком направлении мы идём?"
+  },
+  {
+    "id": 376,
+    "tr": "kaybetmek",
+    "ru": "терять, проигрывать",
+    "category": "глагол",
+    "example_tr": "Zaman kaybetmek istemiyorum.",
+    "example_ru": "Я не хочу терять время."
+  },
+  {
+    "id": 377,
+    "tr": "rahat",
+    "ru": "удобный, спокойный; удобно",
+    "category": "прилагательное",
+    "example_tr": "Bu koltuk çok rahat.",
+    "example_ru": "Это кресло очень удобное."
+  },
+  {
+    "id": 378,
+    "tr": "kaç",
+    "ru": "сколько",
+    "category": "вопрос",
+    "example_tr": "Bu elbise kaç lira?",
+    "example_ru": "Сколько стоит это платье?"
+  },
+  {
+    "id": 379,
+    "tr": "toplum",
+    "ru": "общество, социум",
+    "category": "существительное",
+    "example_tr": "Toplum içinde saygılı olmalıyız.",
+    "example_ru": "В обществе нужно вести себя уважительно."
+  },
+  {
+    "id": 380,
+    "tr": "sanmak",
+    "ru": "полагать, считать, воображать",
+    "category": "глагол",
+    "example_tr": "Bazen beni anlamıyorsun sanıyorum.",
+    "example_ru": "Иногда мне кажется, что ты меня не понимаешь."
+  },
+  {
+    "id": 381,
+    "tr": "hesap",
+    "ru": "счёт; расчёт",
+    "category": "существительное",
+    "example_tr": "Hesabı ödemek istiyorum.",
+    "example_ru": "Я хочу оплатить счёт."
+  },
+  {
+    "id": 382,
+    "tr": "yükselmek",
+    "ru": "подниматься, повышаться",
+    "category": "глагол",
+    "example_tr": "Sıcaklık her gün yükseliyor.",
+    "example_ru": "Температура повышается каждый день."
+  },
+  {
+    "id": 383,
+    "tr": "tamamlamak",
+    "ru": "завершать, дополнять, заканчивать",
+    "category": "глагол",
+    "example_tr": "Projeyi yarın tamamlamak istiyorum.",
+    "example_ru": "Я хочу завершить проект завтра."
+  },
+  {
+    "id": 384,
+    "tr": "tane",
+    "ru": "штука, единица (счётное слово)",
+    "category": "существительное",
+    "example_tr": "İki tane simit alabilir miyim?",
+    "example_ru": "Можно мне два бублика (симита)?"
+  },
+  {
+    "id": 385,
+    "tr": "yeniden",
+    "ru": "заново, снова",
+    "category": "наречие",
+    "example_tr": "Her şeye yeniden başlamak istiyorum.",
+    "example_ru": "Я хочу начать всё заново."
+  },
+  {
+    "id": 386,
+    "tr": "bakan",
+    "ru": "министр; смотрящий",
+    "category": "существительное",
+    "example_tr": "Bakan yarın bir açıklama yapacak.",
+    "example_ru": "Министр завтра выступит с заявлением."
+  },
+  {
+    "id": 387,
+    "tr": "milyon",
+    "ru": "миллион",
+    "category": "числительное",
+    "example_tr": "Bu şehirde iki milyon insan yaşıyor.",
+    "example_ru": "В этом городе живёт два миллиона человек."
+  },
+  {
+    "id": 388,
+    "tr": "dizi",
+    "ru": "сериал; ряд, вереница",
+    "category": "существительное",
+    "example_tr": "Bu diziyi çok seviyorum.",
+    "example_ru": "Я очень люблю этот сериал."
+  },
+  {
+    "id": 389,
+    "tr": "korumak",
+    "ru": "защищать, охранять, беречь",
+    "category": "глагол",
+    "example_tr": "Doğayı korumak hepimizin görevi.",
+    "example_ru": "Защищать природу — наш общий долг."
+  },
+  {
+    "id": 390,
+    "tr": "çevre",
+    "ru": "окружающая среда, окружение; окрестности",
+    "category": "существительное",
+    "example_tr": "Çevreyi korumak çok önemli.",
+    "example_ru": "Защищать окружающую среду очень важно."
+  },
+  {
+    "id": 391,
+    "tr": "sevgili",
+    "ru": "возлюбленный, любимый; дорогой",
+    "category": "существительное",
+    "example_tr": "Sevgilim bana çiçek aldı.",
+    "example_ru": "Мой любимый купил мне цветы."
+  },
+  {
+    "id": 392,
+    "tr": "deniz",
+    "ru": "море",
+    "category": "существительное",
+    "example_tr": "Deniz bugün çok sakin.",
+    "example_ru": "Море сегодня очень спокойное."
+  },
+  {
+    "id": 393,
+    "tr": "hasta",
+    "ru": "больной, пациент",
+    "category": "существительное",
+    "example_tr": "Hasta kendini daha iyi hissediyor.",
+    "example_ru": "Пациент чувствует себя лучше."
+  },
+  {
+    "id": 394,
+    "tr": "kapamak",
+    "ru": "закрывать, выключать",
+    "category": "глагол",
+    "example_tr": "Kapıyı kapamak ister misin?",
+    "example_ru": "Закроешь дверь?"
+  },
+  {
+    "id": 395,
+    "tr": "bebek",
+    "ru": "малыш, ребёнок; кукла",
+    "category": "существительное",
+    "example_tr": "Bebek çok güzel gülüyor.",
+    "example_ru": "Малыш очень красиво улыбается."
+  },
+  {
+    "id": 396,
+    "tr": "belirlemek",
+    "ru": "определять, устанавливать",
+    "category": "глагол",
+    "example_tr": "Kuralları baştan belirlemek gerekiyor.",
+    "example_ru": "Правила нужно определить с самого начала."
+  },
+  {
+    "id": 397,
+    "tr": "değişik",
+    "ru": "разный, различный; необычный",
+    "category": "прилагательное",
+    "example_tr": "Değişik bir yemek denemek ister misin?",
+    "example_ru": "Хочешь попробовать необычное блюдо?"
+  },
+  {
+    "id": 398,
+    "tr": "kanun",
+    "ru": "закон",
+    "category": "существительное",
+    "example_tr": "Bu kanun geçen yıl çıktı.",
+    "example_ru": "Этот закон был принят в прошлом году."
+  },
+  {
+    "id": 399,
+    "tr": "aşk",
+    "ru": "любовь, страсть",
+    "category": "существительное",
+    "example_tr": "Aşk çok güzel bir duygu.",
+    "example_ru": "Любовь — прекрасное чувство."
+  },
+  {
+    "id": 400,
+    "tr": "ana",
+    "ru": "мать, мама; основной, главный",
+    "category": "существительное",
+    "example_tr": "Ana, kapıda onu bekliyordu.",
+    "example_ru": "Мать ждала его у двери."
+  },
+  {
+    "id": 401,
+    "tr": "şöyle",
+    "ru": "так, вот так; такой",
+    "category": "наречие",
+    "example_tr": "Şöyle yapalım: önce dinlenelim.",
+    "example_ru": "Давай сделаем так: сначала отдохнём."
+  },
+  {
+    "id": 402,
+    "tr": "sınır",
+    "ru": "граница, предел",
+    "category": "существительное",
+    "example_tr": "Sabrımın sınırına geldim.",
+    "example_ru": "Я дошёл до предела своего терпения."
+  },
+  {
+    "id": 403,
+    "tr": "kapı",
+    "ru": "дверь, ворота",
+    "category": "существительное",
+    "example_tr": "Kapıyı kapatabilir misin?",
+    "example_ru": "Можешь закрыть дверь?"
+  },
+  {
+    "id": 404,
+    "tr": "toplam",
+    "ru": "сумма, итог; общий",
+    "category": "существительное",
+    "example_tr": "Toplam elli lira.",
+    "example_ru": "Итого пятьдесят лир."
+  },
+  {
+    "id": 405,
+    "tr": "sosyal",
+    "ru": "социальный, общественный; общительный",
+    "category": "прилагательное",
+    "example_tr": "O çok sosyal bir insan.",
+    "example_ru": "Он очень общительный человек."
+  },
+  {
+    "id": 406,
+    "tr": "ücret",
+    "ru": "плата, вознаграждение, цена",
+    "category": "существительное",
+    "example_tr": "Giriş ücreti ne kadar?",
+    "example_ru": "Сколько стоит вход?"
+  },
+  {
+    "id": 407,
+    "tr": "zarar",
+    "ru": "вред, ущерб, убыток",
+    "category": "существительное",
+    "example_tr": "Sigara sağlığa zarar verir.",
+    "example_ru": "Курение вредит здоровью."
+  },
+  {
+    "id": 408,
+    "tr": "köy",
+    "ru": "деревня, село",
+    "category": "существительное",
+    "example_tr": "Dedem bir köyde yaşıyor.",
+    "example_ru": "Мой дедушка живёт в деревне."
+  },
+  {
+    "id": 409,
+    "tr": "ayak",
+    "ru": "нога, стопа",
+    "category": "существительное",
+    "example_tr": "Ayağım biraz ağrıyor.",
+    "example_ru": "У меня немного болит нога."
+  },
+  {
+    "id": 410,
+    "tr": "mahalle",
+    "ru": "квартал, район (жилой)",
+    "category": "существительное",
+    "example_tr": "Bu mahalle çok sakin.",
+    "example_ru": "Этот квартал очень тихий."
+  },
+  {
+    "id": 411,
+    "tr": "yaklaşık",
+    "ru": "приблизительно, около; приблизительный",
+    "category": "наречие",
+    "example_tr": "Yaklaşık iki saat bekledik.",
+    "example_ru": "Мы ждали около двух часов."
+  },
+  {
+    "id": 412,
+    "tr": "herhangi",
+    "ru": "какой-либо, любой",
+    "category": "местоимение",
+    "example_tr": "Herhangi bir sorun var mı?",
+    "example_ru": "Есть какие-нибудь проблемы?"
+  },
+  {
+    "id": 413,
+    "tr": "can",
+    "ru": "душа; жизнь",
+    "category": "существительное",
+    "example_tr": "Canım çok sıkılıyor.",
+    "example_ru": "Мне очень скучно."
+  },
+  {
+    "id": 414,
+    "tr": "beraber",
+    "ru": "вместе, одновременно",
+    "category": "наречие",
+    "example_tr": "Beraber bir kahve içelim mi?",
+    "example_ru": "Выпьем вместе кофе?"
+  },
+  {
+    "id": 415,
+    "tr": "dava",
+    "ru": "судебное дело, иск; дело, борьба",
+    "category": "существительное",
+    "example_tr": "Bu dava çok uzun sürdü.",
+    "example_ru": "Это судебное дело длилось очень долго."
+  },
+  {
+    "id": 416,
+    "tr": "mücadele",
+    "ru": "борьба, сопротивление",
+    "category": "существительное",
+    "example_tr": "Başarı için mücadele etmek gerekiyor.",
+    "example_ru": "Чтобы добиться успеха, нужно бороться."
+  },
+  {
+    "id": 417,
+    "tr": "davranmak",
+    "ru": "вести себя, обращаться, поступать",
+    "category": "глагол",
+    "example_tr": "Ona karşı nazik davranmak istiyorum.",
+    "example_ru": "Я хочу вести себя с ним вежливо."
+  },
+  {
+    "id": 418,
+    "tr": "rağmen",
+    "ru": "несмотря на, хотя",
+    "category": "послелог",
+    "example_tr": "Yağmura rağmen yürüyüşe çıktık.",
+    "example_ru": "Несмотря на дождь, мы пошли гулять."
+  },
+  {
+    "id": 419,
+    "tr": "ölüm",
+    "ru": "смерть",
+    "category": "существительное",
+    "example_tr": "Onun ölümü hepimizi çok üzdü.",
+    "example_ru": "Его смерть всех нас очень опечалила."
+  },
+  {
+    "id": 420,
+    "tr": "tercih",
+    "ru": "предпочтение, выбор",
+    "category": "существительное",
+    "example_tr": "Tercih senin.",
+    "example_ru": "Выбор за тобой."
+  },
+  {
+    "id": 421,
+    "tr": "adım",
+    "ru": "шаг",
+    "category": "существительное",
+    "example_tr": "Bir adım daha at.",
+    "example_ru": "Сделай ещё один шаг."
+  },
+  {
+    "id": 422,
+    "tr": "sınıf",
+    "ru": "класс, аудитория",
+    "category": "существительное",
+    "example_tr": "Sınıfta kaç öğrenci var?",
+    "example_ru": "Сколько учеников в классе?"
+  },
+  {
+    "id": 423,
+    "tr": "detay",
+    "ru": "деталь, подробность",
+    "category": "существительное",
+    "example_tr": "Bu detay çok önemli.",
+    "example_ru": "Эта деталь очень важна."
+  },
+  {
+    "id": 424,
+    "tr": "kaldırmak",
+    "ru": "поднимать, убирать, снимать",
+    "category": "глагол",
+    "example_tr": "Bu kutuyu kaldırmak çok zor.",
+    "example_ru": "Поднять эту коробку очень трудно."
+  },
+  {
+    "id": 425,
+    "tr": "gerçekten",
+    "ru": "действительно, на самом деле",
+    "category": "наречие",
+    "example_tr": "Gerçekten çok teşekkür ederim.",
+    "example_ru": "Я действительно очень благодарен."
+  },
+  {
+    "id": 426,
+    "tr": "kurum",
+    "ru": "учреждение, организация, институт",
+    "category": "существительное",
+    "example_tr": "Bu kurum her yıl öğrenci alıyor.",
+    "example_ru": "Это учреждение каждый год набирает студентов."
+  },
+  {
+    "id": 427,
+    "tr": "sıkmak",
+    "ru": "сжимать, выжимать; надоедать",
+    "category": "глагол",
+    "example_tr": "Limonu sıkmak ister misin?",
+    "example_ru": "Хочешь выжать лимон?"
+  },
+  {
+    "id": 428,
+    "tr": "polis",
+    "ru": "полиция, полицейский",
+    "category": "существительное",
+    "example_tr": "Polis olay yerine geldi.",
+    "example_ru": "Полиция прибыла на место происшествия."
+  },
+  {
+    "id": 429,
+    "tr": "hissetmek",
+    "ru": "чувствовать, ощущать",
+    "category": "глагол",
+    "example_tr": "Kendimi çok mutlu hissediyorum.",
+    "example_ru": "Я чувствую себя очень счастливым."
+  },
+  {
+    "id": 430,
+    "tr": "kan",
+    "ru": "кровь",
+    "category": "существительное",
+    "example_tr": "Kan bağışı yapmak istiyorum.",
+    "example_ru": "Я хочу сдать кровь."
+  },
+  {
+    "id": 431,
+    "tr": "müzik",
+    "ru": "музыка",
+    "category": "существительное",
+    "example_tr": "Müzik dinlemek beni rahatlatıyor.",
+    "example_ru": "Прослушивание музыки меня успокаивает."
+  },
+  {
+    "id": 432,
+    "tr": "yazar",
+    "ru": "писатель, автор",
+    "category": "существительное",
+    "example_tr": "Bu yazarın kitaplarını çok seviyorum.",
+    "example_ru": "Я очень люблю книги этого писателя."
+  },
+  {
+    "id": 433,
+    "tr": "video",
+    "ru": "видео, видеоролик",
+    "category": "существительное",
+    "example_tr": "Bu video çok eğlenceli.",
+    "example_ru": "Это видео очень забавное."
+  },
+  {
+    "id": 434,
+    "tr": "yayınlamak",
+    "ru": "публиковать, издавать, транслировать",
+    "category": "глагол",
+    "example_tr": "Her gün yeni bir video yayınlamak istiyorum.",
+    "example_ru": "Я хочу каждый день публиковать новое видео."
+  },
+  {
+    "id": 435,
+    "tr": "görünmek",
+    "ru": "выглядеть, казаться, виднеться",
+    "category": "глагол",
+    "example_tr": "Mutlu görünmek istiyorum.",
+    "example_ru": "Я хочу выглядеть счастливым."
+  },
+  {
+    "id": 436,
+    "tr": "izin",
+    "ru": "разрешение, отпуск",
+    "category": "существительное",
+    "example_tr": "Yarın izin almak istiyorum.",
+    "example_ru": "Завтра я хочу взять отгул."
+  },
+  {
+    "id": 437,
+    "tr": "ceza",
+    "ru": "наказание, штраф",
+    "category": "существительное",
+    "example_tr": "Hız yaptığım için ceza aldım.",
+    "example_ru": "Я получил штраф за превышение скорости."
+  },
+  {
+    "id": 438,
+    "tr": "aday",
+    "ru": "кандидат",
+    "category": "существительное",
+    "example_tr": "O çok güçlü bir aday.",
+    "example_ru": "Он очень сильный кандидат."
+  },
+  {
+    "id": 439,
+    "tr": "takip",
+    "ru": "слежение, отслеживание; подписка",
+    "category": "существительное",
+    "example_tr": "Gelişmeleri takip etmek önemli.",
+    "example_ru": "Важно следить за развитием событий."
+  },
+  {
+    "id": 440,
+    "tr": "kent",
+    "ru": "город, град (книжн.)",
+    "category": "существительное",
+    "example_tr": "Bu kent çok modern.",
+    "example_ru": "Этот город очень современный."
+  },
+  {
+    "id": 441,
+    "tr": "kalp",
+    "ru": "сердце",
+    "category": "существительное",
+    "example_tr": "Kalbim çok hızlı atıyor.",
+    "example_ru": "Моё сердце очень быстро бьётся."
+  },
+  {
+    "id": 442,
+    "tr": "kullanım",
+    "ru": "использование, применение",
+    "category": "существительное",
+    "example_tr": "Bu uygulamanın kullanımı çok kolay.",
+    "example_ru": "Пользоваться этим приложением очень легко."
+  },
+  {
+    "id": 443,
+    "tr": "toplamak",
+    "ru": "собирать, складывать",
+    "category": "глагол",
+    "example_tr": "Oyuncakları toplamak ister misin?",
+    "example_ru": "Хочешь собрать игрушки?"
+  },
+  {
+    "id": 444,
+    "tr": "şarkı",
+    "ru": "песня",
+    "category": "существительное",
+    "example_tr": "Bu şarkıyı çok seviyorum.",
+    "example_ru": "Я очень люблю эту песню."
+  },
+  {
+    "id": 445,
+    "tr": "proje",
+    "ru": "проект",
+    "category": "существительное",
+    "example_tr": "Yeni bir proje üzerinde çalışıyorum.",
+    "example_ru": "Я работаю над новым проектом."
+  },
+  {
+    "id": 446,
+    "tr": "süreç",
+    "ru": "процесс, ход",
+    "category": "существительное",
+    "example_tr": "Bu süreç biraz zaman alıyor.",
+    "example_ru": "Этот процесс занимает немного времени."
+  },
+  {
+    "id": 447,
+    "tr": "incelemek",
+    "ru": "изучать, исследовать, осматривать",
+    "category": "глагол",
+    "example_tr": "Bu konuyu incelemek istiyorum.",
+    "example_ru": "Я хочу изучить этот вопрос."
+  },
+  {
+    "id": 448,
+    "tr": "kuruluş",
+    "ru": "организация, учреждение; основание",
+    "category": "существительное",
+    "example_tr": "Bu kuruluş çocuklara yardım ediyor.",
+    "example_ru": "Эта организация помогает детям."
+  },
+  {
+    "id": 449,
+    "tr": "oturmak",
+    "ru": "сидеть, жить, садиться",
+    "category": "глагол",
+    "example_tr": "Burada oturmak ister misin?",
+    "example_ru": "Хочешь здесь сесть?"
+  },
+  {
+    "id": 450,
+    "tr": "üretim",
+    "ru": "производство, выпуск",
+    "category": "существительное",
+    "example_tr": "Üretim bugün başlıyor.",
+    "example_ru": "Производство начинается сегодня."
+  },
+  {
+    "id": 451,
+    "tr": "kat",
+    "ru": "этаж; слой; крат",
+    "category": "существительное",
+    "example_tr": "Ofisimiz üçüncü katta.",
+    "example_ru": "Наш офис на третьем этаже."
+  },
+  {
+    "id": 452,
+    "tr": "tedavi",
+    "ru": "лечение",
+    "category": "существительное",
+    "example_tr": "Tedavi çok iyi gidiyor.",
+    "example_ru": "Лечение проходит очень хорошо."
+  },
+  {
+    "id": 453,
+    "tr": "şart",
+    "ru": "условие; обязательный",
+    "category": "существительное",
+    "example_tr": "Tek şartım var: dürüst ol.",
+    "example_ru": "У меня одно условие: будь честным."
+  },
+  {
+    "id": 454,
+    "tr": "falan",
+    "ru": "и тому подобное; такой-то",
+    "category": "частица",
+    "example_tr": "Meyve, çay falan alalım mı?",
+    "example_ru": "Купим фрукты, чай и всё такое?"
+  },
+  {
+    "id": 455,
+    "tr": "millet",
+    "ru": "народ, нация",
+    "category": "существительное",
+    "example_tr": "Türk milleti misafirperverdir.",
+    "example_ru": "Турецкий народ гостеприимен."
+  },
+  {
+    "id": 456,
+    "tr": "kalite",
+    "ru": "качество",
+    "category": "существительное",
+    "example_tr": "Bu ürünün kalitesi çok yüksek.",
+    "example_ru": "Качество этого товара очень высокое."
+  },
+  {
+    "id": 457,
+    "tr": "hatta",
+    "ru": "даже, более того",
+    "category": "частица",
+    "example_tr": "Bunu herkes biliyor, hatta çocuklar bile.",
+    "example_ru": "Это знают все, даже дети."
+  },
+  {
+    "id": 458,
+    "tr": "sanat",
+    "ru": "искусство",
+    "category": "существительное",
+    "example_tr": "Sanat insanı geliştirir.",
+    "example_ru": "Искусство развивает человека."
+  },
+  {
+    "id": 459,
+    "tr": "iddia",
+    "ru": "утверждение, заявление; спор",
+    "category": "существительное",
+    "example_tr": "Bu iddia doğru değil.",
+    "example_ru": "Это утверждение неверно."
+  },
+  {
+    "id": 460,
+    "tr": "yoksa",
+    "ru": "иначе, а то; или",
+    "category": "союз",
+    "example_tr": "Acele et, yoksa geç kalacağız.",
+    "example_ru": "Поторопись, иначе мы опоздаем."
+  },
+  {
+    "id": 461,
+    "tr": "güven",
+    "ru": "доверие, уверенность",
+    "category": "существительное",
+    "example_tr": "Aramızda büyük bir güven var.",
+    "example_ru": "Между нами большое доверие."
+  },
+  {
+    "id": 462,
+    "tr": "uluslararası",
+    "ru": "международный",
+    "category": "прилагательное",
+    "example_tr": "Bu uluslararası bir etkinlik.",
+    "example_ru": "Это международное мероприятие."
+  },
+  {
+    "id": 463,
+    "tr": "adet",
+    "ru": "количество, штука; обычай",
+    "category": "существительное",
+    "example_tr": "Kaç adet istiyorsunuz?",
+    "example_ru": "Сколько штук вы хотите?"
+  },
+  {
+    "id": 464,
+    "tr": "toprak",
+    "ru": "земля, почва; территория",
+    "category": "существительное",
+    "example_tr": "Bu toprak çok verimli.",
+    "example_ru": "Эта земля очень плодородная."
+  },
+  {
+    "id": 465,
+    "tr": "araba",
+    "ru": "машина, автомобиль",
+    "category": "существительное",
+    "example_tr": "Yeni bir araba almak istiyorum.",
+    "example_ru": "Я хочу купить новую машину."
+  },
+  {
+    "id": 466,
+    "tr": "uzak",
+    "ru": "далёкий, далеко",
+    "category": "прилагательное",
+    "example_tr": "Okul evimizden çok uzak.",
+    "example_ru": "Школа очень далеко от нашего дома."
+  },
+  {
+    "id": 467,
+    "tr": "boyunca",
+    "ru": "в течение, вдоль, по всей длине",
+    "category": "послелог",
+    "example_tr": "Bütün gün boyunca çalıştım.",
+    "example_ru": "Я работал в течение всего дня."
+  },
+  {
+    "id": 468,
+    "tr": "fikir",
+    "ru": "мысль, идея, мнение",
+    "category": "существительное",
+    "example_tr": "Bu çok güzel bir fikir.",
+    "example_ru": "Это очень хорошая идея."
+  },
+  {
+    "id": 469,
+    "tr": "dolayı",
+    "ru": "из-за, вследствие, благодаря",
+    "category": "послелог",
+    "example_tr": "Yağmurdan dolayı pikniğe gitmedik.",
+    "example_ru": "Из-за дождя мы не поехали на пикник."
+  },
+  {
+    "id": 470,
+    "tr": "ortam",
+    "ru": "среда, обстановка, атмосфера",
+    "category": "существительное",
+    "example_tr": "Burada çok güzel bir ortam var.",
+    "example_ru": "Здесь очень приятная атмосфера."
+  },
+  {
+    "id": 471,
+    "tr": "yöntem",
+    "ru": "метод, способ",
+    "category": "существительное",
+    "example_tr": "Bu yöntem çok etkili.",
+    "example_ru": "Этот метод очень эффективный."
+  },
+  {
+    "id": 472,
+    "tr": "liste",
+    "ru": "список, перечень",
+    "category": "существительное",
+    "example_tr": "Alışveriş listesi yaptım.",
+    "example_ru": "Я составил список покупок."
+  },
+  {
+    "id": 473,
+    "tr": "bakım",
+    "ru": "уход, обслуживание; внимание",
+    "category": "существительное",
+    "example_tr": "Bu ayakkabıların bakımı çok kolay.",
+    "example_ru": "За этими туфлями легко ухаживать."
+  },
+  {
+    "id": 474,
+    "tr": "ödemek",
+    "ru": "платить, оплачивать",
+    "category": "глагол",
+    "example_tr": "Hesabı ben ödemek istiyorum.",
+    "example_ru": "Я хочу сам оплатить счёт."
+  },
+  {
+    "id": 475,
+    "tr": "vücut",
+    "ru": "тело, организм",
+    "category": "существительное",
+    "example_tr": "Vücudum çok yorgun.",
+    "example_ru": "Моё тело очень устало."
+  },
+  {
+    "id": 476,
+    "tr": "oldukça",
+    "ru": "довольно, весьма",
+    "category": "наречие",
+    "example_tr": "Bu film oldukça güzel.",
+    "example_ru": "Этот фильм довольно хороший."
+  },
+  {
+    "id": 477,
+    "tr": "plan",
+    "ru": "план",
+    "category": "существительное",
+    "example_tr": "Bu akşam için bir planın var mı?",
+    "example_ru": "У тебя есть планы на этот вечер?"
+  },
+  {
+    "id": 478,
+    "tr": "bey",
+    "ru": "господин (после имени)",
+    "category": "существительное",
+    "example_tr": "Ahmet Bey çok nazik.",
+    "example_ru": "Господин Ахмет очень любезен."
+  },
+  {
+    "id": 479,
+    "tr": "kurul",
+    "ru": "совет, правление, комиссия",
+    "category": "существительное",
+    "example_tr": "Kurul yarın toplanıyor.",
+    "example_ru": "Совет собирается завтра."
+  },
+  {
+    "id": 480,
+    "tr": "resim",
+    "ru": "картина, рисунок, фотография",
+    "category": "существительное",
+    "example_tr": "Bu resim çok güzel.",
+    "example_ru": "Эта картина очень красивая."
+  },
+  {
+    "id": 481,
+    "tr": "bilgisayar",
+    "ru": "компьютер",
+    "category": "существительное",
+    "example_tr": "Bilgisayarım çok yavaş.",
+    "example_ru": "Мой компьютер очень медленный."
+  },
+  {
+    "id": 482,
+    "tr": "ekran",
+    "ru": "экран",
+    "category": "существительное",
+    "example_tr": "Ekran çok parlak.",
+    "example_ru": "Экран очень яркий."
+  },
+  {
+    "id": 483,
+    "tr": "suç",
+    "ru": "преступление, вина",
+    "category": "существительное",
+    "example_tr": "Bu bir suç mu?",
+    "example_ru": "Это преступление?"
+  },
+  {
+    "id": 484,
+    "tr": "saç",
+    "ru": "волосы",
+    "category": "существительное",
+    "example_tr": "Saçların çok güzel.",
+    "example_ru": "У тебя очень красивые волосы."
+  },
+  {
+    "id": 485,
+    "tr": "bilim",
+    "ru": "наука",
+    "category": "существительное",
+    "example_tr": "Bilim hayatımızı değiştiriyor.",
+    "example_ru": "Наука меняет нашу жизнь."
+  },
+  {
+    "id": 486,
+    "tr": "firma",
+    "ru": "фирма, компания",
+    "category": "существительное",
+    "example_tr": "Bu firma çok güvenilir.",
+    "example_ru": "Эта фирма очень надёжная."
+  },
+  {
+    "id": 487,
+    "tr": "merhaba",
+    "ru": "привет, здравствуйте",
+    "category": "междометие",
+    "example_tr": "Merhaba, nasılsın?",
+    "example_ru": "Привет, как дела?"
+  },
+  {
+    "id": 488,
+    "tr": "yarar",
+    "ru": "польза, выгода",
+    "category": "существительное",
+    "example_tr": "Bu ilacın çok yararı var.",
+    "example_ru": "От этого лекарства много пользы."
+  },
+  {
+    "id": 489,
+    "tr": "sonunda",
+    "ru": "наконец, в конце",
+    "category": "наречие",
+    "example_tr": "Sonunda tatil başladı!",
+    "example_ru": "Наконец начались каникулы!"
+  },
+  {
+    "id": 490,
+    "tr": "kart",
+    "ru": "карточка, карта",
+    "category": "существительное",
+    "example_tr": "Banka kartımı kaybettim.",
+    "example_ru": "Я потерял банковскую карту."
+  },
+  {
+    "id": 491,
+    "tr": "aralık",
+    "ru": "промежуток; декабрь",
+    "category": "существительное",
+    "example_tr": "Aralık ayında kar yağıyor.",
+    "example_ru": "В декабре идёт снег."
+  },
+  {
+    "id": 492,
+    "tr": "meydan",
+    "ru": "площадь; место, простор",
+    "category": "существительное",
+    "example_tr": "Meydanda büyük bir kalabalık var.",
+    "example_ru": "На площади большая толпа."
+  },
+  {
+    "id": 493,
+    "tr": "eser",
+    "ru": "произведение, творение, памятник",
+    "category": "существительное",
+    "example_tr": "Bu eser çok ünlü.",
+    "example_ru": "Это произведение очень известное."
+  },
+  {
+    "id": 494,
+    "tr": "sürekli",
+    "ru": "постоянный, непрерывный",
+    "category": "прилагательное",
+    "example_tr": "Sürekli bir iş arıyorum.",
+    "example_ru": "Я ищу постоянную работу."
+  },
+  {
+    "id": 495,
+    "tr": "sabah",
+    "ru": "утро; утром",
+    "category": "существительное",
+    "example_tr": "Sabah erken kalkıyorum.",
+    "example_ru": "Я встаю рано утром."
+  },
+  {
+    "id": 496,
+    "tr": "bina",
+    "ru": "здание, дом",
+    "category": "существительное",
+    "example_tr": "Bina iki katlı.",
+    "example_ru": "Здание двухэтажное."
+  },
+  {
+    "id": 497,
+    "tr": "seviye",
+    "ru": "уровень",
+    "category": "существительное",
+    "example_tr": "Bu seviye sana uygun.",
+    "example_ru": "Этот уровень тебе подходит."
+  },
+  {
+    "id": 498,
+    "tr": "enerji",
+    "ru": "энергия",
+    "category": "существительное",
+    "example_tr": "Bugün hiç enerjim yok.",
+    "example_ru": "Сегодня у меня совсем нет энергии."
+  },
+  {
+    "id": 499,
+    "tr": "saldırı",
+    "ru": "нападение, атака",
+    "category": "существительное",
+    "example_tr": "Bu bir saldırı mı?",
+    "example_ru": "Это нападение?"
+  },
+  {
+    "id": 500,
+    "tr": "yayın",
+    "ru": "трансляция, эфир; публикация, издание",
+    "category": "существительное",
+    "example_tr": "Canlı yayın başladı.",
+    "example_ru": "Прямой эфир начался."
+  }
+]

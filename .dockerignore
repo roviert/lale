@@ -1,0 +1,16 @@
+node_modules
+.next
+.artifacts
+.data
+.git
+.gitignore
+.env
+.env.local
+.env.*.local
+tests
+playwright-report
+test-results
+*.log
+Dockerfile
+.dockerignore
+docker-compose.yml

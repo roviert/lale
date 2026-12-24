@@ -1,0 +1,27 @@
+services:
+  lale:
+    build:
+      context: .
+      args:
+        # Эти два значения попадают в статику на этапе сборки.
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+    image: lale-turkish:latest
+    ports:
+      - "${LALE_PORT:-3000}:3000"
+    environment:
+      # Значения читаются из файла .env рядом с docker-compose.yml (если он есть).
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      CONTACT_TO_EMAIL: ${CONTACT_TO_EMAIL:-}
+      CONTACT_FROM_EMAIL: ${CONTACT_FROM_EMAIL:-}
+      CONTACT_WEBHOOK_URL: ${CONTACT_WEBHOOK_URL:-}
+      CONTACT_WEBHOOK_SECRET: ${CONTACT_WEBHOOK_SECRET:-}
+      # Файловый outbox — запасной транспорт, если Resend и webhook не заданы.
+      CONTACT_OUTBOX_DIR: /app/.data
+    volumes:
+      - lale-data:/app/.data
+    restart: unless-stopped
+
+volumes:
+  lale-data:
