@@ -1,0 +1,35 @@
+export const AUDIO_BASE_PATH = "/audio/tr";
+
+function safeId(value: string | number): string {
+  return encodeURIComponent(String(value));
+}
+
+/** Озвучка турецкого слова из частотного словаря (id 1..500). */
+export function vocabWordAudioSrc(id: number): string {
+  return `${AUDIO_BASE_PATH}/vocab/words/${safeId(id)}.mp3`;
+}
+
+/** Озвучка примера к слову из частотного словаря. */
+export function vocabExampleAudioSrc(id: number): string {
+  return `${AUDIO_BASE_PATH}/vocab/examples/${safeId(id)}.mp3`;
+}
+
+/** Озвучка турецкого слова из карточки тренажёра. */
+export function cardWordAudioSrc(cardId: string): string {
+  return `${AUDIO_BASE_PATH}/cards/words/${safeId(cardId)}.mp3`;
+}
+
+/** Озвучка примера из карточки тренажёра. */
+export function cardExampleAudioSrc(cardId: string): string {
+  return `${AUDIO_BASE_PATH}/cards/examples/${safeId(cardId)}.mp3`;
+}
+
+/** Озвучка названия буквы азбуки. */
+export function alphabetLetterAudioSrc(letterId: string): string {
+  return `${AUDIO_BASE_PATH}/alphabet/letters/${safeId(letterId)}.mp3`;
+}
+
+/** Озвучка примера к букве азбуки. */
+export function alphabetExampleAudioSrc(letterId: string): string {
+  return `${AUDIO_BASE_PATH}/alphabet/examples/${safeId(letterId)}.mp3`;
+}

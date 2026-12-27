@@ -64,19 +64,52 @@ test("главная: метаданные, JSON-LD, FAQ и отсутствие
     .locator('script[type="application/ld+json"]')
     .first()
     .textContent();
-  const parsed = JSON.parse(jsonLd ?? "[]") as Array<{ "@type"?: string }>;
+  const parsed = JSON.parse(jsonLd ?? "[]") as Array<{
+    "@type"?: string;
+    featureList?: string[];
+  }>;
   expect(parsed.map((item) => item["@type"])).toEqual([
     "WebApplication",
     "FAQPage",
   ]);
+  expect(parsed[0]?.featureList).toEqual(
+    expect.arrayContaining([
+      expect.stringContaining("Азбука"),
+      expect.stringContaining("Озвучка"),
+    ]),
+  );
 
-  for (const section of ["#method", "#trainer", "#vocab", "#faq", "#contact"]) {
+  for (const section of [
+    "#method",
+    "#alphabet",
+    "#trainer",
+    "#vocab",
+    "#faq",
+    "#contact",
+  ]) {
     await expect(page.locator(section)).toHaveCount(1);
   }
 
+  // Демо-карточка в Hero тоже озвучена — те же файлы, что у карточки greetings-merhaba.
+  const heroWordAudio = page.getByTestId("hero-word-audio");
+  const heroExampleAudio = page.getByTestId("hero-example-audio");
+  await expect(heroWordAudio).toHaveAttribute(
+    "aria-label",
+    "Озвучить: слово «merhaba»",
+  );
+  await expect(heroExampleAudio).toHaveAttribute(
+    "data-audio-key",
+    "card-example-greetings-merhaba",
+  );
+  // Карточка Hero плавно «парит», поэтому клик в тесте не ждёт остановки анимации.
+  await heroWordAudio.click({ force: true });
+  await expect(heroWordAudio).toHaveAttribute("data-audio-state", "playing");
+  await heroWordAudio.click({ force: true });
+  await expect(heroWordAudio).toHaveAttribute("data-audio-state", "idle");
+
   // FAQ работает как нативный аккордеон: первый вопрос открыт, второй — нет.
   const faqItems = page.locator("#faq details");
-  await expect(faqItems).toHaveCount(6);
+  await expect(faqItems).toHaveCount(8);
   await expect(faqItems.nth(0)).toHaveAttribute("open", "");
   await expect(faqItems.nth(1)).not.toHaveAttribute("open", "");
   await faqItems.nth(1).locator("summary").click();
@@ -150,7 +183,10 @@ test("навигация: якорные разделы и мобильное м
 
     const mobileMenu = page.locator("#mobile-menu");
     await expect(mobileMenu).toBeVisible();
-    await expect(mobileMenu.getByRole("link")).toHaveCount(6);
+    await expect(mobileMenu.getByRole("link")).toHaveCount(7);
+    await expect(
+      mobileMenu.getByRole("link", { name: "Азбука" }),
+    ).toHaveAttribute("href", "/#alphabet");
     await expect(
       mobileMenu.getByRole("link", { name: "Топ-500" }),
     ).toHaveAttribute("href", "/#vocab");
@@ -176,10 +212,17 @@ test("навигация: якорные разделы и мобильное м
     await expect(desktopNav).toBeVisible();
     await expect(menuButton).toBeHidden();
 
-    await expect(desktopNav.getByRole("link")).toHaveCount(5);
+    await expect(desktopNav.getByRole("link")).toHaveCount(6);
+    await expect(
+      desktopNav.getByRole("link", { name: "Азбука" }),
+    ).toHaveAttribute("href", "/#alphabet");
     await expect(
       desktopNav.getByRole("link", { name: "Топ-500" }),
     ).toHaveAttribute("href", "/#vocab");
+
+    await desktopNav.getByRole("link", { name: "Азбука" }).click();
+    await expect(page).toHaveURL(/#alphabet$/);
+    await expect(page.locator("#alphabet")).toBeInViewport();
 
     await desktopNav.getByRole("link", { name: "Вопросы" }).click();
     await expect(page).toHaveURL(/#faq$/);
@@ -205,6 +248,13 @@ test("тренажёр: подход из 10 карточек, итоги, со�
   await expect(session).toBeVisible();
   await expect(page.getByTestId("session-progress")).toHaveText("0 / 10");
 
+  // Озвучка слова на лицевой стороне не переворачивает карточку.
+  const frontAudio = session.getByTestId("trainer-word-audio");
+  await expect(frontAudio).toContainText("Послушать слово");
+  await frontAudio.click();
+  await expect(frontAudio).toHaveAttribute("data-audio-state", "playing");
+  await expect(session).toHaveAttribute("data-revealed", "false");
+
   // Первые две карточки — «Трудно», остальные восемь — «Знаю».
   for (let index = 0; index < 10; index += 1) {
     await expect(session).toHaveAttribute("data-revealed", "false");
@@ -215,6 +265,23 @@ test("тренажёр: подход из 10 карточек, итоги, со�
     await expect(session).toHaveAttribute("data-revealed", "true");
 
     if (index === 0) {
+      // На обороте озвучены и слово, и пример; повторный клик останавливает запись.
+      const backWordAudio = session.getByTestId("trainer-word-audio");
+      const exampleAudio = session.getByTestId("trainer-example-audio");
+      await expect(backWordAudio).toHaveAttribute(
+        "data-audio-key",
+        `card-word-${cardId}`,
+      );
+      await expect(exampleAudio).toHaveAttribute(
+        "data-audio-key",
+        `card-example-${cardId}`,
+      );
+      await exampleAudio.click();
+      await expect(exampleAudio).toHaveAttribute("data-audio-state", "playing");
+      await expect(backWordAudio).toHaveAttribute("data-audio-state", "idle");
+      await exampleAudio.click();
+      await expect(exampleAudio).toHaveAttribute("data-audio-state", "idle");
+
       // Даём закончиться анимации появления перевода (0.28s) перед скриншотом.
       await page.waitForTimeout(400);
       await page.screenshot({
@@ -396,6 +463,31 @@ test("частотный словарь: поиск, фильтры, отмет�
   await expect(cardByTr("çok")).toBeVisible();
   await expect(cardByTr("birçok")).toBeVisible();
   await expect(page.getByTestId("vocab-search-clear")).toBeVisible();
+
+  // Озвучка слова и примера в карточке словаря: запуск и остановка.
+  const cokCard = cardByTr("çok");
+  const cokWordAudio = cokCard.getByTestId("vocab-word-audio");
+  const cokExampleAudio = cokCard.getByTestId("vocab-example-audio");
+  await expect(cokWordAudio).toHaveAttribute(
+    "aria-label",
+    "Озвучить: слово «çok»",
+  );
+  await expect(cokWordAudio).toHaveAttribute(
+    "data-audio-key",
+    /^vocab-word-\d+$/,
+  );
+  await expect(cokExampleAudio).toHaveAttribute(
+    "data-audio-key",
+    /^vocab-example-\d+$/,
+  );
+  await cokExampleAudio.click();
+  await expect(cokExampleAudio).toHaveAttribute(
+    "data-audio-state",
+    "playing",
+  );
+  await expect(cokWordAudio).toHaveAttribute("data-audio-state", "idle");
+  await cokExampleAudio.click();
+  await expect(cokExampleAudio).toHaveAttribute("data-audio-state", "idle");
 
   await page.getByTestId("vocab-search-clear").click();
   await expect(search).toHaveValue("");
@@ -582,6 +674,171 @@ test("частотный словарь: поиск, фильтры, отмет�
   );
   expect(overflow).toBeLessThanOrEqual(1);
   expect(consoleErrors).toEqual([]);
+});
+
+test("азбука: 29 букв, переключение, озвучка и отсутствие переполнения", async ({
+  page,
+}, testInfo) => {
+  const project = testInfo.project.name;
+  const consoleErrors: string[] = [];
+
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      consoleErrors.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => {
+    consoleErrors.push(`pageerror: ${error.message}`);
+  });
+
+  await openHome(page);
+
+  const section = page.locator("#alphabet");
+  await expect(section).toContainText("29 букв");
+  await section.scrollIntoViewIfNeeded();
+
+  const tiles = section.locator('[data-testid^="alphabet-tile-"]');
+  await expect(tiles).toHaveCount(29);
+  for (const id of [
+    "c-cedilla",
+    "g-breve",
+    "i-dotless",
+    "i-dotted",
+    "o-umlaut",
+    "s-cedilla",
+    "u-umlaut",
+  ]) {
+    await expect(page.getByTestId(`alphabet-tile-${id}`)).toHaveCount(1);
+  }
+
+  const detail = page.getByTestId("alphabet-detail");
+  const detailLetter = page.getByTestId("alphabet-detail-letter");
+  const letterAudio = page.getByTestId("alphabet-letter-audio");
+  const exampleAudio = page.getByTestId("alphabet-example-audio");
+
+  // Стартовая буква — A.
+  await expect(detail).toHaveAttribute("data-letter-id", "a");
+  await expect(detailLetter).toHaveText(/^A\s*a$/);
+  await expect(detail).toContainText("Буква 1 из 29");
+  await expect(detail).toContainText("araba");
+  await expect(detail).toContainText("машина");
+
+  // Клик по плитке открывает İ — отдельную букву «и» с точкой.
+  const dottedTile = page.getByTestId("alphabet-tile-i-dotted");
+  await dottedTile.click();
+  await expect(dottedTile).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("alphabet-tile-a")).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+  await expect(detail).toHaveAttribute("data-letter-id", "i-dotted");
+  await expect(detailLetter).toHaveText(/^İ\s*i$/);
+  await expect(detail).toContainText("Буква 12 из 29");
+  await expect(detail).toContainText("iyi");
+  await expect(detail).toContainText("хорошо");
+  await expect(detail).toBeInViewport();
+
+  // Озвучка буквы и примера: один активный звук, повторный клик останавливает.
+  await expect(letterAudio).toHaveAttribute("data-audio-key", "alphabet-letter-i-dotted");
+  await expect(exampleAudio).toHaveAttribute("data-audio-key", "alphabet-example-i-dotted");
+  await expect(letterAudio).toHaveAttribute(
+    "aria-label",
+    /^Озвучить: букву İ i/,
+  );
+  await letterAudio.click();
+  await expect(letterAudio).toHaveAttribute("data-audio-state", "playing");
+  await expect(exampleAudio).toHaveAttribute("data-audio-state", "idle");
+  await exampleAudio.click();
+  await expect(exampleAudio).toHaveAttribute("data-audio-state", "playing");
+  await expect(letterAudio).toHaveAttribute("data-audio-state", "idle");
+  await exampleAudio.click();
+  await expect(exampleAudio).toHaveAttribute("data-audio-state", "idle");
+
+  // Переход к соседней букве останавливает звук и меняет пример.
+  await letterAudio.click();
+  await expect(letterAudio).toHaveAttribute("data-audio-state", "playing");
+  await page.getByTestId("alphabet-tile-g-breve").click();
+  await expect(detail).toHaveAttribute("data-letter-id", "g-breve");
+  await expect(detailLetter).toHaveText(/^Ğ\s*ğ$/);
+  await expect(detail).toContainText("Буква 9 из 29");
+  await expect(detail).toContainText("yumuşak ge");
+  await expect(detail).toContainText("dağ");
+  await expect(letterAudio).toHaveAttribute("data-audio-state", "idle");
+  await expect(letterAudio).toHaveAttribute("data-audio-key", "alphabet-letter-g-breve");
+
+  // Кнопки «назад/вперёд» ходят по кругу: с Ğ назад — G, вперёд — H.
+  await page.getByTestId("alphabet-prev").click();
+  await expect(detail).toHaveAttribute("data-letter-id", "g");
+  await page.getByTestId("alphabet-next").click();
+  await page.getByTestId("alphabet-next").click();
+  await expect(detail).toHaveAttribute("data-letter-id", "h");
+
+  // Заметки для новичков объясняют отличия от кириллицы.
+  for (const note of [
+    "29 букв — без Q, W и X",
+    "Две разные пары i / ı",
+    "C, Ç, J, Ş и Ğ",
+    "Восемь гласных без редукции",
+  ]) {
+    await expect(section).toContainText(note);
+  }
+
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+
+  // Возвращаемся к İ и снимаем скриншот секции от заголовка.
+  await page.getByTestId("alphabet-tile-i-dotted").click();
+  await expect(detail).toHaveAttribute("data-letter-id", "i-dotted");
+  await page.evaluate(() => {
+    const element = document.getElementById("alphabet");
+    if (!element) {
+      return;
+    }
+    window.scrollTo({
+      top: element.getBoundingClientRect().top + window.scrollY - 72,
+      behavior: "instant",
+    });
+  });
+  await page.waitForTimeout(350);
+  await page.screenshot({ path: saveScreenshotPath(project, "alphabet") });
+
+  expect(consoleErrors).toEqual([]);
+});
+
+test("озвучка: понятное уведомление, если MP3 и запасной голос недоступны", async ({
+  page,
+}) => {
+  await page.route("**/audio/tr/vocab/examples/*.mp3", (route) =>
+    route.fulfill({
+      status: 404,
+      contentType: "text/plain",
+      body: "not found",
+    }),
+  );
+
+  await openHome(page);
+
+  const card = page.getByTestId("vocab-card").first();
+  const audioButton = card.getByTestId("vocab-example-audio");
+  await audioButton.scrollIntoViewIfNeeded();
+  await audioButton.click();
+
+  const alert = page.getByTestId("audio-error");
+  await expect(alert).toBeVisible();
+  await expect(alert).toHaveAttribute("role", "alert");
+  await expect(alert).toContainText("Не удалось включить озвучку");
+  await expect(audioButton).toHaveAttribute("data-audio-state", "error");
+
+  await alert.getByRole("button", { name: "Закрыть уведомление об озвучке" }).click();
+  await expect(alert).toHaveCount(0);
+
+  // После ошибки кнопка остаётся рабочей: попытка повторяется.
+  await audioButton.click();
+  await expect(alert).toBeVisible();
 });
 
 test("форма обратной связи: валидация, отправка и запись в outbox", async ({

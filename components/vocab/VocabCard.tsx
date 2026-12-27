@@ -1,7 +1,9 @@
 "use client";
 
+import { SpeakButton } from "@/components/audio/SpeakButton";
 import { CheckIcon, RotateCcwIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/cn";
+import { vocabExampleAudioSrc, vocabWordAudioSrc } from "@/lib/audio";
 import {
   VOCAB_CATEGORY_META,
   type VocabStatus,
@@ -46,20 +48,40 @@ export function VocabCard({ word, status, onToggle }: VocabCardProps) {
         </span>
       </div>
 
-      <h3 className="mt-3.5 break-words font-display text-[1.55rem] font-semibold leading-[1.1] tracking-[-0.04em] text-ink sm:text-[1.7rem]">
-        {word.tr}
-      </h3>
+      <div className="mt-3.5 flex items-start justify-between gap-2">
+        <h3 className="min-w-0 break-words font-display text-[1.55rem] font-semibold leading-[1.1] tracking-[-0.04em] text-ink sm:text-[1.7rem]">
+          {word.tr}
+        </h3>
+        <SpeakButton
+          audioKey={`vocab-word-${word.id}`}
+          src={vocabWordAudioSrc(word.id)}
+          text={word.tr}
+          label={`слово «${word.tr}»`}
+          testId="vocab-word-audio"
+          size="sm"
+        />
+      </div>
       <p className="mt-1.5 break-words text-[0.95rem] font-bold leading-snug text-accent-strong">
         {word.ru}
       </p>
 
-      <div className="mt-3.5 border-t border-dashed border-line-strong pt-3">
-        <p className="break-words text-[0.83rem] font-semibold leading-relaxed text-ink-soft">
-          {word.example_tr}
-        </p>
-        <p className="mt-0.5 break-words text-xs leading-relaxed text-muted">
-          {word.example_ru}
-        </p>
+      <div className="mt-3.5 flex items-start justify-between gap-2 border-t border-dashed border-line-strong pt-3">
+        <div className="min-w-0 flex-1">
+          <p className="break-words text-[0.83rem] font-semibold leading-relaxed text-ink-soft">
+            {word.example_tr}
+          </p>
+          <p className="mt-0.5 break-words text-xs leading-relaxed text-muted">
+            {word.example_ru}
+          </p>
+        </div>
+        <SpeakButton
+          audioKey={`vocab-example-${word.id}`}
+          src={vocabExampleAudioSrc(word.id)}
+          text={word.example_tr}
+          label={`пример «${word.example_tr}»`}
+          testId="vocab-example-audio"
+          size="sm"
+        />
       </div>
 
       <div className="mt-auto grid grid-cols-2 gap-2 pt-4">

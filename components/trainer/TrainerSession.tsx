@@ -2,10 +2,13 @@
 
 import { useEffect } from "react";
 
+import { SpeakButton } from "@/components/audio/SpeakButton";
+import { useAudio } from "@/components/audio/audio-context";
 import { DECK_TONE_CLASSES } from "@/components/trainer/deckTones";
 import type { TrainerController } from "@/components/trainer/useTrainer";
 import { ArrowLeftIcon } from "@/components/ui/Icons";
 import { CARD_BY_ID, DECK_BY_ID } from "@/data/cards";
+import { cardExampleAudioSrc, cardWordAudioSrc } from "@/lib/audio";
 import { cn } from "@/lib/cn";
 import { formatIntervalShort } from "@/lib/format";
 import {
@@ -72,6 +75,12 @@ export function TrainerSession({
   const deck = session?.deckId ? DECK_BY_ID.get(session.deckId) : undefined;
   const onReveal = trainer.reveal;
   const onRate = trainer.rate;
+  const { stop: stopAudio } = useAudio();
+
+  // На новую карточку и при выходе из подхода переносим звук с предыдущей.
+  useEffect(() => {
+    return () => stopAudio();
+  }, [cardId, stopAudio]);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent): void {
@@ -240,9 +249,19 @@ export function TrainerSession({
                 <p className="mt-3.5 text-balance font-display text-[1.75rem] font-semibold leading-[1.2] tracking-[-0.035em] text-ink sm:text-[2.35rem]">
                   {card.russian}
                 </p>
-                <p className="mt-3 text-base font-bold leading-snug text-accent sm:text-lg">
-                  {card.turkish}
-                </p>
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5">
+                  <p className="text-base font-bold leading-snug text-accent sm:text-lg">
+                    {card.turkish}
+                  </p>
+                  <SpeakButton
+                    audioKey={`card-word-${card.id}`}
+                    src={cardWordAudioSrc(card.id)}
+                    text={card.turkish}
+                    label={`слово «${card.turkish}»`}
+                    testId="trainer-word-audio"
+                    size="sm"
+                  />
+                </div>
               </div>
             ) : (
               <>
@@ -252,21 +271,44 @@ export function TrainerSession({
                 <h3 className="mt-4 max-w-full break-words text-balance font-display text-[2rem] font-semibold leading-[1.15] tracking-[-0.04em] text-ink sm:text-5xl lg:text-[3.15rem]">
                   {card.turkish}
                 </h3>
+                <div className="mt-5 flex justify-center">
+                  <SpeakButton
+                    audioKey={`card-word-${card.id}`}
+                    src={cardWordAudioSrc(card.id)}
+                    text={card.turkish}
+                    label={`слово «${card.turkish}»`}
+                    variant="pill"
+                    pillLabel="Послушать слово"
+                    testId="trainer-word-audio"
+                  />
+                </div>
               </>
             )}
           </div>
 
           {revealed ? (
             <div className="animate-reveal-enter relative rounded-2xl border border-line bg-surface/85 p-4 sm:p-5">
-              <p className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-accent">
-                Пример
-              </p>
-              <p className="mt-2 text-[0.95rem] font-bold leading-relaxed text-ink sm:text-base">
-                {card.example}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">
-                {card.exampleRu}
-              </p>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[0.66rem] font-bold uppercase tracking-[0.16em] text-accent">
+                    Пример
+                  </p>
+                  <p className="mt-2 break-words text-[0.95rem] font-bold leading-relaxed text-ink sm:text-base">
+                    {card.example}
+                  </p>
+                  <p className="mt-1 break-words text-sm leading-relaxed text-muted">
+                    {card.exampleRu}
+                  </p>
+                </div>
+                <SpeakButton
+                  audioKey={`card-example-${card.id}`}
+                  src={cardExampleAudioSrc(card.id)}
+                  text={card.example}
+                  label={`пример «${card.example}»`}
+                  testId="trainer-example-audio"
+                  size="sm"
+                />
+              </div>
             </div>
           ) : (
             <p className="relative text-center text-sm leading-relaxed text-muted">

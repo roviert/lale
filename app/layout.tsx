@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Unbounded } from "next/font/google";
 
+import { AudioProvider } from "@/components/audio/AudioProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import {
@@ -49,6 +50,9 @@ export const metadata: Metadata = {
     "интервальное повторение",
     "тренажёр турецкого",
     "турецкий для начинающих",
+    "турецкий алфавит",
+    "турецкая азбука",
+    "произношение турецких слов",
   ],
   alternates: {
     canonical: "/",
@@ -134,9 +138,11 @@ export default function RootLayout({
         >
           Перейти к содержанию
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <AudioProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </AudioProvider>
       </body>
     </html>
   );

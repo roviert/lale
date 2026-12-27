@@ -311,6 +311,21 @@ summary::-webkit-details-marker {
   animation: pulse-soft 1.6s ease-in-out infinite;
 }
 
+@keyframes audio-bar {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.audio-bar {
+  transform-origin: center bottom;
+  animation: audio-bar 0.75s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

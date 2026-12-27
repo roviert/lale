@@ -1,11 +1,12 @@
 # Lale — турецкий по карточкам
 
 Адаптивный одностраничный сайт-тренажёр турецкого языка: 60 слов с переводом и примерами,
-5 тематических колод, интервальное повторение (SRS), частотный словарь из 500 слов
+5 тематических колод, азбука из 29 турецких букв с русскими подсказками и примерами,
+интервальное повторение (SRS), частотный словарь из 500 слов
 (поиск без диакритики, категории, уровни Топ-50/100/300/500, отметки «Выучено» и
-«Повторить»), прогресс и серия дней в браузере, FAQ, форма обратной связи,
-светлая/тёмная тема, SEO (метаданные, Open Graph, JSON-LD, robots, sitemap, manifest,
-иконки).
+«Повторить»), готовая озвучка турецких слов, примеров и букв, прогресс и серия дней
+в браузере, FAQ, форма обратной связи, светлая/тёмная тема, SEO (метаданные, Open Graph,
+JSON-LD, robots, sitemap, manifest, иконки).
 
 Стек: **Next.js 16.5.3 (App Router, Turbopack)**, **React 19.3.1**, **TypeScript 6.0.3**
 (strict, `noUncheckedIndexedAccess`), **Tailwind CSS 4.3.5**, **Vitest 5.1.2**,
@@ -45,6 +46,7 @@ npm start            # http://localhost:3000 (порт задаётся пере
 | `npm run test` | юнит-тесты Vitest (`tests/unit`) |
 | `npm run test:e2e` | E2E Playwright (`tests/e2e`, Edge, 1440×900 и 360×740) |
 | `npm run generate:assets` | перегенерировать `public/icon.svg`, PNG-иконки и `og.png` из `scripts/generate-assets.mjs` |
+| `npm run generate:audio` | перегенерировать MP3-озвучку в `public/audio/tr` через Microsoft Edge TTS (`--only=alphabet\|cards\|vocab`, `--force`, `--concurrency=3`, `--voice=tr-TR-AhmetNeural`) |
 | `npm run build:words` | пересобрать `data/turkish-words.json` и `data/turkish-words.meta.json` из `data/turkish-words.source.psv` со сверкой по частотному списку Shiberu (`-- --source path/to/tr-frequency-2026.tsv` — локальный TSV) |
 | `npm run check` | lint → typecheck → unit-тесты → build |
 
@@ -89,6 +91,77 @@ npm start            # http://localhost:3000 (порт задаётся пере
 > не является доставкой. Для продакшена на Vercel настройте Resend (или webhook).
 > Для VPS/Docker без внешних сервисов outbox сохраняется в volume и читается из
 > `/app/.data/contact-outbox.jsonl`.
+
+---
+
+## Азбука и озвучка
+
+### Турецкая азбука (`#alphabet`)
+
+Раздел для новичков между «Методом» и «Тренажёром» — пункт «Азбука» в шапке, мобильном
+меню и футере.
+
+- `data/alphabet.ts` — все **29 букв** в официальном порядке: `A B C Ç D E F G Ğ H I İ J
+  K L M N O Ö P R S Ş T U Ü V Y Z` (Q, W, X отсутствуют). У каждой буквы: ASCII-`id` для
+  путей и `data`-атрибутов (`c-cedilla`, `g-breve`, `i-dotless`, `i-dotted`, `o-umlaut`,
+  `s-cedilla`, `u-umlaut`), `upper`/`lower`, турецкое название (`name`), текст для озвучки
+  (`speak`), короткая русская подсказка звука (`soundRu`), тип (`vowel`/`consonant` —
+  8 гласных и 21 согласная), объяснение для новичка (`description`) и пример с переводом
+  (`exampleTr`/`exampleRu`). `ALPHABET_LETTERS`, `ALPHABET_BY_ID`, `ALPHABET_VOWELS`,
+  `ALPHABET_CONSONANTS`, `ALPHABET_KIND_META`, `ALPHABET_TOTAL` и `ALPHABET_NOTES` — 4
+  заметки об отличиях от кириллицы: нет Q/W/X; пары `İ/i` («и») и `I/ı` («ы»); `C` = дж,
+  `Ç` = ч, `J` = ж, `Ş` = ш; `Ğ` почти не произносится; 8 гласных без редукции; `Ö`/`Ü` —
+  огублённые передние гласные, а не «ё»/«ю».
+- `components/sections/AlphabetSection.tsx` — секция `#alphabet` с заголовком и заметками;
+  `components/alphabet/AlphabetExplorer.tsx` — клиентский интерактив: сетка из 29 плиток
+  (буква и звук по-русски), карточка выбранной буквы (большая буква, название, звук,
+  описание, пример с переводом, «Буква N из 29», кнопки «назад/вперёд» по кругу) и две
+  кнопки озвучки. На экранах до 1024px карточка буквы идёт сверху и при выборе плитки
+  плавно возвращается в вид (`scrollIntoView`, без плавности при `prefers-reduced-motion`).
+
+### Готовая озвучка
+
+- `public/audio/tr/` — **1178 MP3-файлов**: `alphabet/letters/*.mp3` и
+  `alphabet/examples/*.mp3` (29×2), `cards/words/*.mp3` и `cards/examples/*.mp3` (60×2),
+  `vocab/words/*.mp3` и `vocab/examples/*.mp3` (500×2). Имена совпадают с `id` букв,
+  карточек и слов. Файлы создаются заранее, лежат в репозитории и раздаются как статика:
+  для прослушивания не нужны внешние запросы, сеть или установленные голоса.
+- `lib/audio.ts` — функции путей: `vocabWordAudioSrc(id)`, `vocabExampleAudioSrc(id)`,
+  `cardWordAudioSrc(cardId)`, `cardExampleAudioSrc(cardId)`, `alphabetLetterAudioSrc(letterId)`,
+  `alphabetExampleAudioSrc(letterId)`.
+- `scripts/generate-audio.mjs` (`npm run generate:audio`) — пересборка озвучки через
+  `node-edge-tts` (devDependency, онлайн-синтез Microsoft Edge TTS, голос
+  **`tr-TR-EmelNeural`**, замедление: буквы −14%, слова −10%, примеры −6%). Скрипт
+  компилирует `data/cards.ts` и `data/alphabet.ts` через TypeScript, читает
+  `data/turkish-words.json`, пропускает уже готовые корректные MP3 (проверяет размер и
+  MP3-заголовок), пишет во временный файл и переименовывает после успеха, повторяет запросы
+  при 429/ошибках, в конце сверяет наличие всех 1178 файлов. Флаги: `--only=alphabet|cards|vocab`,
+  `--force` (перезаписать), `--concurrency=1..8` (по умолчанию 3), `--voice=tr-TR-AhmetNeural`.
+  Нужна сеть; при обрыве команду можно просто запустить снова — готовое будет пропущено.
+- Воспроизведение: `components/audio/audio-context.ts` + `AudioProvider.tsx` (обёртка в
+  `app/layout.tsx`) — одновременно звучит только одна запись, состояния
+  `idle/loading/playing/error`, `toggle({ key, src, text })`, `stop()`. `SpeakButton.tsx` —
+  круглая иконка или пилюля с `aria-label` («Озвучить: …» / «Остановить озвучку: …»),
+  `data-audio-key` и `data-audio-state`; полоски эквалайзера анимируются CSS и отключаются
+  при `prefers-reduced-motion`.
+- Если MP3 не загрузился (404, ошибка сети, отказ `play()`), `AudioProvider` пробует
+  запасной вариант — Web Speech API (`lib/speech.ts`: `pickTurkishVoice` выбирает голос
+  `tr-TR`/`tr-*`, `getTurkishVoice` ждёт `voiceschanged` до 600 мс). Если турецкого голоса
+  нет или синтез недоступен, внизу появляется уведомление `role="alert"`
+  (`data-testid="audio-error"`) с кнопкой закрытия; кнопка озвучки остаётся активной для
+  повторной попытки.
+- Кнопки озвучки подключены к словам и примерам в демо-карточке Hero (`hero-word-audio`/
+  `hero-example-audio`; файлы те же, что у карточки `greetings-merhaba`), в карточках
+  словаря (`VocabCard.tsx`, `vocab-word-audio`/`vocab-example-audio`), к слову на лицевой
+  и оборотной стороне и примеру в тренажёре (`TrainerSession.tsx`,
+  `trainer-word-audio`/`trainer-example-audio`; клик по кнопке не переворачивает
+  карточку, а при переходе к следующей карточке звук останавливается) и к буквам и
+  примерам азбуки (`AlphabetExplorer.tsx`, `alphabet-letter-audio`/`alphabet-example-audio`).
+  Декоративная мини-подпись в «Методе» и фраза в футере не озвучены.
+- CSP в `next.config.ts` разрешает локальные медиа (`media-src 'self'`); внешние TTS-запросы
+  с клиента не выполняются.
+- Переводы, описания букв и примеры азбуки, как и материалы словаря, не проверены
+  носителем языка — перед публикацией желательна вычитка.
 
 ---
 
@@ -239,20 +312,27 @@ npm run build
 npm run test:e2e
 ```
 
-- **Юнит-тесты** (`tests/unit`): 57 тестов — интервалы и оценка SRS, очередь и
+- **Юнит-тесты** (`tests/unit`): 72 теста — интервалы и оценка SRS, очередь и
   доступность карточек, серия дней, недельная активность, санитизация `localStorage`,
   валидация формы, целостность данных 60 карточек; база частотного словаря (500
   записей, `id` 1..500, UTF-8 и турецкие буквы `ğ, ş, ç, ı, ö, ü`, 12 категорий,
   метаданные источника) и логика `lib/vocab.ts` (поиск без диакритики, фильтры по
-  уровням/категориям/статусам, санитизация прогресса, переключение отметок, проценты).
+  уровням/категориям/статусам, санитизация прогресса, переключение отметок, проценты);
+  азбука (29 букв в официальном порядке, без Q/W/X, 8 гласных и 21 согласная, ASCII-id,
+  объяснения и примеры, заметки); озвучка (пути `lib/audio.ts`, выбор турецкого голоса в
+  `lib/speech.ts`, наличие, размер и MP3-заголовок всех 1178 файлов и отсутствие временных
+  остатков в `public/audio/tr`).
 - **E2E** (`tests/e2e/lale.spec.ts`): Playwright сам поднимает production-сервер на порту
   3200 (`node scripts/start-standalone.mjs`, `CONTACT_OUTBOX_DIR=.data/e2e-outbox`) и гоняет
-  7 сценариев в двух проектах — `desktop` (1440×900) и `mobile` (360×740, `isMobile`):
+  9 сценариев в двух проектах — `desktop` (1440×900) и `mobile` (360×740, `isMobile`):
   метаданные/JSON-LD/FAQ/консоль, тема и её сохранение, навигация и мобильное меню,
   полный цикл тренажёра (10 карточек → итоги → обзор → reload → сброс), частотный
   словарь (уровни, категории, поиск без диакритики, «Показать ещё», отметки, reload и
-  фильтры статусов), форма (валидация → успех → запись в outbox), сервисные эндпоинты
-  и заголовки безопасности.
+  фильтры статусов), азбука (29 плиток, переключение букв и примеров, озвучка, заметки,
+  отсутствие переполнения), уведомление при недоступности MP3 и запасного голоса, форма
+  (валидация → успех → запись в outbox), сервисные эндпоинты и заголовки безопасности.
+  В сценариях тренажёра и словаря также проверяется запуск/остановка озвучки по
+  `data-audio-state`.
 - Браузер: установленный **Microsoft Edge** (`channel: "msedge"`). На Linux/CI замените
   канал на `chromium` и выполните `npx playwright install chromium` (или задайте свой канал).
 - Скриншоты E2E складываются в `.artifacts/e2e/`, трейсы упавших тестов — в
@@ -267,22 +347,25 @@ standalone-сервер.
 
 ```
 app/
-  layout.tsx            шрифты, метаданные, OG/Twitter, иконки, скрипт темы, Header/Footer
+  layout.tsx            шрифты, метаданные, OG/Twitter, иконки, скрипт темы, AudioProvider, Header/Footer
   page.tsx              главная: JSON-LD (WebApplication + FAQPage) и секции
-  globals.css           токены светлой/тёмной темы, утилиты, анимации, reduced-motion
+  globals.css           токены светлой/тёмной темы, утилиты, анимации (включая эквалайзер), reduced-motion
   api/contact/route.ts  приём формы: валидация, анти-спам, rate limit, доставка
   api/health/route.ts   health-check
   robots.ts, sitemap.ts, manifest.ts, not-found.tsx
 components/
   layout/               Header (мобильное меню), Footer, ThemeToggle
-  sections/             Hero, MethodSection, TrainerSection, VocabSection, FaqSection, ContactSection
+  sections/             Hero, MethodSection, AlphabetSection, TrainerSection, VocabSection, FaqSection, ContactSection
+  alphabet/             AlphabetExplorer (сетка букв, карточка буквы, озвучка)
+  audio/                AudioProvider, audio-context, SpeakButton
   trainer/              Trainer, TrainerDashboard, TrainerSession, TrainerSummary, useTrainer, deckTones
   vocab/                VocabExplorer, VocabCard, useVocabProgress
   contact/ContactForm.tsx
   ui/                   Icons, Logo
 data/
   cards.ts              60 карточек, 5 колод, lookup-карты
-  faq.ts                6 вопросов FAQ (используются и в разметке, и в JSON-LD)
+  alphabet.ts           29 турецких букв, заметки азбуки, lookup-карта
+  faq.ts                8 вопросов FAQ (используются и в разметке, и в JSON-LD)
   turkish-words.json    500 частотных турецких слов: id, tr, ru, category, example_tr, example_ru
   turkish-words.meta.json  источник, отбор, покрытие корпуса, счётчики категорий
   turkish-words.source.psv  исходные строки для пересборки словаря
@@ -293,16 +376,20 @@ lib/
   vocab.ts              типы слов, уровни, поиск без диакритики, фильтры, sanitize прогресса
   contact.ts            общая валидация формы
   contact-delivery.ts   Resend → webhook → outbox
+  audio.ts              пути к MP3 азбуки, карточек и словаря
+  speech.ts             выбор турецкого голоса Web Speech API (запасная озвучка)
   site.ts, format.ts, date.ts, cn.ts
 scripts/
+  generate-audio.mjs    генерация MP3 через node-edge-tts (Edge TTS, tr-TR-EmelNeural)
   build-words.mjs       сборка и проверка data/turkish-words.json по TSV Shiberu
   generate-assets.mjs   генерация иконок и og.png через sharp
   start-standalone.mjs  запуск standalone-сервера
   capture-preview.mjs   вспомогательные скриншоты через Playwright (не входит в тесты)
 tests/
-  unit/                 Vitest
+  unit/                 Vitest (alphabet, audio, contact, srs, vocab)
   e2e/                  Playwright
 public/                 icon.svg, icon-192.png, icon-512.png, apple-icon.png, og.png
+  audio/tr/             1178 MP3: alphabet/{letters,examples}, cards/{words,examples}, vocab/{words,examples}
 Dockerfile, docker-compose.yml, vercel.json, .env.example
 ```
 
@@ -329,15 +416,19 @@ Dockerfile, docker-compose.yml, vercel.json, .env.example
 (тип `Card`/`Deck`), FAQ — в `data/faq.ts`. Чтобы добавить карточку, достаточно расширить
 массив `CARDS` (id должен быть уникальным, `deckId` — существующим). Словарь 500 слов
 живёт отдельно: `data/turkish-words.json` (сборка — `data/turkish-words.source.psv` и
-`scripts/build-words.mjs`, см. раздел «Частотный словарь 500 слов»). `sitemap.xml`
-содержит только главную, так как сайт одностраничный.
+`scripts/build-words.mjs`, см. раздел «Частотный словарь 500 слов»). Буквы, подсказки,
+описания и примеры азбуки — в `data/alphabet.ts`. Если меняете турецкий текст в
+`data/cards.ts`, `data/alphabet.ts` или `data/turkish-words.json`, перегенерируйте озвучку:
+`npm run generate:audio -- --force --only=cards` (или `alphabet`/`vocab`, либо без `--only`
+для всего). `sitemap.xml` содержит только главную, так как сайт одностраничный.
 
 ---
 
 ## Безопасность
 
 - Заголовки в `next.config.ts`: CSP (`default-src 'self'`, `object-src 'none'`,
-  `frame-ancestors 'none'`, `form-action 'self'`; `'unsafe-eval'` и `ws:` только в dev),
+  `frame-ancestors 'none'`, `form-action 'self'`, `media-src 'self'` для озвучки;
+  `'unsafe-eval'` и `ws:` только в dev),
   `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`,
   `Permissions-Policy`, `Cross-Origin-Opener-Policy`; `poweredByHeader: false`.
 - `unsafe-inline` в `script-src` нужен для синхронного скрипта темы и JSON-LD; при желании
@@ -362,3 +453,8 @@ Dockerfile, docker-compose.yml, vercel.json, .env.example
   сборки и тестами на целостность/UTF-8; частотность и отбор лемм взяты из списка
   Shiberu. Перед публикацией как учебного материала желательна вычитка носителем или
   преподавателем.
+- **Азбука и озвучка не проверены носителем языка**: русские подсказки, описания букв и
+  переводы примеров в `data/alphabet.ts` составлены в рамках проекта; MP3 сгенерированы
+  нейросетевым голосом Microsoft Edge TTS (`tr-TR-EmelNeural`) и проверены тестами на
+  наличие/формат, но не прослушаны преподавателем. Для повторной генерации нужен доступ к
+  онлайн-сервису Edge TTS; готовые файлы уже лежат в `public/audio/tr`.

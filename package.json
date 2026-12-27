@@ -16,6 +16,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "generate:assets": "node scripts/generate-assets.mjs",
+    "generate:audio": "node scripts/generate-audio.mjs",
     "build:words": "node scripts/build-words.mjs",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
@@ -32,6 +33,7 @@
     "@types/react-dom": "19.3.0",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
+    "node-edge-tts": "^1.2.12",
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",

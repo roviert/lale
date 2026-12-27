@@ -215,3 +215,21 @@ export function SearchIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function VolumeIcon(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <path d="M4 9.5v5h3.3l4.7 3.9V5.6L7.3 9.5H4Z" />
+      <path d="M15.2 9a4.3 4.3 0 0 1 0 6M17.9 6.4a8 8 0 0 1 0 11.2" />
+    </svg>
+  );
+}
+
+export function VolumeXIcon(props: IconProps) {
+  return (
+    <svg {...baseProps(props)}>
+      <path d="M4 9.5v5h3.3l4.7 3.9V5.6L7.3 9.5H4Z" />
+      <path d="m15.4 9.6 5 4.8M20.4 9.6l-5 4.8" />
+    </svg>
+  );
+}

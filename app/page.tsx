@@ -1,3 +1,4 @@
+import { AlphabetSection } from "@/components/sections/AlphabetSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { Hero } from "@/components/sections/Hero";
@@ -33,6 +34,8 @@ const structuredData = [
       "Прогресс и серия дней в браузере",
       "Частотный словарь из 500 турецких слов с переводом, категориями и примерами",
       "Отметки «Выучено» и «Повторить» с сохранением в браузере",
+      "Азбука из 29 турецких букв с русскими подсказками и примерами",
+      "Озвучка турецких слов, примеров и букв",
     ],
   },
   {
@@ -62,6 +65,7 @@ export default function HomePage() {
       />
       <Hero />
       <MethodSection />
+      <AlphabetSection />
       <TrainerSection />
       <VocabSection />
       <FaqSection />

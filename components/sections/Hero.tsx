@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { SpeakButton } from "@/components/audio/SpeakButton";
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -7,6 +8,7 @@ import {
   SparkleIcon,
   TulipMark,
 } from "@/components/ui/Icons";
+import { cardExampleAudioSrc, cardWordAudioSrc } from "@/lib/audio";
 
 const HERO_FACTS = [
   {
@@ -132,24 +134,46 @@ export function Hero() {
                 </div>
 
                 <div className="mt-7 sm:mt-8">
-                  <p className="font-display text-[2.55rem] font-semibold leading-none tracking-[-0.05em] text-ink sm:text-[3.2rem]">
-                    merhaba
-                  </p>
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="min-w-0 break-words font-display text-[2.55rem] font-semibold leading-none tracking-[-0.05em] text-ink sm:text-[3.2rem]">
+                      merhaba
+                    </p>
+                    <SpeakButton
+                      audioKey="card-word-greetings-merhaba"
+                      src={cardWordAudioSrc("greetings-merhaba")}
+                      text="merhaba"
+                      label="слово «merhaba»"
+                      testId="hero-word-audio"
+                      className="mt-1"
+                    />
+                  </div>
                   <p className="mt-3 text-base font-bold text-accent sm:text-lg">
                     привет, здравствуйте
                   </p>
                 </div>
 
                 <div className="mt-6 border-t border-dashed border-line-strong pt-5 sm:mt-7">
-                  <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-accent">
-                    Пример
-                  </p>
-                  <p className="mt-2 text-[0.95rem] font-bold leading-relaxed text-ink sm:text-base">
-                    Merhaba, nasılsın?
-                  </p>
-                  <p className="mt-0.5 text-sm leading-relaxed text-muted">
-                    Привет, как дела?
-                  </p>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-accent">
+                        Пример
+                      </p>
+                      <p className="mt-2 break-words text-[0.95rem] font-bold leading-relaxed text-ink sm:text-base">
+                        Merhaba, nasılsın?
+                      </p>
+                      <p className="mt-0.5 text-sm leading-relaxed text-muted">
+                        Привет, как дела?
+                      </p>
+                    </div>
+                    <SpeakButton
+                      audioKey="card-example-greetings-merhaba"
+                      src={cardExampleAudioSrc("greetings-merhaba")}
+                      text="Merhaba, nasılsın?"
+                      label="пример «Merhaba, nasılsın?»"
+                      testId="hero-example-audio"
+                      size="sm"
+                    />
+                  </div>
                 </div>
 
                 <div className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-4">
