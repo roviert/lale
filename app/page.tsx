@@ -1,6 +1,7 @@
 import { AlphabetSection } from "@/components/sections/AlphabetSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { GrammarSection } from "@/components/sections/GrammarSection";
 import { Hero } from "@/components/sections/Hero";
 import { MethodSection } from "@/components/sections/MethodSection";
 import { TrainerSection } from "@/components/sections/TrainerSection";
@@ -35,6 +36,7 @@ const structuredData = [
       "Частотный словарь из 500 турецких слов с переводом, категориями и примерами",
       "Отметки «Выучено» и «Повторить» с сохранением в браузере",
       "Азбука из 29 турецких букв с русскими подсказками и примерами",
+      "Грамматика турецкого: времена глаголов и склонения существительных и местоимений с озвучкой",
       "Озвучка турецких слов, примеров и букв",
     ],
   },
@@ -67,6 +69,7 @@ export default function HomePage() {
       <MethodSection />
       <AlphabetSection />
       <TrainerSection />
+      <GrammarSection />
       <VocabSection />
       <FaqSection />
       <ContactSection />

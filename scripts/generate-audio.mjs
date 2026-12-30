@@ -1,12 +1,13 @@
 // Генерация готовых MP3-записей турецкого произношения для азбуки, карточек
-// тренажёра и частотного словаря. Использует онлайн-синтез Microsoft Edge TTS
-// (голос tr-TR-EmelNeural) через пакет node-edge-tts.
+// тренажёра, частотного словаря и раздела грамматики. Использует онлайн-синтез
+// Microsoft Edge TTS (голос tr-TR-EmelNeural) через пакет node-edge-tts.
 //
 // Использование:
 //   npm run generate:audio
 //   npm run generate:audio -- --only=alphabet
 //   npm run generate:audio -- --only=cards --force
 //   npm run generate:audio -- --only=vocab --concurrency=6
+//   npm run generate:audio -- --only=grammar --concurrency=6
 //   npm run generate:audio -- --voice=tr-TR-AhmetNeural --force
 //
 // Без --force уже существующие корректные MP3 пропускаются.
@@ -22,9 +23,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const AUDIO_ROOT = path.join(ROOT, "public", "audio", "tr");
 const CARDS_SOURCE = path.join(ROOT, "data", "cards.ts");
 const ALPHABET_SOURCE = path.join(ROOT, "data", "alphabet.ts");
+const GRAMMAR_SOURCE = path.join(ROOT, "data", "grammar.ts");
 const WORDS_SOURCE = path.join(ROOT, "data", "turkish-words.json");
 
-const KINDS = ["alphabet", "cards", "vocab"];
+const KINDS = ["alphabet", "cards", "vocab", "grammar"];
 const DEFAULT_VOICE = "tr-TR-EmelNeural";
 const DEFAULT_CONCURRENCY = 3;
 const ATTEMPTS = 5;
@@ -59,7 +61,7 @@ const concurrency = Math.max(
 if (args.includes("--help") || args.includes("-h")) {
   console.log(`Генерация озвучки Lale.
 
-  --only=alphabet|cards|vocab  собрать только один раздел
+  --only=alphabet|cards|vocab|grammar  собрать только один раздел
   --force                      перезаписать существующие файлы
   --concurrency=3              параллельных запросов (1..8)
   --voice=tr-TR-EmelNeural      голос Edge TTS (например, tr-TR-AhmetNeural)
@@ -120,13 +122,26 @@ function normalizeText(text) {
 }
 
 async function buildTasks() {
-  const [cardsModule, alphabetModule, wordsRaw] = await Promise.all([
+  const [cardsModule, alphabetModule, grammarModule, wordsRaw] = await Promise.all([
     importTs(CARDS_SOURCE),
     importTs(ALPHABET_SOURCE),
+    importTs(GRAMMAR_SOURCE),
     readFile(WORDS_SOURCE, "utf8"),
   ]);
   const words = JSON.parse(wordsRaw);
   const tasks = [];
+
+  if (!only || only === "grammar") {
+    for (const item of grammarModule.getGrammarAudioManifest()) {
+      tasks.push({
+        kind: "grammar",
+        id: item.out,
+        out: item.out,
+        text: normalizeText(item.text),
+        rate: item.rate,
+      });
+    }
+  }
 
   if (!only || only === "alphabet") {
     for (const letter of alphabetModule.ALPHABET_LETTERS) {

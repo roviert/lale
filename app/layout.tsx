@@ -4,6 +4,7 @@ import { Manrope, Unbounded } from "next/font/google";
 import { AudioProvider } from "@/components/audio/AudioProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { SplashScreen } from "@/components/layout/SplashScreen";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -55,6 +56,10 @@ export const metadata: Metadata = {
     "произношение турецких слов",
     "животные на турецком",
     "местоимения в турецком",
+    "грамматика турецкого языка",
+    "времена глаголов в турецком",
+    "склонения в турецком языке",
+    "турецкие падежи",
   ],
   alternates: {
     canonical: "/",
@@ -140,6 +145,7 @@ export default function RootLayout({
         >
           Перейти к содержанию
         </a>
+        <SplashScreen />
         <AudioProvider>
           <Header />
           <main id="main">{children}</main>

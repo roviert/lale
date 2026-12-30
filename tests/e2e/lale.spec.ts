@@ -16,8 +16,25 @@ function saveScreenshotPath(project: string, name: string): string {
   return path.join(ARTIFACTS_DIR, `${project}-${name}.png`);
 }
 
+async function dismissSplash(page: Page): Promise<void> {
+  const splash = page.getByTestId("splash-screen");
+  if ((await splash.count()) === 0) {
+    return;
+  }
+  await expect(splash).toBeVisible();
+  // Клик может уйти до завершения гидратации — повторяем через toPass.
+  await expect(async () => {
+    if ((await splash.count()) > 0) {
+      await page.getByTestId("splash-skip").click({ timeout: 1500 });
+    }
+    expect(await splash.count()).toBe(0);
+  }).toPass({ timeout: 8000 });
+  await expect(splash).toHaveCount(0);
+}
+
 async function openHome(page: Page): Promise<void> {
   await page.goto("/", { waitUntil: "domcontentloaded" });
+  await dismissSplash(page);
   // Тренажёр гидрируется из localStorage и переходит из скелетона в обзор.
   await expect(page.getByTestId("trainer-dashboard")).toBeVisible();
 }
@@ -78,6 +95,7 @@ test("главная: метаданные, JSON-LD, FAQ и отсутствие
       expect.stringContaining("Озвучка"),
       expect.stringContaining("«Животные»"),
       expect.stringContaining("«Местоимения»"),
+      expect.stringContaining("Грамматика"),
     ]),
   );
 
@@ -85,6 +103,7 @@ test("главная: метаданные, JSON-LD, FAQ и отсутствие
     "#method",
     "#alphabet",
     "#trainer",
+    "#grammar",
     "#vocab",
     "#faq",
     "#contact",
@@ -111,7 +130,7 @@ test("главная: метаданные, JSON-LD, FAQ и отсутствие
 
   // FAQ работает как нативный аккордеон: первый вопрос открыт, второй — нет.
   const faqItems = page.locator("#faq details");
-  await expect(faqItems).toHaveCount(8);
+  await expect(faqItems).toHaveCount(9);
   await expect(faqItems.nth(0)).toHaveAttribute("open", "");
   await expect(faqItems.nth(1)).not.toHaveAttribute("open", "");
   await faqItems.nth(1).locator("summary").click();
@@ -154,6 +173,7 @@ test("тема переключается и сохраняется после �
   await page.screenshot({ path: saveScreenshotPath(project, "home-dark") });
 
   await page.reload({ waitUntil: "domcontentloaded" });
+  await dismissSplash(page);
   await expect(page.getByTestId("trainer-dashboard")).toBeVisible();
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
 
@@ -185,10 +205,13 @@ test("навигация: якорные разделы и мобильное м
 
     const mobileMenu = page.locator("#mobile-menu");
     await expect(mobileMenu).toBeVisible();
-    await expect(mobileMenu.getByRole("link")).toHaveCount(7);
+    await expect(mobileMenu.getByRole("link")).toHaveCount(8);
     await expect(
       mobileMenu.getByRole("link", { name: "Азбука" }),
     ).toHaveAttribute("href", "/#alphabet");
+    await expect(
+      mobileMenu.getByRole("link", { name: "Грамматика" }),
+    ).toHaveAttribute("href", "/#grammar");
     await expect(
       mobileMenu.getByRole("link", { name: "Топ-500" }),
     ).toHaveAttribute("href", "/#vocab");
@@ -214,13 +237,34 @@ test("навигация: якорные разделы и мобильное м
     await expect(desktopNav).toBeVisible();
     await expect(menuButton).toBeHidden();
 
-    await expect(desktopNav.getByRole("link")).toHaveCount(6);
+    await expect(desktopNav.getByRole("link")).toHaveCount(7);
     await expect(
       desktopNav.getByRole("link", { name: "Азбука" }),
     ).toHaveAttribute("href", "/#alphabet");
     await expect(
+      desktopNav.getByRole("link", { name: "Грамматика" }),
+    ).toHaveAttribute("href", "/#grammar");
+    await expect(
       desktopNav.getByRole("link", { name: "Топ-500" }),
     ).toHaveAttribute("href", "/#vocab");
+
+    // На границе lg (1024px) семь пунктов меню не переносятся и не дают скролла.
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await expect(desktopNav).toBeVisible();
+    const headerBox = await page.locator("header").boundingBox();
+    expect(headerBox?.height ?? 0).toBeLessThanOrEqual(76);
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      ),
+    ).toBeLessThanOrEqual(1);
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    await desktopNav.getByRole("link", { name: "Грамматика" }).click();
+    await expect(page).toHaveURL(/#grammar$/);
+    await expect(page.locator("#grammar")).toBeInViewport();
 
     await desktopNav.getByRole("link", { name: "Азбука" }).click();
     await expect(page).toHaveURL(/#alphabet$/);
@@ -342,6 +386,7 @@ test("тренажёр: подход из 10 карточек, итоги, со�
 
   // После перезагрузки прогресс и статистика на месте.
   await page.reload({ waitUntil: "domcontentloaded" });
+  await dismissSplash(page);
   await expect(page.getByTestId("trainer-dashboard")).toBeVisible();
   await expect(page.getByTestId("trainer-dashboard")).toContainText("80%");
   await expect(page.getByTestId("start-mixed")).toContainText(
@@ -654,6 +699,7 @@ test("частотный словарь: поиск, фильтры, отмет�
 
   // 7. После перезагрузки отметки и счётчики на месте.
   await page.reload({ waitUntil: "domcontentloaded" });
+  await dismissSplash(page);
   await expect(page.getByTestId("trainer-dashboard")).toBeVisible();
   const explorerAfter = page.getByTestId("vocab-explorer");
   await expect(explorerAfter).toHaveAttribute("data-hydrated", "true");
@@ -1084,4 +1130,224 @@ test("сервисные эндпоинты: health, robots, sitemap, manifest, 
     ok: false,
     code: "TOO_FAST",
   });
+});
+
+test("заставка при входе: иконка, прогресс и показ не меньше 5 секунд", async ({
+  page,
+}, testInfo) => {
+  const project = testInfo.project.name;
+  const startedAt = Date.now();
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const splash = page.getByTestId("splash-screen");
+  await expect(splash).toBeVisible();
+  await expect(splash).toContainText("lale");
+  await expect(page.getByTestId("splash-skip")).toBeVisible();
+
+  const progressbar = page.getByRole("progressbar", { name: "Загрузка" });
+  await expect(progressbar).toHaveAttribute("aria-valuemin", "0");
+  await expect(progressbar).toHaveAttribute("aria-valuemax", "100");
+
+  // Полоса реально идёт вперёд.
+  await page.waitForTimeout(1150);
+  const midProgress = Number(
+    await page.getByTestId("splash-progressbar").getAttribute("aria-valuenow"),
+  );
+  expect(midProgress).toBeGreaterThan(10);
+  expect(midProgress).toBeLessThan(100);
+
+  // Заставка сама помещается в экран без горизонтального скролла.
+  const splashOverflow = await splash.evaluate(
+    (el) => el.scrollWidth - el.clientWidth,
+  );
+  expect(splashOverflow).toBeLessThanOrEqual(0);
+
+  await page.screenshot({
+    path: saveScreenshotPath(project, "splash"),
+    animations: "allow",
+  });
+
+  await expect(splash).toHaveCount(0, { timeout: 15_000 });
+  const elapsed = Date.now() - startedAt;
+  expect(elapsed).toBeGreaterThanOrEqual(5000);
+
+  const completion = await page.evaluate(() => ({
+    mode: document.documentElement.dataset.splashCompleted,
+    duration: Number(document.documentElement.dataset.splashDurationMs ?? "0"),
+    bodyOverflow: document.body.style.overflow,
+  }));
+  expect(completion.mode).toBe("full");
+  expect(completion.duration).toBeGreaterThanOrEqual(5000);
+  expect(completion.bodyOverflow).not.toBe("hidden");
+
+  // При prefers-reduced-motion заставка тоже держится не меньше 5 секунд,
+  // но без движения: прогресс сразу 100%.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const reducedStartedAt = Date.now();
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.getByTestId("splash-screen")).toBeVisible();
+  await expect(page.getByTestId("splash-progressbar")).toHaveAttribute(
+    "aria-valuenow",
+    "100",
+  );
+  await expect(page.getByTestId("splash-screen")).toHaveCount(0, {
+    timeout: 15_000,
+  });
+  expect(Date.now() - reducedStartedAt).toBeGreaterThanOrEqual(5000);
+});
+
+test("грамматика: времена, склонения только на турецком, озвучка и адаптив", async ({
+  page,
+  request,
+}, testInfo) => {
+  const project = testInfo.project.name;
+  const consoleErrors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      consoleErrors.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => {
+    consoleErrors.push(`pageerror: ${error.message}`);
+  });
+
+  await openHome(page);
+
+  const section = page.locator("#grammar");
+  await expect(section).toContainText("Времена и склонения");
+  await section.scrollIntoViewIfNeeded();
+
+  const verbForm = (verbId: string, tenseId: string, person = 0) =>
+    section
+      .getByTestId(`grammar-cell-${verbId}-${tenseId}-${person}`)
+      .locator('span[lang="tr"]')
+      .nth(1);
+
+  // Внутри таблиц времен, падежей существительных и местоимений — ноль кириллицы.
+  const tenseLists = section.getByTestId("grammar-tense-forms");
+  await expect(tenseLists).toHaveCount(4);
+  for (let i = 0; i < 4; i += 1) {
+    await expect(tenseLists.nth(i)).not.toContainText(/[А-Яа-яЁё]/);
+  }
+  await expect(section.getByTestId("grammar-noun-forms")).not.toContainText(
+    /[А-Яа-яЁё]/,
+  );
+  await expect(section.getByTestId("grammar-pronoun-forms")).not.toContainText(
+    /[А-Яа-яЁё]/,
+  );
+
+  // По умолчанию — yapmak: я сделал, я делаю (сейчас/обычно), я буду делать.
+  await expect(verbForm("yapmak", "past")).toHaveText("yaptım");
+  await expect(verbForm("yapmak", "present")).toHaveText("yapıyorum");
+  await expect(verbForm("yapmak", "future")).toHaveText("yapacağım");
+  await expect(verbForm("yapmak", "habitual")).toHaveText("yaparım");
+  await expect(verbForm("yapmak", "future", 5)).toHaveText("yapacaklar");
+  await expect(section).toContainText("Dün ödevimi yaptım.");
+  await expect(section).toContainText("Şimdi çay yapıyorum.");
+  await expect(section).toContainText("Yarın pasta yapacağım.");
+
+  // Переключение глаголов с чередованиями согласных и выпадением гласной.
+  await section.getByTestId("grammar-verb-gitmek").click();
+  await expect(verbForm("gitmek", "past")).toHaveText("gittim");
+  await expect(verbForm("gitmek", "present")).toHaveText("gidiyorum");
+  await expect(verbForm("gitmek", "future")).toHaveText("gideceğim");
+  await expect(verbForm("gitmek", "habitual")).toHaveText("giderim");
+
+  await section.getByTestId("grammar-verb-yemek").click();
+  await expect(verbForm("yemek", "past")).toHaveText("yedim");
+  await expect(verbForm("yemek", "present")).toHaveText("yiyorum");
+  await expect(verbForm("yemek", "future")).toHaveText("yiyeceğim");
+
+  // Падежи: турецкие названия и вопросы, ед. и мн. число.
+  await expect(section.getByTestId("grammar-noun-forms")).toContainText(
+    "Yalın hâl",
+  );
+  await expect(section.getByTestId("grammar-noun-forms")).toContainText(
+    "kimi? neyi?",
+  );
+  await expect(section.getByTestId("grammar-noun-forms")).toContainText("Tekil");
+  await expect(section.getByTestId("grammar-noun-forms")).toContainText("Çoğul");
+
+  await section.getByTestId("grammar-noun-kitap").click();
+  await expect(section.getByTestId("grammar-noun-sg-0")).toHaveText("kitap");
+  await expect(section.getByTestId("grammar-noun-sg-1")).toHaveText("kitabı");
+  await expect(section.getByTestId("grammar-noun-sg-2")).toHaveText("kitaba");
+  await expect(section.getByTestId("grammar-noun-sg-3")).toHaveText("kitapta");
+  await expect(section.getByTestId("grammar-noun-sg-4")).toHaveText("kitaptan");
+  await expect(section.getByTestId("grammar-noun-pl-0")).toHaveText("kitaplar");
+  await expect(section.getByTestId("grammar-noun-pl-1")).toHaveText("kitapları");
+
+  await section.getByTestId("grammar-noun-cocuk").click();
+  await expect(section.getByTestId("grammar-noun-sg-1")).toHaveText("çocuğu");
+  await expect(section.getByTestId("grammar-noun-sg-2")).toHaveText("çocuğa");
+
+  await section.getByTestId("grammar-noun-araba").click();
+  await expect(section.getByTestId("grammar-noun-sg-1")).toHaveText("arabayı");
+
+  await section.getByTestId("grammar-noun-su").click();
+  await expect(section.getByTestId("grammar-noun-sg-1")).toHaveText("suyu");
+
+  // Местоимения: bana, onu, bunu, şunu.
+  await expect(section.getByTestId("grammar-pronoun-form-2")).toHaveText("bana");
+  await section.getByTestId("grammar-pronoun-o").click();
+  await expect(section.getByTestId("grammar-pronoun-form-1")).toHaveText("onu");
+  await expect(section.getByTestId("grammar-pronoun-form-2")).toHaveText("ona");
+  await section.getByTestId("grammar-pronoun-bu").click();
+  await expect(section.getByTestId("grammar-pronoun-form-1")).toHaveText("bunu");
+  await section.getByTestId("grammar-pronoun-su").click();
+  await expect(section.getByTestId("grammar-pronoun-form-1")).toHaveText("şunu");
+  await expect(section.getByTestId("grammar-pronoun-form-2")).toHaveText("şuna");
+
+  // Возвращаем kitap и bu, чтобы на экране были именно их кнопки озвучки.
+  await section.getByTestId("grammar-noun-kitap").click();
+  await section.getByTestId("grammar-pronoun-bu").click();
+
+  // Озвучка каждой категории: форма глагола, пример, вопрос падежа, падеж, местоимение.
+  const buttonsToPlay = [
+    page.locator('[data-audio-key="grammar-yemek-present-0"]'),
+    page.locator('[data-audio-key="grammar-example-yapmak-past"]'),
+    section
+      .getByTestId("grammar-noun-forms")
+      .locator('[data-audio-key="grammar-case-question-1"]'),
+    page.locator('[data-audio-key="grammar-kitap-singular-1"]'),
+    page.locator('[data-audio-key="grammar-pronoun-bu-1"]'),
+  ];
+  for (const button of buttonsToPlay) {
+    await button.scrollIntoViewIfNeeded();
+    await button.click();
+    await expect(button).toHaveAttribute("data-audio-state", "playing");
+  }
+  const lastButton = buttonsToPlay[buttonsToPlay.length - 1]!;
+  await lastButton.click();
+  await expect(lastButton).toHaveAttribute("data-audio-state", "idle");
+
+  // Сами MP3 реально отдаются сервером.
+  for (const mp3 of [
+    "/audio/tr/grammar/forms/yapmak-past-0.mp3",
+    "/audio/tr/grammar/forms/kitap-singular-1.mp3",
+    "/audio/tr/grammar/forms/pronoun-ben-2.mp3",
+    "/audio/tr/grammar/examples/yapmak-future.mp3",
+  ]) {
+    const response = await request.get(mp3);
+    expect(response.status(), mp3).toBe(200);
+    expect(response.headers()["content-type"]).toContain("audio");
+  }
+
+  // Нет горизонтального переполнения на мобильном (360), планшете (768) и 1024/1440.
+  const widths = project === "mobile" ? [360, 390] : [768, 1024, 1440];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 850 });
+    await section.scrollIntoViewIfNeeded();
+    const overflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    );
+    expect(overflow, `overflow at ${width}px`).toBeLessThanOrEqual(1);
+  }
+
+  await page.screenshot({
+    path: saveScreenshotPath(project, "grammar-viewport"),
+  });
+  expect(consoleErrors).toEqual([]);
 });

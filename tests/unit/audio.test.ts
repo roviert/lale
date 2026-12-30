@@ -13,12 +13,15 @@ import { describe, expect, it } from "vitest";
 
 import { ALPHABET_LETTERS } from "@/data/alphabet";
 import { CARDS } from "@/data/cards";
+import { getGrammarAudioManifest } from "@/data/grammar";
 import {
   AUDIO_BASE_PATH,
   alphabetExampleAudioSrc,
   alphabetLetterAudioSrc,
   cardExampleAudioSrc,
   cardWordAudioSrc,
+  grammarExampleAudioSrc,
+  grammarFormAudioSrc,
   vocabExampleAudioSrc,
   vocabWordAudioSrc,
 } from "@/lib/audio";
@@ -28,8 +31,10 @@ import { VOCAB_WORDS } from "@/lib/vocab";
 const PUBLIC_DIR = fileURLToPath(new URL("../../public", import.meta.url));
 const AUDIO_ROOT = path.join(PUBLIC_DIR, "audio", "tr");
 const MIN_MP3_BYTES = 500;
+const GRAMMAR_MANIFEST = getGrammarAudioManifest();
 const EXPECTED_MP3_COUNT =
-  (ALPHABET_LETTERS.length + CARDS.length + VOCAB_WORDS.length) * 2;
+  (ALPHABET_LETTERS.length + CARDS.length + VOCAB_WORDS.length) * 2 +
+  GRAMMAR_MANIFEST.length;
 
 function publicFile(src: string): string {
   return path.join(PUBLIC_DIR, ...src.split("/").filter(Boolean));
@@ -56,8 +61,14 @@ function isMp3Header(header: Buffer): boolean {
 }
 
 describe("lib/audio.ts — пути к озвучке", () => {
-  it("строит пути для всех шести видов записей", () => {
+  it("строит пути для всех восьми видов записей", () => {
     expect(AUDIO_BASE_PATH).toBe("/audio/tr");
+    expect(grammarFormAudioSrc("yapmak-past-0")).toBe(
+      "/audio/tr/grammar/forms/yapmak-past-0.mp3",
+    );
+    expect(grammarExampleAudioSrc("yapmak-past")).toBe(
+      "/audio/tr/grammar/examples/yapmak-past.mp3",
+    );
     expect(vocabWordAudioSrc(1)).toBe("/audio/tr/vocab/words/1.mp3");
     expect(vocabExampleAudioSrc(500)).toBe("/audio/tr/vocab/examples/500.mp3");
     expect(cardWordAudioSrc("cafe-cay")).toBe(
@@ -79,7 +90,7 @@ describe("lib/audio.ts — пути к озвучке", () => {
   });
 });
 
-describe("готовые MP3 для азбуки, карточек и словаря", () => {
+describe("готовые MP3 для азбуки, карточек, словаря и грамматики", () => {
   it("каждая турецкая буква, слово и пример имеют корректный MP3", () => {
     const expected: string[] = [];
 
@@ -96,6 +107,10 @@ describe("готовые MP3 для азбуки, карточек и слова
     for (const word of VOCAB_WORDS) {
       expected.push(vocabWordAudioSrc(word.id));
       expected.push(vocabExampleAudioSrc(word.id));
+    }
+
+    for (const item of GRAMMAR_MANIFEST) {
+      expected.push(`${AUDIO_BASE_PATH}/${item.out}`);
     }
 
     expect(expected).toHaveLength(EXPECTED_MP3_COUNT);

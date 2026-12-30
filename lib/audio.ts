@@ -33,3 +33,13 @@ export function alphabetLetterAudioSrc(letterId: string): string {
 export function alphabetExampleAudioSrc(letterId: string): string {
   return `${AUDIO_BASE_PATH}/alphabet/examples/${safeId(letterId)}.mp3`;
 }
+
+/** Озвучка формы глагола, падежной формы или вопроса падежа из грамматики. */
+export function grammarFormAudioSrc(formId: string): string {
+  return `${AUDIO_BASE_PATH}/grammar/forms/${safeId(formId)}.mp3`;
+}
+
+/** Озвучка примера предложения из раздела грамматики. */
+export function grammarExampleAudioSrc(exampleId: string): string {
+  return `${AUDIO_BASE_PATH}/grammar/examples/${safeId(exampleId)}.mp3`;
+}
