@@ -62,7 +62,7 @@ const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"
   <g transform="translate(72 122)">
     <rect width="434" height="46" rx="23" fill="#fffdf8" stroke="#14221b" stroke-opacity="0.13"/>
     <circle cx="25" cy="23" r="5" fill="#de563e"/>
-    <text x="42" y="30" font-family="Arial, 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#33443a">60 карточек · 5 тем · без регистрации</text>
+    <text x="42" y="30" font-family="Arial, 'Segoe UI', sans-serif" font-size="19" font-weight="700" fill="#33443a">84 карточки · 7 тем · без регистрации</text>
   </g>
 
   <!-- Headline -->
@@ -91,7 +91,7 @@ const ogSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"
   <!-- Front flashcard -->
   <g transform="rotate(-3 942 338)">
     <rect x="784" y="132" width="316" height="412" rx="32" fill="#fffdf8" stroke="#14221b" stroke-opacity="0.12"/>
-    <text x="812" y="174" font-family="Arial, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.8" fill="#5d6d63">КАРТОЧКА 01 / 60</text>
+    <text x="812" y="174" font-family="Arial, 'Segoe UI', sans-serif" font-size="11" font-weight="700" letter-spacing="1.8" fill="#5d6d63">КАРТОЧКА 01 / 84</text>
     <rect x="986" y="154" width="90" height="28" rx="14" fill="#f9dfd7"/>
     <text x="1031" y="173" text-anchor="middle" font-family="Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#be3f28">Новое слово</text>
 

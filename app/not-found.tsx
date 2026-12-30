@@ -21,7 +21,7 @@ export default function NotFound() {
           Кажется, эта страница уехала в Стамбул
         </h1>
         <p className="mt-5 max-w-lg text-pretty text-base leading-relaxed text-muted">
-          Адрес не существует или был изменён. Зато все 60 карточек и тренажёр
+          Адрес не существует или был изменён. Зато все 84 карточки и тренажёр
           ждут на главной — возвращайтесь.
         </p>
         <Link

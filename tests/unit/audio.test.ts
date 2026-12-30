@@ -28,6 +28,8 @@ import { VOCAB_WORDS } from "@/lib/vocab";
 const PUBLIC_DIR = fileURLToPath(new URL("../../public", import.meta.url));
 const AUDIO_ROOT = path.join(PUBLIC_DIR, "audio", "tr");
 const MIN_MP3_BYTES = 500;
+const EXPECTED_MP3_COUNT =
+  (ALPHABET_LETTERS.length + CARDS.length + VOCAB_WORDS.length) * 2;
 
 function publicFile(src: string): string {
   return path.join(PUBLIC_DIR, ...src.split("/").filter(Boolean));
@@ -96,8 +98,8 @@ describe("готовые MP3 для азбуки, карточек и слова
       expected.push(vocabExampleAudioSrc(word.id));
     }
 
-    expect(expected).toHaveLength(1178);
-    expect(new Set(expected).size).toBe(1178);
+    expect(expected).toHaveLength(EXPECTED_MP3_COUNT);
+    expect(new Set(expected).size).toBe(EXPECTED_MP3_COUNT);
 
     const problems: string[] = [];
 
@@ -130,7 +132,7 @@ describe("готовые MP3 для азбуки, карточек и слова
       .map((entry) => entry.name)
       .sort();
 
-    expect(files).toHaveLength(1178);
+    expect(files).toHaveLength(EXPECTED_MP3_COUNT);
     expect(files.every((name) => name.endsWith(".mp3"))).toBe(true);
     expect(files.some((name) => name.includes(".tmp-"))).toBe(false);
   });

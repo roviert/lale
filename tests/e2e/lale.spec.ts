@@ -45,7 +45,7 @@ test("главная: метаданные, JSON-LD, FAQ и отсутствие
   );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    /60 карточек/,
+    /84 карточки/,
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
@@ -76,6 +76,8 @@ test("главная: метаданные, JSON-LD, FAQ и отсутствие
     expect.arrayContaining([
       expect.stringContaining("Азбука"),
       expect.stringContaining("Озвучка"),
+      expect.stringContaining("«Животные»"),
+      expect.stringContaining("«Местоимения»"),
     ]),
   );
 
@@ -362,6 +364,56 @@ test("тренажёр: подход из 10 карточек, итоги, со�
     return Object.keys(parsed?.progress ?? {}).length;
   });
   expect(afterReset).toBe(0);
+});
+
+test("тренажёр: новые колоды «Животные» и «Местоимения» запускаются и озвучиваются", async ({
+  page,
+}, testInfo) => {
+  const project = testInfo.project.name;
+  await openHome(page);
+
+  const dashboard = page.getByTestId("trainer-dashboard");
+  await expect(dashboard).toContainText("7 тем · 84 слов");
+  await dashboard.getByRole("heading", { name: "Колоды" }).scrollIntoViewIfNeeded();
+
+  for (const [title, prefix] of [
+    ["Животные", "animals-"],
+    ["Местоимения", "pronouns-"],
+  ] as const) {
+    await page
+      .getByRole("button", { name: `Тренировать колоду «${title}»` })
+      .click();
+
+    const session = page.getByTestId("trainer-session");
+    await expect(session).toBeVisible();
+    await expect(session).toHaveAttribute("data-revealed", "false");
+    await expect(session.getByTestId("session-progress")).toHaveText("0 / 10");
+
+    const cardId = await session.getAttribute("data-card-id");
+    expect(cardId).toMatch(new RegExp(`^${prefix}`));
+
+    const wordAudio = session.getByTestId("trainer-word-audio");
+    await expect(wordAudio).toHaveAttribute(
+      "data-audio-key",
+      `card-word-${cardId}`,
+    );
+    await wordAudio.click();
+    await expect(wordAudio).toHaveAttribute("data-audio-state", "playing");
+    await expect(session).toHaveAttribute("data-revealed", "false");
+    await wordAudio.click();
+    await expect(wordAudio).toHaveAttribute("data-audio-state", "idle");
+
+    await session.getByRole("button", { name: "К обзору" }).click();
+    await expect(dashboard).toBeVisible();
+  }
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+
+  await dashboard.getByRole("heading", { name: "Колоды" }).scrollIntoViewIfNeeded();
+  await page.screenshot({ path: saveScreenshotPath(project, "trainer-decks-7") });
 });
 
 test("частотный словарь: поиск, фильтры, отметки и сохранение прогресса", async ({

@@ -12,12 +12,12 @@ import { cardExampleAudioSrc, cardWordAudioSrc } from "@/lib/audio";
 
 const HERO_FACTS = [
   {
-    value: "60",
-    label: "слов с переводом и живым примером",
+    value: "84",
+    label: "слова с переводом и живым примером",
   },
   {
-    value: "5",
-    label: "коротких тематических колод",
+    value: "7",
+    label: "тематических колод",
   },
   {
     value: "≈ 3 мин",
@@ -76,8 +76,8 @@ export function Hero() {
 
             <p className="animate-rise mt-6 max-w-[31rem] text-pretty text-base leading-relaxed text-muted [animation-delay:140ms] sm:text-lg">
               Lale — короткие подходы по карточкам, которые подстраиваются под
-              вашу память. Шестьдесят турецких слов с примерами: от «merhaba»
-              до первого разговора в кафе.
+              вашу память. 84 турецких слова с примерами: от «merhaba» и животных
+              до местоимений и поездок.
             </p>
 
             <div className="animate-rise mt-8 flex flex-col gap-3 [animation-delay:210ms] sm:flex-row sm:items-center">
@@ -126,7 +126,7 @@ export function Hero() {
               <div className="rotate-[-2deg] rounded-[1.9rem] border border-line bg-surface p-5 shadow-card sm:p-7">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[0.64rem] font-bold uppercase tracking-[0.16em] text-muted">
-                    Карточка 01 / 60
+                    Карточка 01 / 84
                   </span>
                   <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[0.64rem] font-bold text-accent">
                     Новое слово

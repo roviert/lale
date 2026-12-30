@@ -27,10 +27,10 @@ import {
 const NOW = new Date(2026, 11, 24, 12, 0, 0, 0).getTime();
 
 describe("data/cards", () => {
-  it("содержит 5 колод по 12 уникальных карточек", () => {
-    expect(DECKS).toHaveLength(5);
-    expect(CARDS).toHaveLength(60);
-    expect(new Set(CARDS.map((card) => card.id)).size).toBe(60);
+  it("содержит 7 колод по 12 уникальных карточек", () => {
+    expect(DECKS).toHaveLength(7);
+    expect(CARDS).toHaveLength(84);
+    expect(new Set(CARDS.map((card) => card.id)).size).toBe(84);
 
     for (const deck of DECKS) {
       const deckCards = CARDS_BY_DECK.get(deck.id) ?? [];
@@ -39,12 +39,31 @@ describe("data/cards", () => {
     }
   });
 
-  it("у каждой карточки заполнены слово, перевод и пример", () => {
+  it("у каждой карточки заполнены слово, перевод и пример, а слова не повторяются", () => {
     for (const card of CARDS) {
       expect(card.turkish.trim().length).toBeGreaterThan(0);
       expect(card.russian.trim().length).toBeGreaterThan(0);
       expect(card.example.trim().length).toBeGreaterThan(0);
       expect(card.exampleRu.trim().length).toBeGreaterThan(0);
+    }
+
+    expect(new Set(CARDS.map((card) => card.turkish)).size).toBe(CARDS.length);
+  });
+
+  it("новые колоды «Животные» и «Местоимения» содержат базовые слова темы", () => {
+    const animals = (CARDS_BY_DECK.get("animals") ?? []).map(
+      (card) => card.turkish,
+    );
+    const pronouns = (CARDS_BY_DECK.get("pronouns") ?? []).map(
+      (card) => card.turkish,
+    );
+
+    for (const word of ["kedi", "köpek", "kuş", "balık", "kaplumbağa"]) {
+      expect(animals).toContain(word);
+    }
+
+    for (const word of ["ben", "sen", "o", "biz", "siz", "onlar", "bu", "benim"]) {
+      expect(pronouns).toContain(word);
     }
   });
 });
@@ -243,7 +262,7 @@ describe("buildQueue и countAvailable", () => {
       now: NOW + AGAIN_DELAY_MS + 1,
     });
 
-    expect(availableNow).toBe(59);
+    expect(availableNow).toBe(CARDS.length - 1);
     expect(availableLater).toContain("greetings-merhaba");
   });
 
