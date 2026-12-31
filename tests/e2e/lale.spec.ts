@@ -205,7 +205,7 @@ test("навигация: якорные разделы и мобильное м
 
     const mobileMenu = page.locator("#mobile-menu");
     await expect(mobileMenu).toBeVisible();
-    await expect(mobileMenu.getByRole("link")).toHaveCount(8);
+    await expect(mobileMenu.getByRole("link")).toHaveCount(9);
     await expect(
       mobileMenu.getByRole("link", { name: "Азбука" }),
     ).toHaveAttribute("href", "/#alphabet");
@@ -215,6 +215,9 @@ test("навигация: якорные разделы и мобильное м
     await expect(
       mobileMenu.getByRole("link", { name: "Топ-500" }),
     ).toHaveAttribute("href", "/#vocab");
+    await expect(
+      mobileMenu.getByRole("link", { name: "Тарифы" }),
+    ).toHaveAttribute("href", "/pricing");
 
     await mobileMenu.getByRole("link", { name: "Вопросы" }).click();
     await expect(page).toHaveURL(/#faq$/);
@@ -229,10 +232,14 @@ test("навигация: якорные разделы и мобильное м
     await menuButton.click();
     await page
       .locator("#mobile-menu")
-      .getByRole("link", { name: "Начать тренировку" })
+      .getByRole("link", { name: "Начать бесплатно" })
       .click();
-    await expect(page).toHaveURL(/#trainer$/);
-    await expect(page.locator("#mobile-menu")).toHaveCount(0);
+    await expect(page).toHaveURL(/\/register$/);
+    await expect(page.getByTestId("auth-form")).toBeVisible();
+    await expect(page.getByTestId("auth-form")).toHaveAttribute(
+      "data-mode",
+      "register",
+    );
   } else {
     await expect(desktopNav).toBeVisible();
     await expect(menuButton).toBeHidden();
@@ -247,12 +254,27 @@ test("навигация: якорные разделы и мобильное м
     await expect(
       desktopNav.getByRole("link", { name: "Топ-500" }),
     ).toHaveAttribute("href", "/#vocab");
+    await expect(
+      desktopNav.getByRole("link", { name: "Тарифы" }),
+    ).toHaveAttribute("href", "/pricing");
 
-    // На границе lg (1024px) семь пунктов меню не переносятся и не дают скролла.
-    await page.setViewportSize({ width: 1024, height: 800 });
+    // На границе xl (1280px) семь пунктов меню видны и не дают скролла.
+    await page.setViewportSize({ width: 1280, height: 800 });
     await expect(desktopNav).toBeVisible();
     const headerBox = await page.locator("header").boundingBox();
     expect(headerBox?.height ?? 0).toBeLessThanOrEqual(76);
+    expect(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      ),
+    ).toBeLessThanOrEqual(1);
+
+    // Ниже xl (1024px) десктопное меню скрыто, виден бургер, переполнения нет.
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await expect(desktopNav).toBeHidden();
+    await expect(menuButton).toBeVisible();
     expect(
       await page.evaluate(
         () =>
@@ -1071,6 +1093,7 @@ test("сервисные эндпоинты: health, robots, sitemap, manifest, 
   const robotsText = await robots.text();
   expect(robotsText.toLowerCase()).toContain("user-agent: *");
   expect(robotsText).toContain("Disallow: /api/");
+  expect(robotsText).toContain("Disallow: /app/");
   expect(robotsText).toMatch(/Sitemap: https?:\/\/.+\/sitemap\.xml/);
 
   const sitemap = await request.get("/sitemap.xml");
@@ -1078,6 +1101,9 @@ test("сервисные эндпоинты: health, robots, sitemap, manifest, 
   const sitemapText = await sitemap.text();
   expect(sitemapText).toContain("<urlset");
   expect(sitemapText).toMatch(/<loc>https?:\/\/.+\/<\/loc>/);
+  expect(sitemapText).toContain("/pricing</loc>");
+  expect(sitemapText).toContain("/register</loc>");
+  expect(sitemapText).not.toContain("/app</loc>");
 
   const manifest = await request.get("/manifest.webmanifest");
   expect(manifest.status()).toBe(200);

@@ -32,7 +32,8 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     HOSTNAME=0.0.0.0 \
     PORT=3000 \
-    CONTACT_OUTBOX_DIR=/app/.data
+    CONTACT_OUTBOX_DIR=/app/.data \
+    SQLITE_PATH=/app/.data/lale.sqlite
 
 RUN addgroup --system --gid 1001 nodejs \
     && adduser --system --uid 1001 nextjs

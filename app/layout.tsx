@@ -2,10 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Unbounded } from "next/font/google";
 
 import { AudioProvider } from "@/components/audio/AudioProvider";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { SplashScreen } from "@/components/layout/SplashScreen";
 import {
+  OG_IMAGE,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -61,25 +59,13 @@ export const metadata: Metadata = {
     "склонения в турецком языке",
     "турецкие падежи",
   ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "ru_RU",
-    url: "/",
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Lale — турецкий, который остаётся в голове",
-        type: "image/png",
-      },
-    ],
+    images: [{ ...OG_IMAGE }],
   },
   twitter: {
     card: "summary_large_image",
@@ -145,12 +131,7 @@ export default function RootLayout({
         >
           Перейти к содержанию
         </a>
-        <SplashScreen />
-        <AudioProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-        </AudioProvider>
+        <AudioProvider>{children}</AudioProvider>
       </body>
     </html>
   );

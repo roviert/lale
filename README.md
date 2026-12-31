@@ -1,14 +1,27 @@
-# Lale — турецкий по карточкам
+# Lale — платформа для изучения турецкого языка
 
-Адаптивный одностраничный сайт-тренажёр турецкого языка: 84 слова с переводом и примерами,
-7 тематических колод (включая «Животные» и «Местоимения»), азбука из 29 турецких букв с русскими подсказками и примерами,
-грамматика (времена глаголов «я сделал / я делаю / я буду делать» и склонения существительных и местоимений — таблицы только на турецком),
-интервальное повторение (SRS), частотный словарь из 500 слов
-(поиск без диакритики, категории, уровни Топ-50/100/300/500, отметки «Выучено» и
-«Повторить»), готовая озвучка турецких слов, форм, примеров и букв, заставка при входе
-с иконкой и загрузкой (не меньше 5 секунд), прогресс и серия дней
-в браузере, FAQ, форма обратной связи, светлая/тёмная тема, SEO (метаданные, Open Graph,
-JSON-LD, robots, sitemap, manifest, иконки).
+Многостраничная платформа для изучения турецкого с личными аккаунтами, серверным сохранением
+прогресса и очков XP, подпиской **2 месяца бесплатно, затем 79 000 сум (UZS) в месяц** (Payme / Click,
+без автосписаний) и публичным лендингом с демо-разделами.
+
+Учебные разделы (лендинг `/` для гостей и отдельные страницы кабинета `/app/*` с боковым меню):
+- **Тренажёр карточек** — 84 слова с переводом и примерами, 7 тематических колод (включая «Животные»
+  и «Местоимения»), интервальное повторение (SRS), дневная цель и серия дней;
+- **Слова (колоды)** — `/app/words`: тематические колоды, просмотр слов с озвучкой и переход к тренировке;
+- **Словарь Топ-500** — 500 частотных слов (поиск без диакритики, категории, уровни Топ-50/100/300/500,
+  отметки «Выучено» и «Повторить»);
+- **Грамматика** — `/app/grammar` и подстраницы `/app/grammar/verbs`, `/app/grammar/nouns`,
+  `/app/grammar/pronouns` (времена глаголов, склонения существительных и местоимений — таблицы на турецком),
+  отметка «Тема изучена · +25 XP»;
+- **Азбука** — 29 турецких букв с русскими подсказками, примерами и озвучкой;
+- **Подписка** — `/app/billing`: статус пробного периода, оплата Payme/Click, история платежей;
+- **Профиль** — `/app/profile`: имя, смена пароля, уровень/XP, сброс учебных отметок, выход.
+
+Готовая статическая озвучка каждого турецкого слова, формы, примера и буквы (`public/audio/tr`, 1634 MP3),
+заставка при входе на лендинге (≥ 5 секунд, не показывается в кабинете), FAQ, форма обратной связи,
+светлая/тёмная тема, адаптив 360–1440+ без горизонтального скролла, `prefers-reduced-motion`,
+SEO (метаданные, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml`, manifest, иконки). Кабинет закрыт
+от индексации (`robots: noindex` и `Disallow: /app/`).
 
 Стек: **Next.js 16.5.3 (App Router, Turbopack)**, **React 19.3.1**, **TypeScript 6.0.3**
 (strict, `noUncheckedIndexedAccess`), **Tailwind CSS 4.3.5**, **Vitest 5.1.2**,
@@ -19,12 +32,15 @@ JSON-LD, robots, sitemap, manifest, иконки).
 
 ## Быстрый старт
 
-Требования: Node.js **>= 22.12** (проверено на 26.15.1), npm.
+Требования: Node.js **>= 22.13** (нужен встроенный модуль `node:sqlite` без флагов; проверено на 26.15.1), npm.
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+npm run dev          # http://localhost:3000 — лендинг, /register, /login, /pricing, /app
 ```
+
+Локально и в Docker база данных **SQLite** (`node:sqlite`) работает из коробки без установки
+СУУБД: файл `.data/lale.sqlite` и все таблицы создаются автоматически при первом запросе.
 
 Production-сборка и запуск standalone-сервера:
 
@@ -34,7 +50,9 @@ npm start            # http://localhost:3000 (порт задаётся пере
 ```
 
 `npm start` запускает `scripts/start-standalone.mjs`: копирует `public` и `.next/static`
-в `.next/standalone` и стартует `server.js` (Next.js standalone не делает этого сам).
+в `.next/standalone`, разрешает `SQLITE_PATH` и `CONTACT_OUTBOX_DIR` в абсолютные пути от корня
+проекта (cwd standalone-сервера — `.next/standalone`) и стартует `server.js`. При `E2E_RESET_DB=1`
+перед стартом удаляет файл тестовой SQLite-БД и старый файл outbox.
 
 ### Скрипты
 
@@ -59,15 +77,124 @@ npm start            # http://localhost:3000 (порт задаётся пере
 ## Переменные окружения
 
 Скопируйте `.env.example` в `.env.local` (для разработки) или задайте переменные в панели
-хостинга. Все переменные необязательны для локального запуска.
+хостинга. Локально переменные не обязательны — SQLite и dev-режим работают без них.
 
 | Переменная | Когда нужна | Назначение |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | продакшен | Публичный URL (например `https://lale.example`). Используется в `metadataBase`, canonical, Open Graph, `robots.txt`, `sitemap.xml`. **Подставляется в статику при сборке** — задавайте до `npm run build` (на Vercel — как переменную для Production и пересоберите проект). |
+| `DATABASE_URL` или `POSTGRES_URL` | **обязательно на Vercel / проде** | Строка подключения PostgreSQL (Neon, Vercel Postgres, Supabase). Таблицы создаются автоматически (`lib/db.ts`). |
+| `SQLITE_PATH` | локально / VPS / Docker | Путь к файлу SQLite (по умолчанию `.data/lale.sqlite`, в Docker `/app/.data/lale.sqlite`). Используется, когда не задан Postgres URL. |
+| `DATABASE_SSL` | опционально (Postgres) | `0`/`disable` — выключить SSL, `strict` — строгая проверка сертификата. По умолчанию SSL включён для внешних хостов. |
+| `AUTH_COOKIE_SECURE` | опционально | `1` — принудительно ставить флаг `Secure` сессионной cookie (иначе ставится автоматически при HTTPS / `x-forwarded-proto: https`). |
+| `PAYME_MERCHANT_ID`, `PAYME_SECRET_KEY` | для оплаты Payme | Мерчант ID и секретный ключ из кабинета Payme. Без них кнопка Payme показывает понятное сообщение `PAYME_NOT_CONFIGURED`. |
+| `CLICK_MERCHANT_ID`, `CLICK_SERVICE_ID`, `CLICK_SECRET_KEY` | для оплаты Click | Параметры кассы Click. Без них кнопка Click показывает сообщение `CLICK_NOT_CONFIGURED`. |
+| `PAYMENTS_TEST_MODE` | только dev / E2E | `1` включает тестовую кнопку активации подписки без списания денег (только если `PAYME_MERCHANT_ID` пуст). **Никогда не включайте в проде.** |
+| `NEXT_PUBLIC_SITE_URL` | продакшен | Публичный URL (например `https://lale-turkish.vercel.app`). Используется в `metadataBase`, canonical, Open Graph, `robots.txt`, `sitemap.xml`. **Подставляется в статику при сборке** — задавайте до `npm run build`. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | опционально | E-mail для ссылки-фолбэка в форме, если доставка не настроена. Тоже вшивается при сборке. |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | вариант 1 доставки | Отправка письма через Resend API. Нужны все три. |
 | `CONTACT_WEBHOOK_URL`, `CONTACT_WEBHOOK_SECRET` | вариант 2 | POST JSON на ваш webhook; секрет передаётся заголовком `X-Webhook-Secret`. |
 | `CONTACT_OUTBOX_DIR` | вариант 3 | Каталог файлового outbox (по умолчанию `.data`). Работает на VPS/Docker/локально. |
+
+---
+
+## Аккаунты, XP, подписка и платежи
+
+### Страницы
+
+| URL | Назначение | Доступ |
+| --- | --- | --- |
+| `/` | Лендинг: Hero, азбука, метод, тренажёр (гостевой), грамматика, словарь, FAQ, контакты; SplashScreen | все |
+| `/pricing` | Тарифы: «2 месяца бесплатно, затем 79 000 сум в месяц» | все |
+| `/register`, `/login` | Регистрация и вход (уже вошедших перенаправляют на `next` или `/app`) | гости |
+| `/app` | Дашборд кабинета: уровень, XP, серия, дневная цель, статус доступа, быстрые переходы | авторизованные с активным доступом |
+| `/app/words` | 7 тематических колод, список слов с озвучкой, запуск тренировки колоды | авторизованные с доступом |
+| `/app/trainer` | Тренажёр с серверным сохранением прогресса (`?deck=<id>` — сразу открывает колоду) | авторизованные с доступом |
+| `/app/vocab` | Словарь 500 слов с серверными отметками | авторизованные с доступом |
+| `/app/grammar`, `/app/grammar/{verbs,nouns,pronouns}` | Грамматика по страницам и отметка изученной темы (+25 XP) | авторизованные с доступом |
+| `/app/alphabet` | Азбука из 29 букв с озвучкой | авторизованные с доступом |
+| `/app/billing` | Статус подписки, оплата Payme/Click, история платежей (`allowExpired`) | авторизованные |
+| `/app/profile` | Имя, смена пароля, уровень/XP, сброс отметок, выход (`allowExpired`) | авторизованные |
+
+Если у пользователя закончился бесплатный период (60 дней с регистрации) и нет активной оплаты,
+учебные страницы `/app/*` перенаправляют его на `/app/billing?expired=1`, где он может продлить
+доступ — весь прогресс и XP сохраняются. Неавторизованных пользователей защита страниц перенаправляет
+на `/login?next=<исходный путь>` (параметр `next` проверяется `sanitizeNextPath` от open-redirect).
+
+### База данных (`lib/db.ts`)
+
+- Двойной диалект: **PostgreSQL** (`pg` Pool, параметры `$1` автоматически переводятся в `?` для SQLite)
+  при заданном `DATABASE_URL`/`POSTGRES_URL`, иначе **встроенный SQLite** (`node:sqlite` `DatabaseSync`).
+- Схема (`users`, `sessions`, `user_progress`, `xp_events`, `subscriptions`, `payments`) создаётся
+  идемпотентно (`CREATE TABLE IF NOT EXISTS`) при первом обращении и кэшируется на инстанс.
+- На Vercel (`VERCEL=1`) без Postgres URL регистрация/прогресс возвращают `503 DATABASE_NOT_CONFIGURED`,
+  а страницы входа показывают понятное уведомление — SQLite на serverless эфемерен.
+
+### Аутентификация и безопасность
+
+- Пароли хешируются `bcryptjs` (10 раундов). Сессия — httpOnly cookie `lale_session` (30 дней,
+  `SameSite=Lax`, `Secure` на HTTPS), в БД хранится только SHA-256-хеш токена.
+- Все мутирующие эндпоинты проверяют `Origin` против `Host`/`x-forwarded-host` (`guardSameOrigin`).
+- Rate limit (in-memory): регистрация — 15 / 10 мин на IP, вход — 30 / 10 мин на IP и 10 / 10 мин на аккаунт,
+  синхронизация прогресса — 600 / 10 мин на пользователя, checkout — 30 / 10 мин.
+- При смене пароля остальные сессии пользователя завершаются. При сбросе прогресса уже заработанные
+  XP **не отнимаются** (и повторно за те же события не начисляются благодаря `xp_events.dedupe_key`).
+- При первом входе гостевой прогресс из `localStorage` (`lale.trainer.v1`, `lale.vocab.v1`) один раз
+  сливается с серверным прогрессом аккаунта (флаг `lale.accountImport.<userId>` в `localStorage`).
+- В кабинете `localStorage` для прогресса **не используется** — источник истины сервер (`/api/progress`),
+  изменения уходят дебаунсом (650 мс, грамматика 250 мс) и при скрытии вкладки (`keepalive`).
+
+### Очки XP (`lib/xp.ts`, `lib/store.ts`)
+
+Начисляются только на сервере при синхронизации прогресса (`POST /api/progress`), с защитой от
+повторного начисления через таблицу `xp_events` (`UNIQUE(user_id, source, dedupe_key)`):
+
+- оценка карточки: «Ещё раз» — 2 XP, «Трудно» — 4 XP, «Знаю» — 6 XP (учитывается прирост числа
+  повторений каждой карточки, не больше 60 за синхронизацию, дневной лимит на повторения 1000 XP);
+- новая выученная карточка (`repetitions >= 1` впервые) — +15 XP;
+- отметка «Выучено» в словаре 500 — +10 XP (снятие отметки снимает статус, но не отнимает начисленный XP);
+- изученная тема грамматики — +25 XP (один раз на тему);
+- дневной бонус за вход/активность — +10 XP в день и +30 XP за достижение дневной цели.
+- Уровень: порог начала уровня `L` — `50·(L−1)·L` XP (1 уровень — 0 XP, 2 — 100, 3 — 300, 4 — 600…),
+  звания зависят от уровня (`getLevelInfo` / `getRankTitle`).
+
+### Подписка и платежи (`lib/subscription.ts`, `lib/billing-store.ts`, `lib/payme.ts`, `lib/click.ts`)
+
+- Бесплатный период: **60 дней (`TRIAL_DAYS`)** с момента регистрации, банковская карта не нужна.
+- Стоимость после пробного периода: **79 000 сум (UZS)** за 30 дней (`MONTHLY_PRICE_TIYIN = 7 900 000`
+  для Payme; ISO-4217 numeric UZS = `860`).
+- Статус доступа (`getSubscriptionAccess`): `trialing` → `active` (оплаченная подписка) → `expired`.
+  Оплата раньше конца пробного периода **не сжигает бесплатные дни**: оплаченные 30 дней прибавляются
+  к большей из дат (`max(trialEndsAt, paidUntil)`). Автосписаний нет.
+- Оплата: `POST /api/payments/checkout` `{ "provider": "payme" | "click" }` → `{ ok, url, paymentId }`
+  (201) → клиент переходит на `url` через `window.location.assign` (совместимо с CSP `form-action 'self'`).
+- Колбэки/уведомления провайдеров:
+  - **Payme** JSON-RPC `POST /api/payments/payme` — проверка Basic Auth (`Paycom` / `PAYME_SECRET_KEY`
+    или `PAYME_MERCHANT_ID` + `PAYME_SECRET_KEY`), методы `CheckPerformTransaction`, `CreateTransaction`,
+    `PerformTransaction`, `CancelTransaction`, `CheckTransaction`; сумма сверяется в тийинах;
+    в кабинете Payme укажите endpoint `https://ВАШ-ДОМЕН/api/payments/payme`.
+  - **Click** `POST /api/payments/click` (form-urlencoded или JSON) — обрабатывает `action=0`
+    (prepare) и `action=1` (complete), проверяет MD5-подпись с `CLICK_SECRET_KEY` и сумму в сумах;
+    в кабинете Click укажите этот URL и для Prepare, и для Complete.
+  - Успешная оплата помечает платёж `paid` (`completePayment`) и продлевает `subscriptions.expires_at`
+    на 30 дней от текущего максимального срока.
+  - Возврат пользователя после оплаты ведёт на `/app/billing?paid=1&order=<paymentId>`.
+  - Тестовая активация без денег (`POST /api/payments/test-activate`) доступна только при
+    `PAYMENTS_TEST_MODE=1` и пустом `PAYME_MERCHANT_ID`.
+
+### API-эндпоинты аккаунтов и платформы
+
+| Метод и путь | Назначение |
+| --- | --- |
+| `POST /api/auth/register` | `{ name, email, password, next? }` — создаёт пользователя, сессию и 60-дневный trial |
+| `POST /api/auth/login` | `{ email, password, next? }` — вход, выдача cookie |
+| `POST /api/auth/logout` | Завершает текущую сессию, очищает cookie |
+| `GET /api/auth/me` | Текущий `{ user, access, paidUntil, levelInfo }` (`user: null` для гостя) |
+| `POST /api/profile` | `{ action: "name", name }` или `{ action: "password", currentPassword, newPassword }` |
+| `GET /api/progress` | Прогресс `{ trainer, vocab, grammar }`, `xp`, `levelInfo`, `access` |
+| `POST /api/progress` | Слияние прогресса и серверное начисление XP (`removedVocabIds` удаляет отметки) |
+| `DELETE /api/progress` | `{ scope: "trainer" \| "vocab" \| "all" }` — сброс отметок без потери XP |
+| `POST /api/payments/checkout` | Создание счёта Payme/Click |
+| `POST /api/payments/payme` | Webhook Payme (JSON-RPC) |
+| `POST /api/payments/click` | Webhook Click (prepare/complete) |
 
 ---
 
@@ -214,8 +341,9 @@ npm start            # http://localhost:3000 (порт задаётся пере
 
 ### Заставка при входе
 
-`components/layout/SplashScreen.tsx` подключена в `app/layout.tsx` и рендерится уже в SSR,
-поэтому видна с первого кадра (и на главной, и на 404).
+`components/layout/SplashScreen.tsx` подключена только в `app/(marketing)/page.tsx` (лендинг `/`)
+и рендерится уже в SSR, поэтому видна с первого кадра на главной. В кабинете `/app/*`, на `/login`,
+`/register`, `/pricing` и 404 заставки нет — пользователь сразу попадает к контенту.
 
 - Держится **не меньше 5 секунд**: 5200 мс показа (`SPLASH_DURATION_MS`, прогресс 0→100%
   через `requestAnimationFrame`) + 500 мс плавного исчезновения (`SPLASH_FADE_MS`),
@@ -308,11 +436,12 @@ npm run build:words
   прогресс-бар и процент; сетка карточек по 24 с кнопкой «Показать ещё»; пустое
   состояние со сбросом фильтров. На карточке — категория, номер, турецкое слово,
   перевод, пример с переводом и кнопки «Выучено» / «Повторить».
-- Прогресс: `localStorage["lale.vocab.v1"]` в формате
-  `{ "version": 1, "status": { "<id>": "learned" | "repeat" } }`. При чтении
-  `sanitizeVocabProgress` отбрасывает чужие id, неизвестные статусы и повреждённый JSON
+- Прогресс: на лендинге (гость) хранится в `localStorage["lale.vocab.v1"]` в формате
+  `{ "version": 1, "status": { "<id>": "learned" | "repeat" } }`; в кабинете (`/app/vocab`,
+  `syncToAccount`) хранится на сервере через `AccountProvider` и синхронизируется с `/api/progress`.
+  При чтении `sanitizeVocabProgress` отбрасывает чужие id, неизвестные статусы и повреждённый JSON
   (с предупреждением в интерфейсе). Повторный клик по активной кнопке снимает отметку,
-  клик по второй — меняет статус; на сервер ничего не отправляется.
+  клик по второй — меняет статус.
 
 ---
 
@@ -320,22 +449,38 @@ npm run build:words
 
 ### Вариант A. Vercel (рекомендуется для Next.js)
 
+На Vercel **обязателен внешний PostgreSQL** (`DATABASE_URL` или `POSTGRES_URL`), иначе серверless
+не сможет хранить аккаунты и XP между вызовами: API вернёт `503 DATABASE_NOT_CONFIGURED`, а на
+страницах `/login` и `/register` появится вежливое уведомление о том, что сервис аккаунтов ещё
+настраивается (лендинг и гостевые упражнения при этом полностью работают).
+
+Подойдёт **Neon** (бесплатный тариф: создайте проект на <https://neon.tech>, скопируйте pooled
+connection string) или **Vercel Postgres / Marketplace Postgres** (сам подставит `DATABASE_URL`/`POSTGRES_URL`).
+
 ```bash
 npm i -g vercel
 vercel login
 vercel link
-vercel env add NEXT_PUBLIC_SITE_URL production   # https://ваш-домен
+vercel env add DATABASE_URL production           # postgresql://...neon.tech/...?sslmode=require
+vercel env add NEXT_PUBLIC_SITE_URL production   # https://lale-turkish.vercel.app (или свой домен)
 vercel env add RESEND_API_KEY production
 vercel env add CONTACT_TO_EMAIL production
 vercel env add CONTACT_FROM_EMAIL production
 vercel env add NEXT_PUBLIC_CONTACT_EMAIL production   # опционально
+# Для платежей (когда готовы ключи мерчанта):
+vercel env add PAYME_MERCHANT_ID production
+vercel env add PAYME_SECRET_KEY production
+vercel env add CLICK_MERCHANT_ID production
+vercel env add CLICK_SERVICE_ID production
+vercel env add CLICK_SECRET_KEY production
 vercel --prod
 ```
 
 `vercel.json` уже содержит `"framework": "nextjs"`. После добавления переменных окружения
-нужна пересборка (deploy), потому что `NEXT_PUBLIC_*` попадают в статику на этапе build.
+нужна пересборка (deploy): `NEXT_PUBLIC_*` попадают в статику на этапе build, а серверные
+переменные читаются функциями при деплое. Таблицы БД создаются автоматически при первом обращении.
 Домен можно привязать в Project → Settings → Domains и продублировать его в
-`NEXT_PUBLIC_SITE_URL`.
+`NEXT_PUBLIC_SITE_URL`. Не забудьте указать публичный домен в callback URL мерчантов Payme/Click.
 
 ### Вариант B. Docker / VPS
 
@@ -351,6 +496,9 @@ curl http://localhost:3000/api/health
 - Порт хоста: `LALE_PORT` (по умолчанию 3000).
 - `Dockerfile` — multi-stage `node:24-alpine`, standalone-сервер от непривилегированного
   пользователя `nextjs`, `HEALTHCHECK` на `/api/health`, volume `/app/.data`.
+- По умолчанию контейнер хранит аккаунты/XP/платежи в SQLite `/app/.data/lale.sqlite` внутри
+  volume `lale-data` — ничего дополнительно поднимать не нужно. Если задать `DATABASE_URL` в `.env`,
+  приложение автоматически переключится на внешний PostgreSQL.
 - `NEXT_PUBLIC_SITE_URL` и `NEXT_PUBLIC_CONTACT_EMAIL` передаются как build args
   (см. `docker-compose.yml`), поэтому после их изменения нужен `--build`.
 - За обратным прокси (nginx/Caddy) проксируйте на `127.0.0.1:3000` и включите HTTPS.
@@ -378,7 +526,7 @@ npm run build
 npm run test:e2e
 ```
 
-- **Юнит-тесты** (`tests/unit`): 83 теста — интервалы и оценка SRS, очередь и
+- **Юнит-тесты** (`tests/unit`): 126 тестов в 9 файлах — интервалы и оценка SRS, очередь и
   доступность карточек, серия дней, недельная активность, санитизация `localStorage`,
   валидация формы, целостность данных 84 карточек (включая колоды «Животные» и
   «Местоимения»); база частотного словаря (500
@@ -391,22 +539,47 @@ npm run test:e2e
   408 MP3); длительность заставки (`splash.test.ts` — `SPLASH_DURATION_MS >= 5000`);
   озвучка (пути `lib/audio.ts`, выбор турецкого голоса в
   `lib/speech.ts`, наличие, размер и MP3-заголовок всех 1634 файлов и отсутствие временных
-  остатков в `public/audio/tr`).
-- **E2E** (`tests/e2e/lale.spec.ts`): Playwright сам поднимает production-сервер на порту
-  3200 (`node scripts/start-standalone.mjs`, `CONTACT_OUTBOX_DIR=.data/e2e-outbox`) и гоняет
-  12 сценариев в двух проектах (24 прогона) — `desktop` (1440×900) и `mobile` (360×740, `isMobile`):
-  метаданные/JSON-LD/FAQ/консоль, тема и её сохранение, навигация и мобильное меню
-  (7 пунктов на десктопе, 8 ссылок в мобильном меню вместе с кнопкой, проверка шапки на 1024px),
-  полный цикл тренажёра (10 карточек → итоги → обзор → reload → сброс), новые колоды
-  «Животные» и «Местоимения» (запуск по отдельности, озвучка слова, отсутствие переполнения),
-  грамматика (формы «я сделал / я делаю / я буду делать» и `geniş zaman`, переключение глаголов,
-  существительных и местоимений, отсутствие кириллицы внутри таблиц, озвучка форм/вопросов/примеров
-  и HTTP 200 MP3, ширины 360–1440), заставка (прогресс, не меньше 5 секунд, восстановление скролла
-  и повторный показ ≥ 5 с при `prefers-reduced-motion`),
-  частотный словарь (уровни, категории, поиск без диакритики, «Показать ещё», отметки, reload и
-  фильтры статусов), азбука (29 плиток, переключение букв и примеров, озвучка, заметки,
-  отсутствие переполнения), уведомление при недоступности MP3 и запасного голоса, форма
-  (валидация → успех → запись в outbox), сервисные эндпоинты и заголовки безопасности.
+  остатков в `public/audio/tr`); платформа (`platform.test.ts` — уровни/звания и пороги XP,
+  тариф 2 месяца / 79 000 сум и `getSubscriptionAccess` на границах, слияние прогресса
+  тренажёра/словаря/грамматики, `sanitizeGrammarProgress`, zod-схемы register/login/changePassword
+  и `sanitizeNextPath` против open redirect, Payme checkout URL и декодирование параметров;
+  `account-store.test.ts` на временном SQLite — регистрация и нормализация email, bcrypt-хэши,
+  SHA-256 сессии и срок жизни, начисление XP и дедупликация повторных синхронизаций
+  (тренажёр, дневная цель, словарь, грамматика, дневной вход, лимит накрутки reviews),
+  сброс прогресса с сохранением XP, тестовый режим платежей, активация подписки с сохранением
+  оставшихся дней trial, Payme JSON-RPC (auth, amount, Check/Create/Perform/Cancel/CheckTransaction)
+  и Click prepare/complete/cancel).
+- **E2E**: Playwright сам поднимает production-сервер на порту
+  3200 (`node scripts/start-standalone.mjs`, `CONTACT_OUTBOX_DIR=.data/e2e-outbox`,
+  `SQLITE_PATH=.data/e2e/lale-e2e.sqlite`, `E2E_RESET_DB=1`, `PAYMENTS_TEST_MODE=1`,
+  `AUTH_COOKIE_SECURE=0`) и гоняет 15 сценариев в двух проектах (30 прогонов) —
+  `desktop` (1440×900) и `mobile` (360×740, `isMobile`):
+  - `tests/e2e/lale.spec.ts` (12 сценариев): метаданные/JSON-LD/FAQ/консоль, тема и её
+    сохранение, навигация и мобильное меню (7 пунктов на десктопе при ширине ≥1280px,
+    9 ссылок в мобильном меню — 7 разделов + «Войти» + «Начать бесплатно», на 1024px
+    десктопное меню скрыто и виден бургер), полный цикл тренажёра (10 карточек → итоги →
+    обзор → reload → сброс), новые колоды «Животные» и «Местоимения» (запуск по отдельности,
+    озвучка слова, отсутствие переполнения), грамматика (формы «я сделал / я делаю /
+    я буду делать» и `geniş zaman`, переключение глаголов, существительных и местоимений,
+    отсутствие кириллицы внутри таблиц, озвучка форм/вопросов/примеров и HTTP 200 MP3,
+    ширины 360–1440), заставка (прогресс, не меньше 5 секунд, восстановление скролла и
+    повторный показ ≥ 5 с при `prefers-reduced-motion`), частотный словарь (уровни,
+    категории, поиск без диакритики, «Показать ещё», отметки, reload и фильтры статусов),
+    азбука (29 плиток, переключение букв и примеров, озвучка, заметки, отсутствие
+    переполнения), уведомление при недоступности MP3 и запасного голоса, форма (валидация →
+    успех → запись в outbox), сервисные эндпоинты и заголовки безопасности (robots закрывает
+    `/app/`, sitemap содержит публичные страницы и не содержит кабинет).
+  - `tests/e2e/platform.spec.ts` (3 последовательных сценария на проект): публичный
+    `/pricing` (79 000 сум, 2 месяца), защита `/app` и `/app/trainer` редиректом на
+    `/login?next=…`, webhook'и Payme/Click без ключей отвечают 503, регистрация через UI с
+    переходом на `next`-раздел, 60-дневный trial с сервера, обход всех разделов кабинета
+    через сайдбар (desktop) и дровер (mobile) без горизонтального переполнения и без записи
+    гостевых ключей `localStorage`; серверное начисление XP за оценку «Знаю» в тренажёре
+    (+21 XP), «Выучено» в словаре 500 (+10 XP) и снятие отметки без потери XP, изученную
+    тему грамматики (+25 XP), сохранение после reload; смена имени в профиле, выход,
+    редирект на `/login`, неверный пароль, повторный вход с тем же XP и прогрессом,
+    биллинг (ошибка Payme 503 → тестовая активация подписки → `data-status="active"`,
+    сохраняется после reload, история платежей), публичность `/pricing` без сайдбара.
   В сценариях тренажёра и словаря также проверяется запуск/остановка озвучки по
   `data-audio-state`. Общий помощник `openHome` и обработка `reload` закрывают заставку
   через «Пропустить» с повторами до гидратации, чтобы остальные сценарии не ждали 5,7 с.
@@ -424,59 +597,78 @@ standalone-сервер.
 
 ```
 app/
-  layout.tsx            шрифты, метаданные, OG/Twitter, иконки, скрипт темы, SplashScreen, AudioProvider, Header/Footer
-  page.tsx              главная: JSON-LD (WebApplication + FAQPage) и секции (включая GrammarSection)
-  globals.css           токены светлой/тёмной темы, утилиты, анимации (эквалайзер, заставка), reduced-motion
-  api/contact/route.ts  приём формы: валидация, анти-спам, rate limit, доставка
-  api/health/route.ts   health-check
+  layout.tsx                  корневой layout: шрифты, метаданные, скрипт темы, AudioProvider, skip-link
+  (marketing)/                публичная часть с Header/Footer: layout.tsx, page.tsx (лендинг + SplashScreen + JSON-LD),
+                              login/page.tsx, register/page.tsx, pricing/page.tsx
+  app/                        личный кабинет (без заставки, noindex, боковое меню):
+                              layout.tsx, page.tsx (дашборд), words/, trainer/, vocab/,
+                              grammar/page.tsx + grammar/[topic]/page.tsx, alphabet/,
+                              billing/, profile/
+  globals.css                 токены светлой/тёмной темы, утилиты, анимации, reduced-motion
+  api/auth/                   register, login, logout, me
+  api/profile/route.ts        смена имени и пароля
+  api/progress/route.ts       GET/POST/DELETE прогресса и серверного XP
+  api/payments/               checkout, payme (JSON-RPC), click (prepare/complete), test-activate
+  api/contact/route.ts        приём формы: валидация, анти-спам, rate limit, доставка
+  api/health/route.ts         health-check
   robots.ts, sitemap.ts, manifest.ts, not-found.tsx
 components/
-  layout/               Header (мобильное меню), Footer, ThemeToggle, SplashScreen (заставка ≥ 5 с)
-  sections/             Hero, MethodSection, AlphabetSection, TrainerSection, GrammarSection, VocabSection, FaqSection, ContactSection
-  alphabet/             AlphabetExplorer (сетка букв, карточка буквы, озвучка)
-  grammar/              GrammarExplorer (времена глаголов и склонения с озвучкой, только турецкие таблицы)
-  audio/                AudioProvider, audio-context, SpeakButton
-  trainer/              Trainer, TrainerDashboard, TrainerSession, TrainerSummary, useTrainer, deckTones
-  vocab/                VocabExplorer, VocabCard, useVocabProgress
+  layout/                     Header (7 пунктов десктоп, 9 ссылок в мобильном меню), Footer, ThemeToggle, SplashScreen
+  sections/                   Hero, MethodSection, AlphabetSection, TrainerSection, GrammarSection, VocabSection, FaqSection, ContactSection
+  auth/AuthForm.tsx           форма входа/регистрации с zod-валидацией и понятными ошибками
+  platform/                   account-context (синхронизация с сервером и XP-тосты), PlatformShell (сайдбар),
+                              DashboardView, WordsDecksView, GrammarProgressViews, BillingView, ProfileView
+  alphabet/                   AlphabetExplorer (сетка букв, карточка буквы, озвучка)
+  grammar/                    GrammarExplorer (проп section — фильтр блоков verbs/nouns/pronouns)
+  audio/                      AudioProvider, audio-context, SpeakButton
+  trainer/                    Trainer, TrainerDashboard, TrainerSession, TrainerSummary, useTrainer, deckTones
+  vocab/                      VocabExplorer, VocabCard, useVocabProgress
   contact/ContactForm.tsx
-  ui/                   Icons, Logo
+  ui/                         Icons, Logo
 data/
-  cards.ts              84 карточки, 7 колод (greetings, cafe, city, time, travel, animals, pronouns), lookup-карты
-  alphabet.ts           29 турецких букв, заметки азбуки, lookup-карта
-  grammar.ts            10 глаголов × 4 времени × 6 лиц, 12 существительных и 8 местоимений в 5 падежах, манифест MP3
-  faq.ts                9 вопросов FAQ (используются и в разметке, и в JSON-LD)
-  turkish-words.json    500 частотных турецких слов: id, tr, ru, category, example_tr, example_ru
-  turkish-words.meta.json  источник, отбор, покрытие корпуса, счётчики категорий
-  turkish-words.source.psv  исходные строки для пересборки словаря
-  turkish-words.SOURCE.md  атрибуция Shiberu и условия CC BY-SA 4.0
-  LICENSE-CC-BY-SA-4.0.txt текст лицензии исходного частотного списка
+  cards.ts                    84 карточки, 7 колод (greetings, cafe, city, time, travel, animals, pronouns), lookup-карты
+  alphabet.ts                 29 турецких букв, заметки азбуки, lookup-карта
+  grammar.ts                  10 глаголов × 4 времени × 6 лиц, 12 существительных и 8 местоимений в 5 падежах, манифест MP3
+  faq.ts                      9 вопросов FAQ (используются и в разметке, и в JSON-LD)
+  turkish-words.json          500 частотных турецких слов: id, tr, ru, category, example_tr, example_ru
+  turkish-words.meta.json     источник, отбор, покрытие корпуса, счётчики категорий
+  turkish-words.source.psv    исходные строки для пересборки словаря
+  turkish-words.SOURCE.md     атрибуция Shiberu и условия CC BY-SA 4.0
+  LICENSE-CC-BY-SA-4.0.txt    текст лицензии исходного частотного списка
 lib/
-  srs.ts                интервальный алгоритм, очередь, серия, статистика, sanitizeTrainerState
-  vocab.ts              типы слов, уровни, поиск без диакритики, фильтры, sanitize прогресса
-  contact.ts            общая валидация формы
-  contact-delivery.ts   Resend → webhook → outbox
-  audio.ts              пути к MP3 азбуки, карточек, словаря и грамматики
-  speech.ts             выбор турецкого голоса Web Speech API (запасная озвучка)
-  site.ts, format.ts, date.ts, cn.ts
+  db.ts                       двойной драйвер БД: node:sqlite локально/Docker ↔ pg Pool при DATABASE_URL
+  store.ts                    пользователи, сессии (SHA-256), прогресс и начисление XP с дедупликацией
+  session.ts                  httpOnly cookie lale_session, getCurrentSessionInfo, guard страниц
+  auth-shared.ts              zod-схемы register/login/changePassword, sanitizeNextPath
+  billing-store.ts            таблицы subscriptions/payments, Payme/Click конфиг, активация оплаты
+  payme.ts, click.ts          обработка webhook Payme (JSON-RPC, Basic Auth) и Click (MD5, action 0/1)
+  subscription.ts             trial 60 дней, цена 79 000 UZS, getSubscriptionAccess, formatUzs/formatRuDate
+  xp.ts                       уровни/звания, константы XP, mergeTrainerStates/Vocab/Grammar
+  platform-guard.ts           requirePlatformPage для серверных страниц кабинета
+  grammarTopics.ts            список тем грамматики и sanitizeGrammarProgress
+  srs.ts, vocab.ts            интервальный алгоритм и логика словаря 500
+  contact.ts, contact-delivery.ts, audio.ts, speech.ts, site.ts, format.ts, date.ts, cn.ts
 scripts/
-  generate-audio.mjs    генерация MP3 через node-edge-tts (Edge TTS, tr-TR-EmelNeural)
-  build-words.mjs       сборка и проверка data/turkish-words.json по TSV Shiberu
-  generate-assets.mjs   генерация иконок и og.png через sharp
-  start-standalone.mjs  запуск standalone-сервера
-  capture-preview.mjs   вспомогательные скриншоты через Playwright (не входит в тесты)
+  generate-audio.mjs          генерация MP3 через node-edge-tts (Edge TTS, tr-TR-EmelNeural)
+  build-words.mjs             сборка и проверка data/turkish-words.json по TSV Shiberu
+  generate-assets.mjs         генерация иконок и og.png через sharp
+  start-standalone.mjs        запуск standalone-сервера (абсолютные SQLITE_PATH/OUTBOX, E2E_RESET_DB)
+  capture-preview.mjs         вспомогательные скриншоты через Playwright (не входит в тесты)
 tests/
-  unit/                 Vitest (alphabet, audio, contact, grammar, splash, srs, vocab)
-  e2e/                  Playwright
-public/                 icon.svg, icon-192.png, icon-512.png, apple-icon.png, og.png
-  audio/tr/             1634 MP3: alphabet/{letters,examples}, cards/{words,examples}, vocab/{words,examples}, grammar/{forms,examples}
+  unit/                       Vitest (alphabet, audio, contact, grammar, splash, srs, vocab, platform, account-store)
+  e2e/                        Playwright (lale.spec.ts — лендинг, platform.spec.ts — кабинет/XP/подписка)
+public/                       icon.svg, icon-192.png, icon-512.png, apple-icon.png, og.png
+  audio/tr/                   1634 MP3: alphabet/{letters,examples}, cards/{words,examples}, vocab/{words,examples}, grammar/{forms,examples}
 Dockerfile, docker-compose.yml, vercel.json, .env.example
 ```
 
 ### Как устроен тренажёр
 
-- Состояние: `localStorage["lale.trainer.v1"]` — `{ version, dailyGoal, progress, activity }`.
-  Регистрации и сервера нет, учебные данные никуда не отправляются. При загрузке JSON
-  проверяется `sanitizeTrainerState` (битые поля отбрасываются, чужие id карточек удаляются).
+- Состояние: в гостевом режиме на лендинге — `localStorage["lale.trainer.v1"]`
+  (`{ version, dailyGoal, progress, activity }`, на сервер не отправляется). В кабинете
+  `/app/trainer` — `AccountProvider` загружает прогресс с сервера (`GET /api/progress`), хранит его
+  в памяти и сохраняет на сервер (`POST /api/progress`) с дебаунсом и при закрытии/скрытии вкладки.
+  При чтении JSON проверяется `sanitizeTrainerState` (битые поля отбрасываются, чужие id удаляются).
 - Оценки: **Ещё раз** — повтор через 10 минут, серия повторений сбрасывается, ease −0.2;
   **Трудно** — интервал `ceil(предыдущий × 1.2)` (для нового слова 1 день), ease −0.15;
   **Знаю** — 1 день → 3 дня → `round(интервал × ease)` дней, ease +0.1. Ease ограничен
@@ -500,7 +692,8 @@ Dockerfile, docker-compose.yml, vercel.json, .env.example
 грамматики заданы явными строками в `data/grammar.ts` (без импортов). Если меняете турецкий текст в
 `data/cards.ts`, `data/alphabet.ts`, `data/grammar.ts` или `data/turkish-words.json`, перегенерируйте озвучку:
 `npm run generate:audio -- --force --only=cards` (или `alphabet`/`vocab`/`grammar`, либо без `--only`
-для всего). `sitemap.xml` содержит только главную, так как сайт одностраничный.
+для всего). `sitemap.xml` содержит публичные страницы (`/`, `/pricing`, `/login`, `/register`);
+страницы кабинета `/app/*` закрыты от индексации и исключены из sitemap.
 
 ---
 

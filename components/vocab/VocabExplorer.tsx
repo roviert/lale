@@ -97,8 +97,14 @@ function FilterChip({ label, active, onClick, testId }: FilterChipProps) {
   );
 }
 
-export function VocabExplorer() {
-  const { progress, hydrated, storageError, toggle } = useVocabProgress();
+export interface VocabExplorerProps {
+  syncToAccount?: boolean;
+}
+
+export function VocabExplorer({ syncToAccount }: VocabExplorerProps = {}) {
+  const { progress, hydrated, storageError, toggle } = useVocabProgress({
+    syncToAccount,
+  });
 
   const [level, setLevel] = useState<VocabLevelId>(DEFAULT_VOCAB_LEVEL);
   const [category, setCategory] = useState<VocabCategory | "all">("all");

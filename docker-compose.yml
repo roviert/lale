@@ -19,6 +19,15 @@ services:
       CONTACT_WEBHOOK_SECRET: ${CONTACT_WEBHOOK_SECRET:-}
       # Файловый outbox — запасной транспорт, если Resend и webhook не заданы.
       CONTACT_OUTBOX_DIR: /app/.data
+      # Локальная БД SQLite в volume /app/.data (если DATABASE_URL пуст — используется SQLite).
+      SQLITE_PATH: /app/.data/lale.sqlite
+      DATABASE_URL: ${DATABASE_URL:-}
+      POSTGRES_URL: ${POSTGRES_URL:-}
+      PAYME_MERCHANT_ID: ${PAYME_MERCHANT_ID:-}
+      PAYME_SECRET_KEY: ${PAYME_SECRET_KEY:-}
+      CLICK_MERCHANT_ID: ${CLICK_MERCHANT_ID:-}
+      CLICK_SERVICE_ID: ${CLICK_SERVICE_ID:-}
+      CLICK_SECRET_KEY: ${CLICK_SECRET_KEY:-}
     volumes:
       - lale-data:/app/.data
     restart: unless-stopped

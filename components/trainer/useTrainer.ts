@@ -1,7 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type SetStateAction,
+} from "react";
 
+import { useOptionalAccount } from "@/components/platform/account-context";
 import {
   CARDS,
   CARDS_BY_DECK,
@@ -118,49 +126,85 @@ function countFirstRatings(
   return { firstKnow, firstHard, firstAgain };
 }
 
-export function useTrainer(): TrainerController {
-  const [state, setState] = useState<TrainerState>(() => createInitialState());
-  const [hydrated, setHydrated] = useState(false);
+export interface UseTrainerOptions {
+  /** В личном кабинете прогресс хранится в аккаунте на сервере, а не в localStorage. */
+  syncToAccount?: boolean;
+  /** Если передан id колоды, подход этой колоды стартует сразу после загрузки. */
+  initialDeckId?: string | null;
+}
+
+export function useTrainer(options?: UseTrainerOptions): TrainerController {
+  const account = useOptionalAccount();
+  const accountMode = Boolean(options?.syncToAccount && account);
+  const initialDeckId = options?.initialDeckId ?? null;
+
+  const [localState, setLocalState] = useState<TrainerState>(() =>
+    createInitialState(),
+  );
+  const [localHydrated, setLocalHydrated] = useState(false);
   const [now, setNow] = useState(0);
   const [session, setSession] = useState<SessionState | null>(null);
   const [summary, setSummary] = useState<SessionSummary | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const loadedAt = Date.now();
-    let nextState = createInitialState();
+  const state = accountMode && account ? account.bundle.trainer : localState;
+  const hydrated =
+    accountMode && account ? account.hydrated : localHydrated;
 
-    try {
-      const raw = window.localStorage.getItem(TRAINER_STORAGE_KEY);
-
-      if (raw) {
-        const parsed: unknown = JSON.parse(raw);
-        const sanitized = sanitizeTrainerState(parsed);
-
-        if (sanitized) {
-          nextState = sanitized;
-        } else {
-          // Гидрируем состояние из localStorage после монтирования.
-          // eslint-disable-next-line react-hooks/set-state-in-effect
-          setStorageError(
-            "Сохранённый прогресс был повреждён — мы начали с чистого листа.",
-          );
-        }
+  const setTrainerState = useCallback(
+    (updater: SetStateAction<TrainerState>) => {
+      if (accountMode && account) {
+        account.updateTrainer(updater);
+      } else {
+        setLocalState(updater);
       }
-    } catch {
-      setStorageError(
-        "Браузер не дал прочитать сохранённый прогресс. Тренажёр работает, но прогресс может не сохраниться.",
-      );
-    }
-
-    setState(nextState);
-    setNow(loadedAt);
-    setHydrated(true);
-  }, []);
+    },
+    [accountMode, account],
+  );
 
   useEffect(() => {
-    if (!hydrated) {
+    const timeoutId = setTimeout(() => {
+      const loadedAt = Date.now();
+
+      if (accountMode) {
+        setNow(loadedAt);
+        return;
+      }
+
+      let nextState = createInitialState();
+
+      try {
+        const raw = window.localStorage.getItem(TRAINER_STORAGE_KEY);
+
+        if (raw) {
+          const parsed: unknown = JSON.parse(raw);
+          const sanitized = sanitizeTrainerState(parsed);
+
+          if (sanitized) {
+            nextState = sanitized;
+          } else {
+            setStorageError(
+              "Сохранённый прогресс был повреждён — мы начали с чистого листа.",
+            );
+          }
+        }
+      } catch {
+        setStorageError(
+          "Браузер не дал прочитать сохранённый прогресс. Тренажёр работает, но прогресс может не сохраниться.",
+        );
+      }
+
+      setLocalState(nextState);
+      setNow(loadedAt);
+      setLocalHydrated(true);
+    }, 0);
+
+    return () => clearTimeout(timeoutId);
+  }, [accountMode]);
+
+  useEffect(() => {
+    if (!hydrated || accountMode) {
       return;
     }
 
@@ -173,7 +217,7 @@ export function useTrainer(): TrainerController {
         "Не удалось сохранить прогресс: браузер запретил доступ к хранилищу. Тренировка работает, но после перезагрузки прогресс может пропасть.",
       );
     }
-  }, [state, hydrated]);
+  }, [state, hydrated, accountMode]);
 
   useEffect(() => {
     if (!hydrated) {
@@ -288,7 +332,7 @@ export function useTrainer(): TrainerController {
         now: startedAt,
       });
 
-      if (queue.length === 0 && !deckId) {
+      if (queue.length === 0) {
         queue = buildQueue(CARDS, state.progress, {
           deckId,
           limit,
@@ -347,7 +391,7 @@ export function useTrainer(): TrainerController {
         remainingQueue.splice(insertAt, 0, cardId);
       }
 
-      setState(nextState);
+      setTrainerState(nextState);
       setNow(ratedAt);
       setRevealed(false);
 
@@ -389,8 +433,29 @@ export function useTrainer(): TrainerController {
         firstRatings,
       });
     },
-    [session, revealed, state],
+    [session, revealed, state, setTrainerState],
   );
+
+  const autoStartedRef = useRef(false);
+  useEffect(() => {
+    if (
+      !hydrated ||
+      !initialDeckId ||
+      autoStartedRef.current ||
+      session ||
+      summary
+    ) {
+      return;
+    }
+    if (!DECKS.some((deck) => deck.id === initialDeckId)) {
+      return;
+    }
+    const timeoutId = setTimeout(() => {
+      autoStartedRef.current = true;
+      start(initialDeckId);
+    }, 0);
+    return () => clearTimeout(timeoutId);
+  }, [hydrated, initialDeckId, session, summary, start]);
 
   const exitSession = useCallback(() => {
     setSession(null);
@@ -406,18 +471,21 @@ export function useTrainer(): TrainerController {
     setNow(Date.now());
   }, []);
 
-  const setDailyGoal = useCallback((goal: DailyGoal) => {
-    setState((previous) => ({ ...previous, dailyGoal: goal }));
-    setNow(Date.now());
-  }, []);
+  const setDailyGoal = useCallback(
+    (goal: DailyGoal) => {
+      setTrainerState((previous) => ({ ...previous, dailyGoal: goal }));
+      setNow(Date.now());
+    },
+    [setTrainerState],
+  );
 
   const resetProgress = useCallback(() => {
-    setState((previous) => createInitialState(previous.dailyGoal));
+    setTrainerState((previous) => createInitialState(previous.dailyGoal));
     setSession(null);
     setSummary(null);
     setRevealed(false);
     setNow(Date.now());
-  }, []);
+  }, [setTrainerState]);
 
   return {
     view,

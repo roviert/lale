@@ -52,6 +52,10 @@ export default defineConfig({
       CONTACT_OUTBOX_DIR: ".data/e2e-outbox",
       NEXT_PUBLIC_SITE_URL: BASE_URL,
       NEXT_TELEMETRY_DISABLED: "1",
+      SQLITE_PATH: ".data/e2e/lale-e2e.sqlite",
+      E2E_RESET_DB: "1",
+      PAYMENTS_TEST_MODE: "1",
+      AUTH_COOKIE_SECURE: "0",
     },
   },
 });

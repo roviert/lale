@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+import { useOptionalAccount } from "@/components/platform/account-context";
 import {
   VOCAB_STORAGE_KEY,
   VOCAB_WORD_IDS,
@@ -19,14 +20,31 @@ export interface VocabProgressController {
   toggle: (id: number, target: VocabStatus) => void;
 }
 
-export function useVocabProgress(): VocabProgressController {
-  const [progress, setProgress] = useState<VocabProgress>(() =>
+export interface UseVocabProgressOptions {
+  syncToAccount?: boolean;
+}
+
+export function useVocabProgress(
+  options?: UseVocabProgressOptions,
+): VocabProgressController {
+  const account = useOptionalAccount();
+  const accountMode = Boolean(options?.syncToAccount && account);
+
+  const [localProgress, setLocalProgress] = useState<VocabProgress>(() =>
     createEmptyVocabProgress(),
   );
-  const [hydrated, setHydrated] = useState(false);
+  const [localHydrated, setLocalHydrated] = useState(false);
   const [storageError, setStorageError] = useState<string | null>(null);
 
+  const progress = accountMode && account ? account.bundle.vocab : localProgress;
+  const hydrated =
+    accountMode && account ? account.hydrated : localHydrated;
+
   useEffect(() => {
+    if (accountMode) {
+      return;
+    }
+
     let nextProgress = createEmptyVocabProgress();
 
     try {
@@ -52,12 +70,12 @@ export function useVocabProgress(): VocabProgressController {
       );
     }
 
-    setProgress(nextProgress);
-    setHydrated(true);
-  }, []);
+    setLocalProgress(nextProgress);
+    setLocalHydrated(true);
+  }, [accountMode]);
 
   useEffect(() => {
-    if (!hydrated) {
+    if (!hydrated || accountMode) {
       return;
     }
 
@@ -70,11 +88,18 @@ export function useVocabProgress(): VocabProgressController {
         "Не удалось сохранить отметки: браузер запретил доступ к хранилищу. После перезагрузки страницы они могут пропасть.",
       );
     }
-  }, [progress, hydrated]);
+  }, [progress, hydrated, accountMode]);
 
-  const toggle = useCallback((id: number, target: VocabStatus) => {
-    setProgress((previous) => toggleVocabStatus(previous, id, target));
-  }, []);
+  const toggle = useCallback(
+    (id: number, target: VocabStatus) => {
+      if (accountMode && account) {
+        account.updateVocab((previous) => toggleVocabStatus(previous, id, target));
+      } else {
+        setLocalProgress((previous) => toggleVocabStatus(previous, id, target));
+      }
+    },
+    [accountMode, account],
+  );
 
   return { progress, hydrated, storageError, toggle };
 }

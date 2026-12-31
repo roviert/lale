@@ -26,9 +26,9 @@ const HERO_FACTS = [
 ] as const;
 
 const HERO_BENEFITS = [
-  "Без регистрации",
-  "Прогресс в браузере",
-  "Бесплатно",
+  "2 месяца бесплатно",
+  "Прогресс и XP в аккаунте",
+  "Потом 79 000 сум/мес",
 ] as const;
 
 export function Hero() {
@@ -50,7 +50,7 @@ export function Hero() {
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-soft text-accent">
                 <SparkleIcon className="h-3 w-3" />
               </span>
-              Турецкий · 5 минут в день · без регистрации
+              Турецкий · 5 минут в день · 2 месяца бесплатно
             </p>
 
             <h1 className="animate-rise mt-6 pb-2 text-balance font-display text-[2.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-ink [animation-delay:70ms] sm:text-[3.1rem] lg:text-[3.25rem] xl:text-[3.5rem]">
@@ -82,17 +82,17 @@ export function Hero() {
 
             <div className="animate-rise mt-8 flex flex-col gap-3 [animation-delay:210ms] sm:flex-row sm:items-center">
               <Link
-                href="#trainer"
+                href="/register"
                 className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-accent px-7 text-sm font-extrabold text-on-accent shadow-soft transition-all hover:-translate-y-0.5 hover:bg-accent-strong"
               >
-                Начать учить бесплатно
+                Начать 2 месяца бесплатно
                 <ArrowRightIcon className="h-4 w-4" />
               </Link>
               <Link
-                href="#method"
+                href="/pricing"
                 className="inline-flex h-14 items-center justify-center rounded-full border border-line-strong bg-surface/50 px-7 text-sm font-bold text-ink transition-colors hover:border-ink hover:bg-surface"
               >
-                Как это работает
+                Тарифы
               </Link>
             </div>
 

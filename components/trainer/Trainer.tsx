@@ -50,8 +50,13 @@ function TrainerSkeleton() {
   );
 }
 
-export function Trainer() {
-  const trainer = useTrainer();
+export interface TrainerProps {
+  syncToAccount?: boolean;
+  initialDeckId?: string | null;
+}
+
+export function Trainer({ syncToAccount, initialDeckId }: TrainerProps = {}) {
+  const trainer = useTrainer({ syncToAccount, initialDeckId });
 
   // После завершения подхода можно сразу начать следующий:
   // для колоды — если в ней остались доступные карточки,

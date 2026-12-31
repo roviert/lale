@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
+    <main id="main">
     <section className="relative overflow-hidden">
       <div className="hero-glow pointer-events-none absolute inset-0" />
       <div className="container-page relative flex min-h-[62vh] flex-col items-center justify-center py-20 text-center">
@@ -33,5 +34,6 @@ export default function NotFound() {
         </Link>
       </div>
     </section>
+    </main>
   );
 }

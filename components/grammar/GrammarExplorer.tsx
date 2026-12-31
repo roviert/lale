@@ -19,6 +19,7 @@ import {
 } from "@/data/grammar";
 import { grammarExampleAudioSrc, grammarFormAudioSrc } from "@/lib/audio";
 import { cn } from "@/lib/cn";
+import type { GrammarTopicId } from "@/lib/grammarTopics";
 
 const FIRST_VERB = GRAMMAR_VERBS[0]!;
 const FIRST_NOUN = GRAMMAR_NOUNS[0]!;
@@ -33,7 +34,13 @@ function chipClass(isActive: boolean): string {
   );
 }
 
-export function GrammarExplorer() {
+export type GrammarExplorerSection = "all" | GrammarTopicId;
+
+export function GrammarExplorer({
+  section = "all",
+}: {
+  section?: GrammarExplorerSection;
+} = {}) {
   const { stop } = useAudio();
   const [verbId, setVerbId] = useState<string>(FIRST_VERB.id);
   const [nounId, setNounId] = useState<string>(FIRST_NOUN.id);
@@ -73,6 +80,7 @@ export function GrammarExplorer() {
   return (
     <div className="space-y-10 sm:space-y-12" data-testid="grammar-explorer">
       {/* 1. Спряжение глаголов */}
+      {section === "all" || section === "verbs" ? (
       <div data-testid="grammar-verbs">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -213,8 +221,10 @@ export function GrammarExplorer() {
           ))}
         </div>
       </div>
+      ) : null}
 
       {/* 2. Склонение существительных */}
+      {section === "all" || section === "nouns" ? (
       <div data-testid="grammar-nouns">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -367,8 +377,10 @@ export function GrammarExplorer() {
           сначала добавляется -lar/-ler, и гармония гласных держится на a или e.
         </p>
       </div>
+      ) : null}
 
       {/* 3. Склонение местоимений */}
+      {section === "all" || section === "pronouns" ? (
       <div data-testid="grammar-pronouns">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -473,6 +485,7 @@ export function GrammarExplorer() {
           </ul>
         </div>
       </div>
+      ) : null}
     </div>
   );
 }
