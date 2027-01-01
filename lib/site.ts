@@ -43,11 +43,5 @@ export function getSiteUrl(): string {
 }
 
 export const NAV_LINKS = [
-  { href: "/#alphabet", label: "Азбука" },
-  { href: "/#grammar", label: "Грамматика" },
-  { href: "/#vocab", label: "Топ-500" },
-  { href: "/#trainer", label: "Тренажёр" },
   { href: "/pricing", label: "Тарифы" },
-  { href: "/#faq", label: "Вопросы" },
-  { href: "/#contact", label: "Контакты" },
 ] as const;

@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-import { SplashScreen } from "@/components/layout/SplashScreen";
-import { AlphabetSection } from "@/components/sections/AlphabetSection";
-import { ContactSection } from "@/components/sections/ContactSection";
-import { FaqSection } from "@/components/sections/FaqSection";
-import { GrammarSection } from "@/components/sections/GrammarSection";
+import { LandingScrollLock } from "@/components/layout/LandingScrollLock";
 import { Hero } from "@/components/sections/Hero";
-import { MethodSection } from "@/components/sections/MethodSection";
-import { TrainerSection } from "@/components/sections/TrainerSection";
-import { VocabSection } from "@/components/sections/VocabSection";
 import { FAQ_ITEMS } from "@/data/faq";
-import { MONTHLY_PRICE_UZS, PRICING_LABEL } from "@/lib/subscription";
+import { getCurrentUser } from "@/lib/session";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
   getSiteUrl,
   pageOpenGraph,
 } from "@/lib/site";
+import { MONTHLY_PRICE_UZS, PRICING_LABEL } from "@/lib/subscription";
+
+export const dynamic = "force-dynamic";
 
 const siteUrl = getSiteUrl();
 
@@ -75,22 +72,22 @@ function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Тем, у кого уже есть аккаунт, не показываем лендинг — сразу в обучение.
+  // Заставка при этом всё равно показывается: она живёт в root layout.
+  const user = await getCurrentUser();
+  if (user) {
+    redirect("/app");
+  }
+
   return (
     <>
-      <SplashScreen />
+      <LandingScrollLock />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
       />
       <Hero />
-      <MethodSection />
-      <AlphabetSection />
-      <TrainerSection />
-      <GrammarSection />
-      <VocabSection />
-      <FaqSection />
-      <ContactSection />
     </>
   );
 }

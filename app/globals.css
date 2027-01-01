@@ -91,6 +91,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html[data-landing-locked],
+html[data-landing-locked] body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 body {
   min-height: 100vh;
   background-color: var(--bg);
@@ -326,43 +332,143 @@ summary::-webkit-details-marker {
   animation: audio-bar 0.75s ease-in-out infinite;
 }
 
-@keyframes splash-bloom {
+@keyframes splash-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.splash-glow {
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--accent) 34%, transparent) 0%, transparent 72%),
+    radial-gradient(closest-side at 72% 68%, color-mix(in srgb, var(--deck-amber) 28%, transparent) 0%, transparent 72%),
+    radial-gradient(closest-side at 22% 72%, color-mix(in srgb, var(--deck-teal) 24%, transparent) 0%, transparent 72%);
+  filter: blur(14px);
+  animation: splash-glow 3.4s ease-in-out infinite;
+}
+
+.splash-scene {
+  perspective: 900px;
+}
+
+.splash-scene > svg {
+  transform: rotateX(4deg);
+}
+
+@keyframes splash-tulip-sway {
+  0%,
+  100% {
+    transform: rotate(-1.8deg) translateY(0);
+  }
+  50% {
+    transform: rotate(2deg) translateY(-4px);
+  }
+}
+
+.splash-tulip {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: splash-tulip-sway 3.2s ease-in-out infinite;
+}
+
+.splash-tulip-left {
+  animation-duration: 3.7s;
+  animation-delay: -0.9s;
+}
+
+.splash-tulip-right {
+  animation-duration: 3.4s;
+  animation-delay: -1.7s;
+}
+
+.splash-tulip-center {
+  animation-duration: 2.9s;
+  animation-delay: -0.4s;
+}
+
+@keyframes splash-petal-float {
   0% {
     opacity: 0;
-    transform: translateY(12px) scale(0.84);
+    transform: translate3d(0, -8px, 0) rotate(0deg) scale(0.85);
   }
-  65% {
-    opacity: 1;
-    transform: translateY(-2px) scale(1.05);
+  18% {
+    opacity: 0.95;
   }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.splash-bloom {
-  animation: splash-bloom 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both;
-}
-
-@keyframes splash-ring {
-  0% {
-    opacity: 0.65;
-    transform: scale(0.94);
+  78% {
+    opacity: 0.85;
   }
   100% {
     opacity: 0;
-    transform: scale(1.38);
+    transform: translate3d(16px, 78px, 0) rotate(210deg) scale(1.08);
   }
 }
 
-.splash-ring {
-  opacity: 0;
-  animation: splash-ring 2.4s ease-out infinite;
+.splash-petal {
+  animation: splash-petal-float 3.3s ease-in-out infinite;
 }
 
-.splash-ring-delayed {
-  animation-delay: 1.2s;
+.splash-petal-2 {
+  animation-duration: 3.8s;
+  animation-delay: -1.6s;
+}
+
+.splash-petal-3 {
+  animation-duration: 3s;
+  animation-delay: -2.3s;
+}
+
+@keyframes splash-sparkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.splash-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splash-sparkle 2.1s ease-in-out infinite;
+}
+
+.splash-sparkle-2 {
+  animation-delay: -0.7s;
+}
+
+.splash-sparkle-3 {
+  animation-delay: -1.4s;
+}
+
+@keyframes splash-progress-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.splash-progress-fill {
+  background: linear-gradient(
+    100deg,
+    var(--accent) 0%,
+    #ffb199 28%,
+    var(--accent) 55%,
+    var(--deck-amber) 100%
+  );
+  background-size: 200% 100%;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+  animation: splash-progress-shimmer 1.6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

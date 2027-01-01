@@ -10,21 +10,6 @@ import {
 } from "@/components/ui/Icons";
 import { cardExampleAudioSrc, cardWordAudioSrc } from "@/lib/audio";
 
-const HERO_FACTS = [
-  {
-    value: "84",
-    label: "слова с переводом и живым примером",
-  },
-  {
-    value: "7",
-    label: "тематических колод",
-  },
-  {
-    value: "≈ 3 мин",
-    label: "занимает один подход из 10 карточек",
-  },
-] as const;
-
 const HERO_BENEFITS = [
   "2 месяца бесплатно",
   "Прогресс и XP в аккаунте",
@@ -33,7 +18,10 @@ const HERO_BENEFITS = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pb-14 pt-10 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
+    <section
+      className="relative flex h-full items-center overflow-hidden pb-6 pt-5 sm:pb-8 sm:pt-8 lg:pb-10 lg:pt-10"
+      data-testid="landing-hero"
+    >
       <div
         aria-hidden="true"
         className="hero-glow pointer-events-none absolute inset-0"
@@ -44,8 +32,8 @@ export function Hero() {
       />
 
       <div className="container-page relative">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 xl:gap-14">
-          <div className="max-w-[38rem]">
+        <div className="grid h-full grid-cols-1 items-center gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 xl:gap-14">
+          <div className="mx-auto w-full max-w-[34rem] lg:mx-0 lg:max-w-[38rem]">
             <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-2 text-[0.7rem] font-bold text-ink-soft backdrop-blur-sm sm:text-xs">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-soft text-accent">
                 <SparkleIcon className="h-3 w-3" />
@@ -106,7 +94,7 @@ export function Hero() {
             </ul>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[29rem] px-3 pb-3 pt-7 sm:px-0 sm:pb-4 sm:pt-8">
+          <div className="relative mx-auto hidden w-full max-w-[29rem] px-3 pb-3 pt-7 sm:px-0 sm:pb-4 sm:pt-8 lg:block">
             <div
               aria-hidden="true"
               className="absolute right-0 top-9 hidden h-[74%] w-[72%] rotate-[6deg] rounded-[2rem] bg-deck-teal shadow-soft sm:block"
@@ -208,21 +196,6 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="animate-rise mt-14 grid overflow-hidden rounded-[1.75rem] border border-line bg-surface/55 backdrop-blur-sm [animation-delay:340ms] sm:mt-16 sm:grid-cols-3">
-          {HERO_FACTS.map((fact) => (
-            <div
-              key={fact.value}
-              className="flex items-baseline gap-4 border-b border-line px-5 py-5 last:border-b-0 sm:border-b-0 sm:border-r sm:px-7 sm:py-6 sm:last:border-r-0"
-            >
-              <span className="shrink-0 font-display text-2xl font-semibold tracking-[-0.04em] text-ink sm:text-[1.85rem]">
-                {fact.value}
-              </span>
-              <span className="max-w-[13rem] text-sm leading-snug text-muted">
-                {fact.label}
-              </span>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

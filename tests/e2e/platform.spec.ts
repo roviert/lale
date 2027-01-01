@@ -584,7 +584,17 @@ test.describe.serial("Платформа Lale: аккаунты, серверн�
     await page.goto("/app/profile", { waitUntil: "domcontentloaded" });
     await expect(page.getByTestId("profile-display-name")).toHaveText(newName);
 
-    // Лендинг/тарифы остаются публичными и не обрастают сайдбаром кабинета.
+    // С аккаунтом корень сайта сразу ведёт в обучение, но заставка всё равно показывается.
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveURL(/\/app$/);
+    const appSplash = page.getByTestId("splash-screen");
+    await expect(appSplash).toBeVisible();
+    await expect(page.getByTestId("splash-tulips")).toBeVisible();
+    await expect(page.getByTestId("splash-skip")).toHaveCount(0);
+    await expect(appSplash).toHaveCount(0, { timeout: 10_000 });
+    await expect(page.getByTestId("dashboard-page")).toBeVisible();
+
+    // Публичные страницы остаются доступны и не обрастают сайдбаром кабинета.
     await page.goto("/pricing", { waitUntil: "domcontentloaded" });
     await expect(page.getByTestId("pricing-card")).toBeVisible();
     await expect(page.getByTestId("platform-menu-button")).toHaveCount(0);

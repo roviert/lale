@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Unbounded } from "next/font/google";
 
 import { AudioProvider } from "@/components/audio/AudioProvider";
+import { SplashScreen } from "@/components/layout/SplashScreen";
 import {
   OG_IMAGE,
   SITE_DESCRIPTION,
@@ -131,6 +132,7 @@ export default function RootLayout({
         >
           Перейти к содержанию
         </a>
+        <SplashScreen />
         <AudioProvider>{children}</AudioProvider>
       </body>
     </html>
