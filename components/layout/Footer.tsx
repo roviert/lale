@@ -15,7 +15,7 @@ export function Footer() {
             <Logo markClassName="h-9" wordClassName="text-2xl" />
             <p className="mt-4 text-[0.95rem] leading-relaxed text-muted">
               Турецкий, который остаётся в голове. Карточки, грамматика,
-              словарь из 500 слов и интервальные повторения в личном кабинете.
+              словарь из 5000 слов и интервальные повторения в личном кабинете.
             </p>
             <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-bg/60 px-3.5 py-1.5 text-xs font-semibold text-ink-soft">
               <SparkleIcon className="h-3.5 w-3.5 text-accent" />

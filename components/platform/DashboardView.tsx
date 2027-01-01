@@ -78,11 +78,11 @@ export function DashboardView() {
     },
     {
       href: "/app/vocab",
-      title: "Словарь 500",
-      text: "500 самых частотных турецких слов с переводом, примерами и аудио.",
+      title: "Словарь 5000",
+      text: "5000 самых частотных турецких слов с переводом и озвучкой; у первых 500 есть примеры и аудио.",
       icon: BookIcon,
       testId: "quick-vocab",
-      meta: `Выучено ${vocabCounts.learned} из 500`,
+      meta: `Выучено ${vocabCounts.learned} из 5000`,
     },
     {
       href: "/app/grammar",
@@ -277,7 +277,7 @@ export function DashboardView() {
             testId: "stat-reviews-today",
           },
           {
-            label: "Словарь 500",
+            label: "Словарь 5000",
             value: `${vocabCounts.learned}`,
             sub: `ещё ${vocabCounts.repeat} на повторении`,
             icon: StarIcon,
@@ -346,7 +346,7 @@ export function DashboardView() {
               </span>
               <h3 className="mt-4 text-base font-bold text-ink">Один аккаунт — все устройства</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
-                Ваши оценки карточек, отметки в словаре 500 и изученные темы грамматики хранятся на сервере. Выученные слова и XP не теряются при смене браузера.
+                Ваши оценки карточек, отметки в словаре 5000 и изученные темы грамматики хранятся на сервере. Выученные слова и XP не теряются при смене браузера.
               </p>
             </div>
             <Link

@@ -127,8 +127,8 @@ export function ProfileView() {
   async function handleReset(scope: "trainer" | "vocab" | "all"): Promise<void> {
     const labels: Record<typeof scope, string> = {
       trainer: "прогресс тренажёра карточек",
-      vocab: "отметки в словаре 500 слов",
-      all: "весь учебный прогресс (тренажёр, словарь 500 и грамматику)",
+      vocab: "отметки в словаре 5000 слов",
+      all: "весь учебный прогресс (тренажёр, словарь 5000 и грамматику)",
     };
     const confirmed = window.confirm(
       `Сбросить ${labels[scope]}? Уже начисленные очки XP останутся в аккаунте, но повторно получить бонусы за те же слова не получится.`,
@@ -187,7 +187,7 @@ export function ProfileView() {
               <dd className="font-bold text-ink">{learnedCards} из 84</dd>
             </div>
             <div className="flex items-center justify-between gap-3 border-b border-line pb-2.5">
-              <dt className="text-muted">Выучено в словаре 500</dt>
+              <dt className="text-muted">Выучено в словаре 5000</dt>
               <dd className="font-bold text-ink">{vocabCounts.learned} слов</dd>
             </div>
             <div className="flex items-center justify-between gap-3">
@@ -325,7 +325,7 @@ export function ProfileView() {
             data-testid="profile-reset-vocab"
             className="inline-flex h-11 items-center justify-center rounded-full border border-line-strong px-4 text-xs font-bold text-ink hover:bg-surface-2 disabled:opacity-50"
           >
-            Сбросить словарь 500
+            Сбросить словарь 5000
           </button>
           <button
             type="button"

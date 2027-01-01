@@ -66,7 +66,7 @@ const LEARN_ITEMS: readonly NavItem[] = [
   },
   {
     href: "/app/vocab",
-    label: "Словарь 500",
+    label: "Словарь 5000",
     testId: "nav-vocab",
     icon: BookIcon,
   },

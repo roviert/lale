@@ -98,23 +98,34 @@ export interface VocabWord {
   tr: string;
   ru: string;
   category: VocabCategory;
-  example_tr: string;
-  example_ru: string;
+  /** Примеры есть у первых 500 слов ручной базы; у остальных поля отсутствуют. */
+  example_tr?: string;
+  example_ru?: string;
 }
 
 /**
- * 500 слов из верхушки частотного списка Shiberu 2026 (см. data/turkish-words.meta.json).
- * Порядок в массиве совпадает с частотным (id 1..500).
+ * 5000 слов частотного словаря Shiberu 2026 (см. data/turkish-words.meta.json):
+ * id 1..500 — отобранная вручную база с примерами, id 501+ — дополнительный
+ * частотный словарь. Порядок в массиве совпадает с частотным.
  */
 export const VOCAB_WORDS: readonly VocabWord[] = rawWords as VocabWord[];
 
 export const VOCAB_TOTAL = VOCAB_WORDS.length;
 
+/** У первых 500 слов есть записанные MP3 слова и примера; остальные озвучиваются синтезом речи. */
+export const VOCAB_RECORDED_AUDIO_MAX_ID = 500;
+
 export const VOCAB_WORD_IDS: ReadonlySet<string> = new Set(
   VOCAB_WORDS.map((word) => String(word.id)),
 );
 
-export type VocabLevelId = "top50" | "top100" | "top300" | "all";
+export type VocabLevelId =
+  | "top50"
+  | "top100"
+  | "top300"
+  | "top1000"
+  | "top3000"
+  | "all";
 
 export interface VocabLevel {
   id: VocabLevelId;
@@ -128,7 +139,9 @@ export const VOCAB_LEVELS: readonly VocabLevel[] = [
   { id: "top50", label: "Топ-50", limit: 50, coveragePercent: 25.9 },
   { id: "top100", label: "Топ-100", limit: 100, coveragePercent: 33.6 },
   { id: "top300", label: "Топ-300", limit: 300, coveragePercent: 49 },
-  { id: "all", label: "Все 500", limit: VOCAB_TOTAL, coveragePercent: 56.5 },
+  { id: "top1000", label: "Топ-1000", limit: 1000, coveragePercent: 66.8 },
+  { id: "top3000", label: "Топ-3000", limit: 3000, coveragePercent: 79.1 },
+  { id: "all", label: `Все ${VOCAB_TOTAL}`, limit: VOCAB_TOTAL, coveragePercent: 82.2 },
 ];
 
 export const DEFAULT_VOCAB_LEVEL: VocabLevelId = "all";

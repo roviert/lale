@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { vocabExampleAudioSrc, vocabWordAudioSrc } from "@/lib/audio";
 import {
   VOCAB_CATEGORY_META,
+  VOCAB_RECORDED_AUDIO_MAX_ID,
   type VocabStatus,
   type VocabWord,
 } from "@/lib/vocab";
@@ -20,6 +21,8 @@ export function VocabCard({ word, status, onToggle }: VocabCardProps) {
   const category = VOCAB_CATEGORY_META[word.category];
   const isLearned = status === "learned";
   const isRepeat = status === "repeat";
+  const hasExample = Boolean(word.example_tr && word.example_ru);
+  const hasRecordedAudio = word.id <= VOCAB_RECORDED_AUDIO_MAX_ID;
 
   return (
     <article
@@ -54,7 +57,7 @@ export function VocabCard({ word, status, onToggle }: VocabCardProps) {
         </h3>
         <SpeakButton
           audioKey={`vocab-word-${word.id}`}
-          src={vocabWordAudioSrc(word.id)}
+          src={hasRecordedAudio ? vocabWordAudioSrc(word.id) : undefined}
           text={word.tr}
           label={`слово «${word.tr}»`}
           testId="vocab-word-audio"
@@ -65,24 +68,29 @@ export function VocabCard({ word, status, onToggle }: VocabCardProps) {
         {word.ru}
       </p>
 
-      <div className="mt-3.5 flex items-start justify-between gap-2 border-t border-dashed border-line-strong pt-3">
-        <div className="min-w-0 flex-1">
-          <p className="break-words text-[0.83rem] font-semibold leading-relaxed text-ink-soft">
-            {word.example_tr}
-          </p>
-          <p className="mt-0.5 break-words text-xs leading-relaxed text-muted">
-            {word.example_ru}
-          </p>
+      {hasExample ? (
+        <div
+          className="mt-3.5 flex items-start justify-between gap-2 border-t border-dashed border-line-strong pt-3"
+          data-testid="vocab-example"
+        >
+          <div className="min-w-0 flex-1">
+            <p className="break-words text-[0.83rem] font-semibold leading-relaxed text-ink-soft">
+              {word.example_tr}
+            </p>
+            <p className="mt-0.5 break-words text-xs leading-relaxed text-muted">
+              {word.example_ru}
+            </p>
+          </div>
+          <SpeakButton
+            audioKey={`vocab-example-${word.id}`}
+            src={hasRecordedAudio ? vocabExampleAudioSrc(word.id) : undefined}
+            text={word.example_tr ?? ""}
+            label={`пример «${word.example_tr ?? ""}»`}
+            testId="vocab-example-audio"
+            size="sm"
+          />
         </div>
-        <SpeakButton
-          audioKey={`vocab-example-${word.id}`}
-          src={vocabExampleAudioSrc(word.id)}
-          text={word.example_tr}
-          label={`пример «${word.example_tr}»`}
-          testId="vocab-example-audio"
-          size="sm"
-        />
-      </div>
+      ) : null}
 
       <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
         <button

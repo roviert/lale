@@ -16,6 +16,7 @@ import { CARDS } from "@/data/cards";
 import { getGrammarAudioManifest } from "@/data/grammar";
 import {
   AUDIO_BASE_PATH,
+  VOCAB_RECORDED_AUDIO_MAX_ID,
   alphabetExampleAudioSrc,
   alphabetLetterAudioSrc,
   cardExampleAudioSrc,
@@ -32,8 +33,11 @@ const PUBLIC_DIR = fileURLToPath(new URL("../../public", import.meta.url));
 const AUDIO_ROOT = path.join(PUBLIC_DIR, "audio", "tr");
 const MIN_MP3_BYTES = 500;
 const GRAMMAR_MANIFEST = getGrammarAudioManifest();
+const RECORDED_VOCAB_WORDS = VOCAB_WORDS.filter(
+  (word) => word.id <= VOCAB_RECORDED_AUDIO_MAX_ID,
+);
 const EXPECTED_MP3_COUNT =
-  (ALPHABET_LETTERS.length + CARDS.length + VOCAB_WORDS.length) * 2 +
+  (ALPHABET_LETTERS.length + CARDS.length + RECORDED_VOCAB_WORDS.length) * 2 +
   GRAMMAR_MANIFEST.length;
 
 function publicFile(src: string): string {
@@ -91,6 +95,17 @@ describe("lib/audio.ts — пути к озвучке", () => {
 });
 
 describe("готовые MP3 для азбуки, карточек, словаря и грамматики", () => {
+  it("записанные MP3 есть у первых 500 слов словаря и их примеров", () => {
+    expect(VOCAB_RECORDED_AUDIO_MAX_ID).toBe(500);
+    expect(RECORDED_VOCAB_WORDS).toHaveLength(500);
+    expect(RECORDED_VOCAB_WORDS.every((word) => word.example_tr)).toBe(true);
+    expect(
+      VOCAB_WORDS.filter((word) => word.id > VOCAB_RECORDED_AUDIO_MAX_ID).every(
+        (word) => !word.example_tr,
+      ),
+    ).toBe(true);
+  });
+
   it("каждая турецкая буква, слово и пример имеют корректный MP3", () => {
     const expected: string[] = [];
 
@@ -104,7 +119,7 @@ describe("готовые MP3 для азбуки, карточек, словар
       expected.push(cardExampleAudioSrc(card.id));
     }
 
-    for (const word of VOCAB_WORDS) {
+    for (const word of RECORDED_VOCAB_WORDS) {
       expected.push(vocabWordAudioSrc(word.id));
       expected.push(vocabExampleAudioSrc(word.id));
     }

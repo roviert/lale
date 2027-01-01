@@ -7,12 +7,31 @@
     "fileLicense": "https://shiberu.app/data/frequency/LICENSE-CC-BY-SA-4.0.txt",
     "description": "80 000 лемматизированных турецких слов; корпус собран из веб-страниц, субтитров, YouTube и Википедии."
   },
-  "wordCount": 500,
+  "dictionarySources": [
+    {
+      "name": "FreeDict rus-tur",
+      "url": "https://freedict.org/",
+      "license": "CC BY-SA 4.0",
+      "description": "Русско-турецкий и турецко-русский словарь FreeDict; переводы дополнительных слов."
+    },
+    {
+      "name": "Wiktionary (English / Russian)",
+      "url": "https://www.wiktionary.org/",
+      "license": "CC BY-SA 4.0",
+      "description": "Семантически согласованные переводы и толкования из Викисловаря."
+    }
+  ],
+  "wordCount": 5000,
+  "baseWordCount": 500,
+  "extraWordCount": 4500,
   "selection": {
     "firstId": 1,
-    "lastId": 500,
-    "lastSourceRank": 522,
-    "lastSourceLemma": "yayın",
+    "lastId": 5000,
+    "baseLastSourceRank": 522,
+    "baseLastSourceLemma": "yayın",
+    "extraMinSourceRank": 523,
+    "extraMaxSourceRank": 78705,
+    "extraLastLemma": "gözyaşı",
     "excludedLemmas": [
       "türkiye",
       "türk",
@@ -46,22 +65,27 @@
     "top50": 25.9,
     "top100": 33.6,
     "top300": 49,
-    "all": 56.5
+    "top500": 56.5,
+    "top1000": 66.8,
+    "top2000": 75.4,
+    "top3000": 79.1,
+    "top5000": 82.2,
+    "all": 82.2
   },
   "categoryCounts": {
-    "союз": 14,
-    "глагол": 101,
-    "числительное": 6,
-    "местоимение": 18,
-    "послелог": 14,
-    "частица": 8,
-    "наречие": 33,
-    "вопрос": 6,
+    "союз": 24,
+    "глагол": 641,
+    "числительное": 24,
+    "местоимение": 26,
+    "послелог": 31,
+    "частица": 11,
+    "наречие": 150,
+    "вопрос": 7,
     "связка": 4,
-    "существительное": 257,
-    "прилагательное": 37,
-    "междометие": 2
+    "существительное": 3476,
+    "прилагательное": 598,
+    "междометие": 8
   },
-  "totalPerMillion": 564886.4,
-  "translationsAndExamples": "Русские переводы, категории и примеры подготовлены для проекта; отбор лемм и проверки выполняет scripts/build-words.mjs и юнит-тесты."
+  "totalPerMillion": 821852.7,
+  "translationsAndExamples": "Первые 500 слов — отобранная вручную база с переводами, категориями и примерами. Дополнительные слова (id 501+) — частотный словарь с русскими переводами из открытых словарей; примеров для них нет, произношение озвучивается синтезатором речи в браузере. Проверки выполняет scripts/build-words.mjs и юнит-тесты."
 }

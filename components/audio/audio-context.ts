@@ -7,8 +7,8 @@ export type AudioPlaybackStatus = "idle" | "loading" | "playing" | "error";
 export interface AudioRequest {
   /** Уникальный ключ записи на странице, например `vocab-word-1`. */
   key: string;
-  /** URL готового MP3-файла. */
-  src: string;
+  /** URL готового MP3-файла; если его нет, сразу используется Web Speech API. */
+  src?: string;
   /** Турецкий текст — запасной вариант для Web Speech API. */
   text: string;
 }

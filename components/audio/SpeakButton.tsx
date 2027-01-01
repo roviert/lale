@@ -7,8 +7,8 @@ import { cn } from "@/lib/cn";
 interface SpeakButtonProps {
   /** Уникальный ключ записи на странице. */
   audioKey: string;
-  /** URL готового MP3. */
-  src: string;
+  /** URL готового MP3; если не задан, используется Web Speech API. */
+  src?: string;
   /** Турецкий текст для запасной озвучки через Web Speech API. */
   text: string;
   /** Что озвучиваем — для aria-label: «слово «çay»». */

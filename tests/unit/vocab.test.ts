@@ -41,54 +41,79 @@ const ALL_ON = {
 };
 
 describe("data/turkish-words.json", () => {
-  it("содержит 500 слов с id 1..500 по порядку частотности", () => {
-    expect(VOCAB_WORDS).toHaveLength(500);
-    expect(VOCAB_TOTAL).toBe(500);
+  it("содержит 5000 слов с id 1..5000 по порядку частотности", () => {
+    expect(VOCAB_WORDS).toHaveLength(5000);
+    expect(VOCAB_TOTAL).toBe(5000);
     expect(VOCAB_WORDS.map((word) => word.id)).toEqual(
-      Array.from({ length: 500 }, (_, index) => index + 1),
+      Array.from({ length: 5000 }, (_, index) => index + 1),
     );
-    expect(VOCAB_WORD_IDS.size).toBe(500);
+    expect(VOCAB_WORD_IDS.size).toBe(5000);
     expect(VOCAB_WORDS[0]).toMatchObject({ id: 1, tr: "ve", category: "союз" });
     expect(VOCAB_WORDS[499]).toMatchObject({
       id: 500,
       tr: "yayın",
       category: "существительное",
     });
+    expect(VOCAB_WORDS[500]).toMatchObject({
+      id: 501,
+      tr: "içermek",
+      category: "глагол",
+    });
+    expect(VOCAB_WORDS[4999]).toMatchObject({
+      id: 5000,
+      tr: "gözyaşı",
+      category: "существительное",
+    });
   });
 
   it("не имеет пустых полей, дубликатов слов и неизвестных категорий", () => {
     const seenTr = new Set<string>();
-    const seenRu = new Set<string>();
+    const seenBaseRu = new Set<string>();
+    let baseCount = 0;
+    let extraCount = 0;
 
     for (const word of VOCAB_WORDS) {
-      expect(Object.keys(word).sort()).toEqual([
-        "category",
-        "example_ru",
-        "example_tr",
-        "id",
-        "ru",
-        "tr",
-      ]);
+      const isBase = word.id <= 500;
+
+      if (isBase) {
+        baseCount += 1;
+      } else {
+        extraCount += 1;
+      }
+
+      expect(Object.keys(word).sort()).toEqual(
+        isBase
+          ? ["category", "example_ru", "example_tr", "id", "ru", "tr"]
+          : ["category", "id", "ru", "tr"],
+      );
       expect(word.tr.trim()).toBe(word.tr);
       expect(word.tr.length).toBeGreaterThan(0);
       expect(word.ru.trim().length).toBeGreaterThan(0);
-      expect(word.example_tr.trim().length).toBeGreaterThan(0);
-      expect(word.example_ru.trim().length).toBeGreaterThan(0);
       expect(word.tr).toBe(word.tr.toLocaleLowerCase("tr"));
       expect(word.tr).toMatch(/^[a-zçğıöşüâîû]+$/u);
-      expect(word.example_tr).toMatch(/[.!?]$/u);
-      expect(word.example_ru).toMatch(/[.!?]$/u);
-      expect(word.example_ru).toMatch(/[А-ЯЁа-яё]/u);
       expect(isVocabCategory(word.category)).toBe(true);
 
+      if (isBase) {
+        expect(word.example_tr?.trim().length).toBeGreaterThan(0);
+        expect(word.example_ru?.trim().length).toBeGreaterThan(0);
+        expect(word.example_tr).toMatch(/[.!?]$/u);
+        expect(word.example_ru).toMatch(/[.!?]$/u);
+        expect(word.example_ru).toMatch(/[А-ЯЁа-яё]/u);
+        expect(seenBaseRu.has(word.ru), `дубликат ru в базе: ${word.ru}`).toBe(false);
+        seenBaseRu.add(word.ru);
+      } else {
+        expect(word.example_tr).toBeUndefined();
+        expect(word.example_ru).toBeUndefined();
+      }
+
       expect(seenTr.has(word.tr), `дубликат tr: ${word.tr}`).toBe(false);
-      expect(seenRu.has(word.ru), `дубликат ru: ${word.ru}`).toBe(false);
       seenTr.add(word.tr);
-      seenRu.add(word.ru);
     }
 
-    expect(seenTr.size).toBe(500);
-    expect(seenRu.size).toBe(500);
+    expect(baseCount).toBe(500);
+    expect(extraCount).toBe(4500);
+    expect(seenTr.size).toBe(5000);
+    expect(seenBaseRu.size).toBe(500);
   });
 
   it("корректно хранит турецкие буквы ğ, ş, ç, ı, ö, ü в UTF-8 и NFC", () => {
@@ -119,7 +144,9 @@ describe("data/turkish-words.json", () => {
         word.example_tr,
         word.example_ru,
       ]) {
-        expect(value).toBe(value.normalize("NFC"));
+        if (value !== undefined) {
+          expect(value).toBe(value.normalize("NFC"));
+        }
       }
     }
   });
@@ -141,20 +168,30 @@ describe("data/turkish-words.json", () => {
 });
 
 describe("источник и уровни частотности", () => {
-  it("метаданные подтверждают источник Shiberu 2026 и лицензию CC BY-SA 4.0", () => {
+  it("метаданные подтверждают источники и лицензии CC BY-SA 4.0", () => {
     expect(meta.source.name).toContain("Shiberu");
     expect(meta.source.url).toBe("https://www.shiberu.app/turkish-frequency-list");
     expect(meta.source.file).toBe(
       "https://shiberu.app/data/frequency/tr-frequency-2026.tsv",
     );
     expect(meta.source.license).toBe("CC BY-SA 4.0");
-    expect(meta.wordCount).toBe(500);
+    expect(meta.wordCount).toBe(5000);
+    expect(meta.baseWordCount).toBe(500);
+    expect(meta.extraWordCount).toBe(4500);
     expect(meta.selection.firstId).toBe(1);
-    expect(meta.selection.lastId).toBe(500);
+    expect(meta.selection.lastId).toBe(5000);
+    expect(meta.selection.baseLastSourceLemma).toBe("yayın");
+    expect(meta.selection.extraLastLemma).toBe("gözyaşı");
+    expect(meta.dictionarySources).toHaveLength(2);
+    for (const source of meta.dictionarySources) {
+      expect(source.license).toBe("CC BY-SA 4.0");
+    }
   });
 
-  it("уровни покрывают 50 / 100 / 300 / 500 слов и совпадают с покрытием корпуса из meta", () => {
-    expect(VOCAB_LEVELS.map((level) => level.limit)).toEqual([50, 100, 300, 500]);
+  it("уровни покрывают частотные срезы и совпадают с покрытием корпуса из meta", () => {
+    expect(VOCAB_LEVELS.map((level) => level.limit)).toEqual([
+      50, 100, 300, 1000, 3000, 5000,
+    ]);
 
     expect(
       Object.fromEntries(
@@ -164,14 +201,19 @@ describe("источник и уровни частотности", () => {
       top50: meta.coveragePercent.top50,
       top100: meta.coveragePercent.top100,
       top300: meta.coveragePercent.top300,
+      top1000: meta.coveragePercent.top1000,
+      top3000: meta.coveragePercent.top3000,
       all: meta.coveragePercent.all,
     });
 
+    expect(meta.coveragePercent.top5000).toBe(meta.coveragePercent.all);
     expect(formatCoveragePercent(VOCAB_LEVELS[0]!.coveragePercent)).toBe("25,9");
     expect(formatCoveragePercent(VOCAB_LEVELS[2]!.coveragePercent)).toBe("49");
 
     expect(DEFAULT_VOCAB_LEVEL).toBe("all");
     expect(getVocabLevel("top50").limit).toBe(50);
+    expect(getVocabLevel("top1000").limit).toBe(1000);
+    expect(getVocabLevel("top3000").limit).toBe(3000);
     expect(getVocabLevel("all").limit).toBe(VOCAB_TOTAL);
     expect(VOCAB_PAGE_SIZE).toBe(24);
   });
@@ -190,20 +232,21 @@ describe("foldSearch и поиск по словарю", () => {
     expect(foldSearch("")).toBe("");
   });
 
-  it("«cok» и «çok» находят «çok» и «birçok» без зависимости от диакритики", () => {
+  it("«cok» и «çok» находят слова с «çok» без зависимости от диакритики", () => {
     const plain = filterVocab(VOCAB_WORDS, { ...ALL_ON, query: "cok" });
     const accented = filterVocab(VOCAB_WORDS, { ...ALL_ON, query: "çok" });
     const upper = filterVocab(VOCAB_WORDS, { ...ALL_ON, query: "ÇOK" });
+    const expected = ["çok", "birçok", "çökmek", "çokça", "çokluk"];
 
-    expect(plain.map((word) => word.tr)).toEqual(["çok", "birçok"]);
-    expect(accented.map((word) => word.tr)).toEqual(["çok", "birçok"]);
-    expect(upper.map((word) => word.tr)).toEqual(["çok", "birçok"]);
+    expect(plain.map((word) => word.tr)).toEqual(expected);
+    expect(accented.map((word) => word.tr)).toEqual(expected);
+    expect(upper.map((word) => word.tr)).toEqual(expected);
   });
 
   it("находит слова по русскому переводу и не зависит от «ё»", () => {
     expect(
       filterVocab(VOCAB_WORDS, { ...ALL_ON, query: "вода" }).map((w) => w.tr),
-    ).toEqual(["su"]);
+    ).toEqual(["su", "ab"]);
 
     const withYo = filterVocab(VOCAB_WORDS, { ...ALL_ON, query: "ещё" });
     const withoutYo = filterVocab(VOCAB_WORDS, { ...ALL_ON, query: "еще" });
@@ -215,7 +258,12 @@ describe("foldSearch и поиск по словарю", () => {
 
   it("поддерживает несколько слов в запросе и пустой запрос", () => {
     const mixed = filterVocab(VOCAB_WORDS, { ...ALL_ON, query: "yıl год" });
-    expect(mixed.map((word) => word.tr)).toEqual(["yıl"]);
+    expect(mixed.map((word) => word.tr)).toEqual([
+      "yıl",
+      "yıllık",
+      "yıllarca",
+      "yılbaşı",
+    ]);
 
     const russian = filterVocab(VOCAB_WORDS, { ...ALL_ON, query: "очень много" });
     expect(russian.map((word) => word.tr)).toContain("çok");
@@ -225,7 +273,7 @@ describe("foldSearch и поиск по словарю", () => {
     }
     expect(matchesVocabQuery(VOCAB_WORDS[0]!, "совсем другое")).toBe(false);
 
-    expect(filterVocab(VOCAB_WORDS, { ...ALL_ON, query: "   " })).toHaveLength(500);
+    expect(filterVocab(VOCAB_WORDS, { ...ALL_ON, query: "   " })).toHaveLength(5000);
     expect(filterVocab(VOCAB_WORDS, { ...ALL_ON, query: "zzzz-нет-слова" })).toEqual([]);
   });
 });
@@ -235,13 +283,15 @@ describe("filterVocab: уровни, категории и статусы", () =
     expect(filterVocab(VOCAB_WORDS, { ...ALL_ON, level: "top50" })).toHaveLength(50);
     expect(filterVocab(VOCAB_WORDS, { ...ALL_ON, level: "top100" })).toHaveLength(100);
     expect(filterVocab(VOCAB_WORDS, { ...ALL_ON, level: "top300" })).toHaveLength(300);
-    expect(filterVocab(VOCAB_WORDS, { ...ALL_ON, level: "all" })).toHaveLength(500);
+    expect(filterVocab(VOCAB_WORDS, { ...ALL_ON, level: "top1000" })).toHaveLength(1000);
+    expect(filterVocab(VOCAB_WORDS, { ...ALL_ON, level: "top3000" })).toHaveLength(3000);
+    expect(filterVocab(VOCAB_WORDS, { ...ALL_ON, level: "all" })).toHaveLength(5000);
   });
 
   it("фильтрует по категории", () => {
     const verbs = filterVocab(VOCAB_WORDS, { ...ALL_ON, category: "глагол" });
 
-    expect(verbs).toHaveLength(101);
+    expect(verbs).toHaveLength(641);
     expect(verbs.every((word) => word.category === "глагол")).toBe(true);
     expect(verbs[0]?.tr).toBe("olmak");
 
@@ -249,7 +299,7 @@ describe("filterVocab: уровни, категории и статусы", () =
       ...ALL_ON,
       category: "существительное",
     });
-    expect(nouns).toHaveLength(257);
+    expect(nouns).toHaveLength(3476);
   });
 
   it("комбинирует уровень, категорию и запрос", () => {
@@ -268,7 +318,16 @@ describe("filterVocab: уровни, категории и статусы", () =
         category: "существительное",
         query: "yap",
       }).map((word) => word.tr),
-    ).toEqual(["yapı"]);
+    ).toEqual([
+      "yapı",
+      "yapım",
+      "yaprak",
+      "altyapı",
+      "yapıt",
+      "yaptırım",
+      "yapıcı",
+      "yapışkan",
+    ]);
   });
 
   it("фильтрует по статусам «Выучено», «Повторить» и «Не отмечено»", () => {
@@ -294,12 +353,12 @@ describe("filterVocab: уровни, категории и статусы", () =
       progress,
       status: "new",
     });
-    expect(fresh).toHaveLength(498);
+    expect(fresh).toHaveLength(4998);
     expect(fresh.some((word) => word.id === 1 || word.id === 2)).toBe(false);
 
     expect(
       filterVocab(VOCAB_WORDS, { ...ALL_ON, progress, status: "all" }),
-    ).toHaveLength(500);
+    ).toHaveLength(5000);
   });
 });
 
@@ -364,14 +423,14 @@ describe("прогресс словаря и localStorage", () => {
     progress = setVocabStatus(progress, 6, "repeat");
 
     expect(countVocabStatuses(VOCAB_WORDS, progress)).toEqual({
-      total: 500,
+      total: 5000,
       learned: 2,
       repeat: 1,
-      fresh: 497,
+      fresh: 4997,
     });
     expect(
       countVocabStatuses(VOCAB_WORDS, createEmptyVocabProgress()),
-    ).toEqual({ total: 500, learned: 0, repeat: 0, fresh: 500 });
+    ).toEqual({ total: 5000, learned: 0, repeat: 0, fresh: 5000 });
   });
 
   it("sanitizeVocabProgress сохраняет корректные отметки", () => {
@@ -416,13 +475,14 @@ describe("прогресс словаря и localStorage", () => {
   });
 
   it("formatVocabPercent выводит процент с запятой и без лишних нулей", () => {
-    expect(formatVocabPercent(0, 500)).toBe("0%");
-    expect(formatVocabPercent(1, 500)).toBe("0,2%");
-    expect(formatVocabPercent(10, 500)).toBe("2%");
-    expect(formatVocabPercent(25, 500)).toBe("5%");
-    expect(formatVocabPercent(500, 500)).toBe("100%");
-    expect(formatVocabPercent(501, 500)).toBe("100%");
-    expect(formatVocabPercent(-3, 500)).toBe("0%");
+    expect(formatVocabPercent(0, 5000)).toBe("0%");
+    expect(formatVocabPercent(1, 5000)).toBe("0%");
+    expect(formatVocabPercent(10, 5000)).toBe("0,2%");
+    expect(formatVocabPercent(100, 5000)).toBe("2%");
+    expect(formatVocabPercent(250, 5000)).toBe("5%");
+    expect(formatVocabPercent(5000, 5000)).toBe("100%");
+    expect(formatVocabPercent(5001, 5000)).toBe("100%");
+    expect(formatVocabPercent(-3, 5000)).toBe("0%");
     expect(formatVocabPercent(1, 0)).toBe("0%");
   });
 

@@ -1,15 +1,18 @@
 export const AUDIO_BASE_PATH = "/audio/tr";
 
+/** Записанные MP3 есть у первых 500 слов словаря и их примеров. */
+export const VOCAB_RECORDED_AUDIO_MAX_ID = 500;
+
 function safeId(value: string | number): string {
   return encodeURIComponent(String(value));
 }
 
-/** Озвучка турецкого слова из частотного словаря (id 1..500). */
+/** Озвучка турецкого слова из частотного словаря (записанные MP3: id 1..500). */
 export function vocabWordAudioSrc(id: number): string {
   return `${AUDIO_BASE_PATH}/vocab/words/${safeId(id)}.mp3`;
 }
 
-/** Озвучка примера к слову из частотного словаря. */
+/** Озвучка примера к слову из частотного словаря (id 1..500). */
 export function vocabExampleAudioSrc(id: number): string {
   return `${AUDIO_BASE_PATH}/vocab/examples/${safeId(id)}.mp3`;
 }

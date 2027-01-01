@@ -189,7 +189,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       setActiveKey(request.key);
       setStatus("loading");
 
-      if (typeof window === "undefined" || typeof window.Audio !== "function") {
+      if (!request.src || typeof window === "undefined" || typeof window.Audio !== "function") {
         void playFallback(request, token);
         return;
       }

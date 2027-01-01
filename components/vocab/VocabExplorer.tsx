@@ -21,6 +21,7 @@ import {
   VOCAB_LEVELS,
   VOCAB_PAGE_SIZE,
   VOCAB_STATUS_FILTERS,
+  VOCAB_TOTAL,
   VOCAB_WORDS,
   countVocabStatuses,
   filterVocab,
@@ -280,7 +281,7 @@ export function VocabExplorer({ syncToAccount }: VocabExplorerProps = {}) {
         </div>
 
         <div className="mt-7 rounded-3xl border border-line bg-bg/45 p-4 sm:mt-8 sm:p-5">
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,25rem)] lg:items-end lg:gap-6">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,28rem)] lg:items-end lg:gap-6">
             <div className="min-w-0">
               <label
                 htmlFor="vocab-search"
@@ -327,7 +328,7 @@ export function VocabExplorer({ syncToAccount }: VocabExplorerProps = {}) {
               <div
                 role="group"
                 aria-labelledby="vocab-level-label"
-                className="mt-2 grid grid-cols-4 gap-1 rounded-2xl border border-line bg-surface p-1"
+                className="mt-2 grid grid-cols-3 gap-1 rounded-2xl border border-line bg-surface p-1 sm:grid-cols-6"
               >
                 {VOCAB_LEVELS.map((item) => {
                   const isActive = item.id === level;
@@ -340,7 +341,7 @@ export function VocabExplorer({ syncToAccount }: VocabExplorerProps = {}) {
                       aria-pressed={isActive}
                       data-testid={`vocab-level-${item.id}`}
                       className={cn(
-                        "h-10 min-w-0 rounded-xl px-1 text-xs font-bold transition-colors sm:text-sm",
+                        "h-10 min-w-0 whitespace-nowrap rounded-xl px-1 text-xs font-bold transition-colors",
                         isActive
                           ? "bg-ink text-bg shadow-soft"
                           : "text-muted hover:bg-bg/60 hover:text-ink",
@@ -467,8 +468,8 @@ export function VocabExplorer({ syncToAccount }: VocabExplorerProps = {}) {
               Ничего не нашлось
             </p>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
-              Попробуйте изменить запрос или сбросить фильтры — в словаре 500
-              частотных слов.
+              Попробуйте изменить запрос или сбросить фильтры — в словаре{" "}
+              {VOCAB_TOTAL} частотных слов.
             </p>
             <button
               type="button"
@@ -504,9 +505,10 @@ export function VocabExplorer({ syncToAccount }: VocabExplorerProps = {}) {
         <p className="mt-7 flex items-start gap-2 border-t border-line pt-4 text-xs leading-relaxed text-muted">
           <ShieldIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-good" />
           <span>
-            Отметки «Выучено» и «Повторить» хранятся только в вашем браузере
-            (localStorage) и никуда не отправляются. Повторный клик по кнопке
-            снимает отметку.
+            {syncToAccount
+              ? "Отметки «Выучено» и «Повторить» сохраняются в вашем аккаунте и синхронизируются между устройствами."
+              : "Отметки «Выучено» и «Повторить» хранятся только в вашем браузере (localStorage) и никуда не отправляются."}{" "}
+            Повторный клик по кнопке снимает отметку.
           </span>
         </p>
       </div>

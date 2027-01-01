@@ -253,6 +253,15 @@ test.describe.serial("Платформа Lale: аккаунты, серверн�
       "data-hydrated",
       "true",
     );
+    await expect(page.getByTestId("vocab-stat-fresh")).toHaveText("5000");
+    await page.getByTestId("vocab-search").fill("içermek");
+    await expect(page.getByTestId("vocab-card")).toHaveCount(1);
+    const extraVocabCard = page.getByTestId("vocab-card").first();
+    await expect(extraVocabCard).toHaveAttribute("data-word-id", "501");
+    await expect(extraVocabCard.getByTestId("vocab-example")).toHaveCount(0);
+    await expect(extraVocabCard.getByTestId("vocab-word-audio")).toBeVisible();
+    await page.getByTestId("vocab-search").fill("");
+    await expect(page.getByTestId("vocab-card")).toHaveCount(24);
     await expectNoHorizontalOverflow(page);
 
     await clickCabinetNav(page, "nav-grammar", isMobile);
